@@ -666,6 +666,13 @@
 				enlarge();
 			}
 		});
+//		a narrow bar has no room for all buttons
+		if (window.ResizeObserver) {
+			new ResizeObserver(function(entries) {
+				var width = entries[0].contentRect.width;
+				bar.toggleClass("webterminal-narrow", width > 0 && width < 480);
+			}).observe(bar[0]);
+		}
 	};
 	var build = function(value) {
 		if (!place) {
@@ -790,6 +797,7 @@
 		if (!dock) {
 			return;
 		}
+		bar.css({ "--webterminal-bg": palette.background, "--webterminal-fg": palette.foreground });
 		body.css({ background: palette.background, color: palette.foreground });
 		tabs.forEach(function(tab) {
 			var inner = tab.ready && tab.frame.contentWindow;
