@@ -36,3 +36,12 @@
          if (err == 0)
          {
              err = setsockopt(*sktPtr, IPPROTO_IPV6, IPV6_2292_HOPLIMIT, &kOn, sizeof(kOn));
+@@ -1513,6 +1522,8 @@
+                 int ifIndex = if_nametoindex(i->ifa_name);
+                 if (ifIndex == 0)
+                 {
++                    // the interface is gone since the list was read, go on with the next one
++                    i = i->ifa_next;
+                     continue;
+                 }
+                 if (i->ifa_flags & IFF_LOOPBACK)
