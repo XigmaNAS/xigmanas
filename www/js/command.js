@@ -37,15 +37,14 @@ $(function() {
 	var text = JSON.parse(box.attr("data-text"));
 	var state = $("#command_state");
 	var label = "";
-//	what the terminal does, empty until it is known
-	var place = "";
 	var messageTimer = 0;
 
 	var showPanel = function(name) {
 		$(".command-panel, .command-console").each(function() { this.hidden = this.id !== name; });
 		$(".command-side [data-panel]").each(function() { $(this).parent().toggleClass("active", $(this).attr("data-panel") === name); });
 		$("#command_terminal_bar").prop("hidden", name !== "panel_terminal");
-		label = name === "panel_terminal" ? place : $(".command-side [data-panel=" + name + "] span").text();
+//		the terminals are named by their tabs
+		label = name === "panel_terminal" ? "" : $(".command-side [data-panel=" + name + "] span").text();
 		state.text(label);
 	};
 //	a message takes the place of the name of the tool for a moment
@@ -69,19 +68,8 @@ $(function() {
 	$("#panel_terminal").on("webterminal:mode", function(event, mode) {
 		if (mode !== "minimized") {
 			showPanel("panel_terminal");
-		} else {
-			place = "";
-			if (!this.hidden) {
-				showPanel("panel_closed");
-			}
-		}
-	}).on("webterminal:title", function(event, value) {
-		place = value;
-		if (!this.hidden) {
-			label = value;
-			if (messageTimer === 0) {
-				state.text(label);
-			}
+		} else if (!this.hidden) {
+			showPanel("panel_closed");
 		}
 	}).on("webterminal:enlarge", function(event, large) {
 		box.toggleClass("command-large", large);

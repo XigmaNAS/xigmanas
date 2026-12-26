@@ -17279,3 +17279,9 @@ msgstr "Tipo de letra"
 
 msgid "Font of this device"
 msgstr "La de este equipo"
+
+msgid "New terminal"
+msgstr "Nueva terminal"
+
+msgid "Previous"
+msgstr "Anterior"

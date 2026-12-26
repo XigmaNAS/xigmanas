@@ -71,6 +71,10 @@ class WebTerminal {
 			'token' => session::get_authtoken(),
 			'text' => [
 				'terminal' => gettext('Terminal'),
+				'newtab' => gettext('New terminal'),
+				'search' => gettext('Search'),
+				'previous' => gettext('Previous'),
+				'next' => gettext('Next'),
 				'minimize' => gettext('Minimize'),
 				'maximize' => gettext('Maximize'),
 				'restore' => gettext('Restore'),
@@ -215,7 +219,7 @@ class WebTerminal {
 	 *	@return string Empty if there is no such terminal.
 	 */
 	private static function directory(mixed $id): string {
-		if(!is_string($id) || preg_match('/\A([1-9][0-9]?)-([0-9a-f]{32})\z/',$id,$part) !== 1):
+		if(!is_string($id) || preg_match('/\A([1-9]\d?)-([0-9a-f]{32})\z/',$id,$part) !== 1):
 			return '';
 		endif;
 		$directory = self::DIRECTORY . '/' . $part[1];

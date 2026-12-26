@@ -35,7 +35,7 @@
 	Terminal in a dock at the bottom of the page.
 	webterminal.open() opens a shell of the server, webterminal.open({ jail: "name" }) one of a
 	running jail. The page asks webterminal.php for a terminal and shows it in a frame.
-	The terminal ends when the page is left.
+	There is a tab for each terminal, the ones which are not shown go on running.
 */
 (function($) {
 	"use strict";
@@ -56,8 +56,12 @@
 	};
 //	images/svg, where the name is not the one of the file
 	var images = { maximize: "expand", restore: "compress", auto: "monitor", light: "sun", dark: "moon" };
-	var host = null, place = null, dock = null, bar = null, frame = null, title = null, badge = null, body = null, maximizeButton = null, floatButton = null, panel = null;
-	var current = null, watcher = 0, request = 0, mode = "normal";
+	var host = null, place = null, dock = null, bar = null, title = null, strip = null, body = null, maximizeButton = null, floatButton = null, panel = null;
+	var request = 0, mode = "normal";
+//	the terminals of this page, the one which is shown, and whether another one is being opened
+	var tabs = [], active = null, pending = false, pageFonts = false;
+//	the box to search in the terminal and the match it is on
+	var finder = null, found = null;
 
 	var remember = function(name, value) {
 		try {
@@ -130,24 +134,31 @@
 		return Math.max(MINIMUM, Math.min(height >= MINIMUM ? height : Math.round(window.innerHeight * 0.4), window.innerHeight - 60));
 	};
 
-//	The terminal of this tab: it goes on when the page is left, the next page connects to it again.
+//	The terminals of this tab of the browser: they go on when the page is left, the next page connects to them again.
 	var kept = function() {
+		var saved = null;
 		try {
-			return JSON.parse(sessionStorage.getItem("webterminal.open")) || {};
+			saved = JSON.parse(sessionStorage.getItem("webterminal.open"));
 		} catch (error) {
-			return {};
+			saved = null;
 		}
+		saved = saved || {};
+//		one terminal, as it was kept before there were tabs
+		var list = saved.tabs || (saved.id ? [{ id: saved.id, jail: "", number: 1 }] : []);
+		return { tabs: list, active: saved.active || 0, mode: saved.mode };
 	};
-	var keep = function(id) {
+	var keep = function() {
+		var list = tabs.filter(function(tab) { return tab.id; });
 		try {
-			sessionStorage.setItem("webterminal.open", JSON.stringify({ id: id, mode: mode }));
-		} catch (error) {
-			return;
-		}
-	};
-	var forget = function() {
-		try {
-			sessionStorage.removeItem("webterminal.open");
+			if (list.length === 0) {
+				sessionStorage.removeItem("webterminal.open");
+				return;
+			}
+			sessionStorage.setItem("webterminal.open", JSON.stringify({
+				tabs: list.map(function(tab) { return { id: tab.id, jail: tab.jail, number: tab.number }; }),
+				active: Math.max(0, list.indexOf(active)),
+				mode: mode
+			}));
 		} catch (error) {
 			return;
 		}
@@ -308,8 +319,8 @@
 	};
 	var setMode = function(value) {
 		mode = value;
-		if (kept().id) {
-			keep(kept().id);
+		if (tabs.length > 0) {
+			keep();
 		}
 		if (host) {
 //			the page shows or hides the place of the terminal
@@ -322,22 +333,13 @@
 		}
 		if (mode === "minimized") {
 			leaveFullscreen();
+			showSearch(false);
 			showPanel(false);
 		} else {
 			focusTerminal();
 		}
 	};
-//	the bar names the jail of a terminal, the directory is in the prompt
-	var showTitle = function() {
-		if (!current) {
-			return;
-		}
-		badge.text(current.jail);
-		if (host) {
-			$(host).trigger("webterminal:title", [current.jail]);
-		}
-	};
-	var getTerm = function() { return frame && frame.contentWindow && frame.contentWindow.term; };
+	var getTerm = function() { return active && active.frame && active.frame.contentWindow && active.frame.contentWindow.term; };
 	var focusTerminal = function() {
 		var term = getTerm();
 		if (term) {
@@ -419,18 +421,198 @@
 		link.click();
 		setTimeout(function() { URL.revokeObjectURL(link.href); }, 1000);
 	};
+//	Searches in what the browser has of the terminal, without regard to upper and lower case. A wrapped line counts as one.
+	var matches = function(term, wanted) {
+		var buffer = term.buffer.active, result = [], line = "", first = 0;
+		for (var i = 0; i < buffer.length; i++) {
+			var row = buffer.getLine(i), next = buffer.getLine(i + 1);
+			if (line === "") {
+				first = i;
+			}
+			line += row.translateToString(!(next && next.isWrapped));
+			if (!(next && next.isWrapped)) {
+				var lower = line.toLowerCase();
+				for (var at = lower.indexOf(wanted); at >= 0; at = lower.indexOf(wanted, at + wanted.length)) {
+					result.push({ row: first + Math.floor(at / term.cols), column: at % term.cols });
+				}
+				line = "";
+			}
+		}
+		return result;
+	};
+//	step -1 goes up to older lines, 1 goes down, 0 looks for the newest match
+	var search = function(step) {
+		var term = getTerm();
+		if (!term || !finder) {
+			return;
+		}
+		var wanted = finder.find("input").val().toLowerCase();
+		var all = wanted ? matches(term, wanted) : [];
+		var index = -1;
+		if (all.length > 0) {
+			index = all.length - 1;
+			if (step !== 0 && found) {
+				var same = all.findIndex(function(match) { return match.row === found.row && match.column === found.column; });
+				if (same >= 0) {
+					index = (same + step + all.length) % all.length;
+				}
+			}
+		}
+		found = index < 0 ? null : all[index];
+//		the colour of a selection is too faint to find it, a match is marked in yellow
+		term.options.theme = found ? $.extend(colours(), { selectionBackground: "#ffd54f", selectionInactiveBackground: "#ffd54f", selectionForeground: "#1f1f1f" }) : colours();
+		finder.find(".webterminal-count").text(wanted ? (index + 1) + "/" + all.length : "");
+		if (found) {
+			term.select(found.column, found.row, wanted.length);
+			term.scrollToLine(Math.max(0, found.row - Math.floor(term.rows / 2)));
+		} else {
+			term.clearSelection();
+		}
+	};
+	var showSearch = function(visible) {
+		if (!finder) {
+			return;
+		}
+		var was = !finder.prop("hidden");
+		finder.prop("hidden", !visible);
+		bar.find(".webterminal-search").attr("aria-expanded", String(visible));
+		found = null;
+		var term = getTerm();
+		if (visible) {
+			showPanel(false);
+			finder.find("input").trigger("focus").trigger("select");
+			search(0);
+		} else if (was && term) {
+			term.clearSelection();
+			term.options.theme = colours();
+			term.scrollToBottom();
+			term.focus();
+		}
+	};
+	var buildSearch = function() {
+		var input = $('<input type="text" spellcheck="false" autocomplete="off">').attr({ placeholder: text.search, "aria-label": text.search }).on("input", function() { search(0); }).on("keydown", function(event) {
+			if (event.key === "Enter") {
+				event.preventDefault();
+				search(event.shiftKey ? 1 : -1);
+			} else if (event.key === "Escape") {
+				event.preventDefault();
+				showSearch(false);
+			}
+		});
+		return $('<div class="webterminal-find" hidden="hidden" role="search">').append(
+			input,
+			$('<span class="webterminal-count" aria-live="polite">'),
+			button("up", text.previous, function() { search(-1); }),
+			button("down", text.next, function() { search(1); }),
+			button("close", text.close, function() { showSearch(false); })
+		);
+	};
+	var nameOf = function(tab) { return tab.jail || text.terminal + " " + tab.number; };
+//	the smallest number which no terminal of the server has
+	var nextNumber = function() {
+		var number = 1;
+		while (tabs.some(function(tab) { return !tab.jail && tab.number === number; })) {
+			number++;
+		}
+		return number;
+	};
+	var drawTabs = function() {
+		if (!strip) {
+			return;
+		}
+		strip.empty().append(tabs.map(function(tab) {
+			var name = $('<button type="button" role="tab" class="webterminal-tab-name">').attr({ "aria-selected": String(tab === active), title: nameOf(tab) }).text(nameOf(tab)).on("click", function() {
+				activate(tab);
+				if (mode === "minimized") {
+					setMode("normal");
+				}
+			});
+			var end = button("close", text.close, function() {
+				if (!tab.frame || window.confirm(text.confirm)) {
+					closeTab(tab);
+				}
+			}).addClass("webterminal-tab-close");
+			return $('<span class="webterminal-tab" role="presentation">').toggleClass("webterminal-active", tab === active).append(name, end);
+		}));
+		var shown = strip.children(".webterminal-active")[0];
+		if (shown) {
+			shown.scrollIntoView({ block: "nearest", inline: "nearest" });
+		}
+	};
+//	the frames lie on each other, a hidden one keeps its size and therefore its rows and columns
+	var activate = function(tab) {
+		if (tab !== active) {
+			showSearch(false);
+		}
+		active = tab;
+		tabs.forEach(function(other) { other.pane.toggleClass("webterminal-inactive", other !== tab); });
+		drawTabs();
+		keep();
+		focusTerminal();
+	};
+	var add = function(terminal, number) {
+		var tab = { id: terminal.id, jail: terminal.jail || "", number: number || nextNumber(), frame: null, watcher: 0, ready: false, gone: false };
+		tab.pane = $('<div class="webterminal-pane">').appendTo(body);
+		tabs.push(tab);
+		return tab;
+	};
+	var remove = function(tab) {
+		var index = tabs.indexOf(tab);
+		if (index < 0) {
+			return;
+		}
+		tab.gone = true;
+		clearInterval(tab.watcher);
+		tab.pane.remove();
+		tabs.splice(index, 1);
+		if (active === tab) {
+			active = null;
+			if (tabs.length > 0) {
+				activate(tabs[Math.min(index, tabs.length - 1)]);
+				return;
+			}
+		}
+		drawTabs();
+		keep();
+	};
+//	closes one terminal, the last one takes the dock with it
+	var closeTab = function(tab) {
+		ask({ action: "close", id: tab.id });
+		remove(tab);
+		if (tabs.length === 0) {
+			close();
+		}
+	};
 	var buildBar = function() {
 		var opened = -Infinity;
-		badge = $('<span class="webterminal-badge">');
+		if (!pageFonts) {
+			pageFonts = true;
+			declareFonts(window);
+		}
+		strip = $('<div class="webterminal-tabs" role="tablist">');
 		title = $('<span class="webterminal-title">').attr({ role: "img", "aria-label": text.terminal, title: text.terminal }).html(drawing("terminal"));
 		panel = buildPanel();
 		maximizeButton = button("maximize", text.maximize, enlarge).addClass("webterminal-maximize");
 		floatButton = button("float", text.float, toggleFloating).addClass("webterminal-float");
 		bar = $('<div class="webterminal-bar">').append(
 			title,
-			badge,
+			strip,
+			button("plus", text.newtab, function() {
+				if (mode === "minimized") {
+					setMode("normal");
+				}
+				if (!pending) {
+					start("", request);
+				}
+			}).addClass("webterminal-new webterminal-tool"),
 			$('<span class="webterminal-lock">').attr("title", text.readonly).html(drawing("lock")),
 			$('<span class="webterminal-gap">'),
+			button("search", text.search, function() {
+				if (mode === "minimized") {
+					setMode("normal");
+				}
+				showSearch(finder.prop("hidden"));
+			}).addClass("webterminal-search webterminal-tool").attr("aria-expanded", "false"),
 			$('<button type="button" class="webterminal-settings">').attr({ title: text.settings, "aria-label": text.settings, "aria-expanded": "false" }).html(drawing("letters")).on("click", function() { showPanel(panel.prop("hidden")); }),
 			button("stop", text.stop, function() { window.webterminal.interrupt(); }).addClass("webterminal-tool"),
 			button("copy", text.copy, copy).addClass("webterminal-tool"),
@@ -442,7 +624,7 @@
 			button("close", text.close, function() {
 				if (host && host.hidden && !floating()) {
 					open();
-				} else if (!current || window.confirm(text.confirm)) {
+				} else if (tabs.length === 0 || window.confirm(text.confirm)) {
 					close();
 				}
 			})
@@ -480,7 +662,7 @@
 				}
 			}
 		}).on("dblclick", function(event) {
-			if (!floating() && (event.target === this || $(event.target).closest(title.add(badge)).length > 0) && event.timeStamp - opened > 1000) {
+			if (!floating() && (event.target === this || $(event.target).closest(title).length > 0) && event.timeStamp - opened > 1000) {
 				enlarge();
 			}
 		});
@@ -490,6 +672,7 @@
 			buildBar();
 		}
 		body = $('<div class="webterminal-body">');
+		finder = buildSearch();
 //		drag the upper edge: down to the bar minimizes the terminal, up from there brings it back
 		var before = "", from = 0;
 		var grip = $('<div class="webterminal-grip">').on("pointerdown", function(event) {
@@ -528,7 +711,7 @@
 			}
 			dock.removeClass("webterminal-moving");
 		});
-		dock = $('<section class="webterminal">').attr("aria-label", text.terminal).append(grip, place ? [] : [bar], body, place ? [] : [panel]).appendTo(host || document.body);
+		dock = $('<section class="webterminal">').attr("aria-label", text.terminal).append(grip, place ? [] : [bar], body, finder, place ? [] : [panel]).appendTo(host || document.body);
 		dock.toggleClass("webterminal-embedded", !!host);
 		if (window.ResizeObserver) {
 			new ResizeObserver(function() { keepGeometry(); }).observe(dock[0]);
@@ -543,19 +726,22 @@
 		return $.ajax({ url: "/webterminal.php", method: "POST", dataType: "json", data: $.extend({ authtoken: settings.token }, data) });
 	};
 
-	var fail = function(message) {
-		body.empty().append($('<p class="webterminal-error" role="alert">').text(message));
+//	the message takes the place of the terminals, or the one of the terminal of a tab
+	var fail = function(message, tab) {
+		(tab ? tab.pane : body).empty().append($('<p class="webterminal-error" role="alert">').text(message));
 	};
 
-//	removes the terminal from the page, the shell goes on
+//	removes the terminals from the page, the shells go on
 	var leave = function() {
 		request++;
-		clearInterval(watcher);
-		if (frame) {
-			$(frame).remove();
-			frame = null;
-		}
-		current = null;
+		tabs.forEach(function(tab) {
+			tab.gone = true;
+			clearInterval(tab.watcher);
+		});
+		tabs = [];
+		active = null;
+		pending = false;
+		drawTabs();
 		if (dock) {
 //			the bar of a page which has a place for it is used again
 			if (place) {
@@ -563,16 +749,16 @@
 			}
 			dock.remove();
 			dock = null;
+			finder = null;
 			$(document.body).removeClass("webterminal-open");
 		}
 	};
 	var close = function() {
-		var id = kept().id;
-		forget();
+//		also those which are kept but not shown
+		var ids = (tabs.length > 0 ? tabs : kept().tabs).map(function(tab) { return tab.id; });
 		leave();
-		if (id) {
-			ask({ action: "close", id: id });
-		}
+		keep();
+		ids.forEach(function(id) { ask({ action: "close", id: id }); });
 		leaveFullscreen();
 		if (place && large) {
 			enlarge();
@@ -589,6 +775,9 @@
 		}
 		var name = theme();
 		var palette = colours();
+//		the tabs have the letters of the terminal
+		var family = FONTS[preferences.font].family;
+		strip.css({ "font-family": family ? '"' + family + '", monospace' : "monospace", "font-size": Math.min(preferences.size, 14) });
 		bar.add(dock).toggleClass("webterminal-dark", name === "dark").toggleClass("webterminal-readonly", preferences.readonly);
 		if (host) {
 			$(host).trigger("webterminal:style", [{ dark: name === "dark", size: preferences.size, colours: palette }]);
@@ -602,8 +791,11 @@
 			return;
 		}
 		body.css({ background: palette.background, color: palette.foreground });
-		var inner = frame && frame.contentWindow;
-		if (inner && inner.term) {
+		tabs.forEach(function(tab) {
+			var inner = tab.ready && tab.frame.contentWindow;
+			if (!inner || !inner.term) {
+				return;
+			}
 			inner.term.options.theme = palette;
 			inner.term.options.fontSize = preferences.size;
 //			a safeguard against slips, not a security barrier
@@ -612,7 +804,7 @@
 			inner.document.body.style.background = palette.background;
 			inner.term.fit();
 			useFont(inner);
-		}
+		});
 	};
 
 //	the fonts come with the WebGUI, the letters are the same on every computer
@@ -629,7 +821,7 @@
 	var useFont = function(inner) {
 		var name = preferences.font, family = FONTS[name].family;
 		var use = function() {
-			if (frame && frame.contentWindow === inner && preferences.font === name) {
+			if (preferences.font === name && tabs.some(function(tab) { return tab.frame && tab.frame.contentWindow === inner; })) {
 				inner.term.options.fontFamily = family ? '"' + family + '", monospace' : "monospace";
 				inner.term.fit();
 			}
@@ -682,16 +874,16 @@
 		});
 	};
 	window.addEventListener("beforeunload", function(event) {
-		if (control && current) {
+		if (control && active) {
 			control = false;
 			event.preventDefault();
 		}
 	});
 
-	var show = function(terminal) {
-		current = terminal;
-		frame = document.createElement("iframe");
-		frame.title = text.terminal;
+	var show = function(tab, terminal) {
+		var frame = document.createElement("iframe");
+		tab.frame = frame;
+		frame.title = nameOf(tab);
 		frame.addEventListener("load", function() {
 			var inner = frame.contentWindow;
 			var tries = 0;
@@ -702,30 +894,37 @@
 				});
 			};
 			var ready = function() {
-				if (!frame || frame.contentWindow !== inner) {
+				if (tab.gone || frame.contentWindow !== inner) {
 					return;
 				}
 				if (!inner.term) {
 					if (tries++ < 50) {
 						setTimeout(ready, 50);
 					} else {
+						pending = false;
 						reveal();
 					}
 					return;
 				}
-								declareFonts(inner);
+				declareFonts(inner);
 				inner.term.options.cursorBlink = true;
 //				tmux asks which terminal this is. It takes an answer after 5 seconds, from a slow browser, as typed text: do not answer.
 				[{ final: "c" }, { prefix: ">", final: "c" }, { prefix: ">", final: "q" }, { prefix: "?", intermediates: "$", final: "p" }].forEach(function(question) {
 					inner.term.parser.registerCsiHandler(question, function() { return true; });
 				});
 				quietScrollbar(inner);
-				inner.term.onTitleChange(showTitle);
-//				sent before this script was ready
-				showTitle(inner.document.title);
+				tab.ready = true;
+				pending = false;
 				applyStyle();
 				reveal();
 				inner.addEventListener("keydown", shortcut, true);
+				inner.addEventListener("keydown", function(event) {
+					if (event.ctrlKey && event.shiftKey && !event.altKey && event.code === "KeyF") {
+						event.preventDefault();
+						event.stopPropagation();
+						showSearch(true);
+					}
+				}, true);
 				watchControl(inner);
 				inner.addEventListener("pointerdown", function() { showPanel(false); }, true);
 //				a file dropped here must not replace the terminal, the page may take it
@@ -740,99 +939,125 @@
 					}, true);
 				});
 				inner.addEventListener("wheel", changeSize, { passive: false, capture: true });
-				focusTerminal();
+				if (tab === active) {
+					focusTerminal();
+				}
 			};
 			ready();
 		});
 		//		letters drawn as text of the page look like the rest of the WebGUI
 		frame.src = terminal.url + "?rendererType=dom&arg=" + encodeURIComponent(terminal.argument);
-		body.empty().append(frame);
+		tab.pane.empty().append(frame);
 //		the server of the terminal ends with the shell
-		watcher = setInterval(function() {
+		tab.watcher = setInterval(function() {
 			fetch(terminal.url + "token", { cache: "no-store" }).then(function(answer) {
-				if (!answer.ok && current === terminal) {
-					close();
+				if (!answer.ok && !tab.gone) {
+					closeTab(tab);
 				}
 			}).catch(function() {});
 		}, 3000);
 	};
 
-	var connect = function(terminal, number) {
+	var connect = function(tab, terminal) {
 //		the web server may still avoid the socket for a moment when the terminal before has ended
 		var tries = 0;
 		var wait = function() {
 			fetch(terminal.url + "token", { cache: "no-store" }).then(function(answer) { return answer.ok; }, function() { return false; }).then(function(ready) {
-				if (number !== request) {
+				if (tab.gone) {
 					return;
 				}
 				if (ready) {
-					show(terminal);
+					show(tab, terminal);
 				} else if (tries++ < 12) {
 					setTimeout(wait, 300);
 				} else {
-					forget();
-					ask({ action: "close", id: terminal.id });
-					fail(text.error);
+					pending = false;
+					ask({ action: "close", id: tab.id });
+					tab.id = "";
+					keep();
+					fail(text.error, tab);
 				}
 			});
 		};
-		badge.text(terminal.jail);
-		keep(terminal.id);
 		wait();
 	};
 	var start = function(jail, number) {
+		pending = true;
 		ask({ action: "open", jail: jail }).then(function(terminal) {
-			if (number === request) {
-				connect(terminal, number);
-			} else {
+			if (number !== request) {
 				ask({ action: "close", id: terminal.id });
+				return;
 			}
+//			the server gives a terminal again which nobody shows
+			var same = tabs.filter(function(tab) { return tab.id === terminal.id; })[0];
+			if (same) {
+				pending = false;
+				activate(same);
+				return;
+			}
+			var tab = add(terminal);
+			activate(tab);
+			connect(tab, terminal);
 		}, function(answer) {
 			if (number === request) {
-				fail(answer.responseJSON && answer.responseJSON.error === "many" ? text.many : text.error);
+				pending = false;
+				var message = answer.responseJSON && answer.responseJSON.error === "many" ? text.many : text.error;
+				if (tabs.length > 0) {
+					window.alert(message);
+				} else {
+					fail(message);
+				}
 			}
 		});
 	};
-//	back to the terminal of this tab after the page has been loaded again
-	var resume = function(id, gone) {
+//	back to the terminals of this tab after the page has been loaded again
+	var resume = function(saved, gone) {
 		var number = request;
-		ask({ action: "resume", id: id }).then(function(terminal) {
-			if (number === request) {
-				connect(terminal, number);
-			}
-		}, function(answer) {
-			if (number === request) {
-				if (answer.status === 409) {
-					forget();
-					gone(number);
-				} else {
-					fail(text.error);
+		var restored = saved.tabs.map(function(entry) { return add(entry, entry.number); });
+		activate(restored[saved.active] || restored[0]);
+		restored.forEach(function(tab) {
+			ask({ action: "resume", id: tab.id }).then(function(terminal) {
+				if (!tab.gone) {
+					connect(tab, terminal);
 				}
-			}
+			}, function(answer) {
+				if (tab.gone) {
+					return;
+				}
+				if (answer.status === 409) {
+					remove(tab);
+					if (tabs.length === 0) {
+						gone(number);
+					}
+				} else {
+					fail(text.error, tab);
+				}
+			});
 		});
 	};
 
 	var open = function(options) {
 		var jail = options && options.jail ? String(options.jail) : "";
-		if (dock && current && (current.jail === jail || !options)) {
+		var find = function() { return tabs.filter(function(tab) { return tab.jail === jail; })[0]; };
+		if (dock && (tabs.length > 0 || pending)) {
 			setMode(mode === "minimized" ? "normal" : mode);
-			return;
-		}
-		if (current && !window.confirm(text.confirm)) {
-			return;
-		}
-		var id = options ? null : kept().id;
-		if (current) {
-			close();
 		} else {
+			var saved = kept();
 			leave();
+			build("normal");
+			if (saved.tabs.length === 0) {
+				start(jail, request);
+				return;
+			}
+			resume(saved, function(number) { start(jail, number); });
 		}
-		build("normal");
-		badge.text(jail);
-		if (id) {
-			resume(id, function(number) { start(jail, number); });
-		} else {
-			start(jail, request);
+//		another jail gets a tab of its own
+		if (options) {
+			if (find()) {
+				activate(find());
+			} else if (!pending) {
+				start(jail, request);
+			}
 		}
 	};
 
@@ -841,11 +1066,20 @@
 		var tries = 0;
 		var attempt = function() {
 			if (tries++ < 20) {
-				if (!current || !getTerm()) {
+//				the command is for the server, not for a jail
+				if (active && active.jail) {
+					var server = tabs.filter(function(tab) { return !tab.jail; })[0];
+					if (server) {
+						activate(server);
+					} else if (!pending) {
+						start("", request);
+					}
+				}
+				if (!active || active.jail || !getTerm()) {
 					setTimeout(attempt, 300);
 					return;
 				}
-				ask({ action: "write", id: current.id, text: command }).then(focusTerminal, function() { setTimeout(attempt, 300); });
+				ask({ action: "write", id: active.id, text: command }).then(focusTerminal, function() { setTimeout(attempt, 300); });
 			}
 		};
 		open();
@@ -954,9 +1188,10 @@
 			bar.append(panel).appendTo(place);
 			showKeys();
 		}
-		if (!host && kept().id) {
-			build(kept().mode === "minimized" ? "minimized" : "normal");
-			resume(kept().id, leave);
+		var saved = kept();
+		if (!host && saved.tabs.length > 0) {
+			build(saved.mode === "minimized" ? "minimized" : "normal");
+			resume(saved, leave);
 		}
 		showKeys();
 	});

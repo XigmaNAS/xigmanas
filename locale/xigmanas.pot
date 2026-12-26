@@ -14967,3 +14967,9 @@ msgstr ""
 
 msgid "Font of this device"
 msgstr ""
+
+msgid "New terminal"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
