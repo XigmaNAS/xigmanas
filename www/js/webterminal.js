@@ -56,7 +56,7 @@
 	};
 //	images/svg, where the name is not the one of the file
 	var images = { maximize: "expand", restore: "compress", auto: "monitor", light: "sun", dark: "moon" };
-	var host = null, place = null, dock = null, bar = null, frame = null, title = null, badge = null, body = null, maximizeButton = null, panel = null;
+	var host = null, place = null, dock = null, bar = null, frame = null, title = null, badge = null, body = null, maximizeButton = null, floatButton = null, panel = null;
 	var current = null, watcher = 0, request = 0, mode = "normal";
 
 	var remember = function(name, value) {
@@ -72,9 +72,15 @@
 	};
 
 //	settings of the terminal, kept in the browser and applied at once
-	var DEFAULT_SIZE = 13;
+	var DEFAULT_SIZE = 11;
 	var SIZES = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
 	var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+//	fonts which come with the WebGUI in www/fonts, the first one is the default; "device" is the one of the browser
+	var FONTS = {
+		liberation: { label: "Liberation Mono", family: "XigmaNAS Mono", files: [["LiberationMono-Regular", "normal"], ["LiberationMono-Bold", "bold"]] },
+		dejavu: { label: "DejaVu Sans Mono", family: "XigmaNAS DejaVu", files: [["DejaVuSansMono", "normal"], ["DejaVuSansMono-Bold", "bold"]] },
+		device: { family: "", files: [] }
+	};
 	var preferences = {};
 	var readPreferences = function() {
 		var saved = null;
@@ -88,6 +94,7 @@
 			size: SIZES.indexOf(saved.size) >= 0 ? saved.size : DEFAULT_SIZE,
 			theme: ["auto", "light", "dark"].indexOf(saved.theme) >= 0 ? saved.theme : "light",
 			palette: Object.prototype.hasOwnProperty.call(palettes, saved.palette) ? saved.palette : "nord",
+			font: Object.prototype.hasOwnProperty.call(FONTS, saved.font) ? saved.font : "liberation",
 			readonly: saved.readonly === true
 		};
 	};
@@ -200,10 +207,104 @@
 //		the settings go above the bar, or below it when there is no room
 		dock.toggleClass("webterminal-tall", window.innerHeight - height < 380);
 	};
+//	a window of its own inside of the page: it is moved by its bar and resized at its corner
+	var drag = null, dragged = false;
+	var floating = function() { return remember("webterminal.floating") === "yes"; };
+	var between = function(value, low, high) { return Math.max(low, Math.min(value, Math.max(low, high))); };
+	var savedGeometry = function() {
+		try {
+			return JSON.parse(remember("webterminal.window")) || {};
+		} catch (error) {
+			return {};
+		}
+	};
+//	what was asked for, made to fit the window of the browser as it is now
+	var geometry = function() {
+		var saved = savedGeometry();
+		var width = between(saved.width || 760, 320, window.innerWidth - 8);
+		var height = between(saved.height || 420, 180, window.innerHeight - 8);
+		return {
+			width: width,
+			height: height,
+			left: between(typeof saved.left === "number" ? saved.left : Math.round((window.innerWidth - width) / 2), 0, window.innerWidth - width),
+			top: between(typeof saved.top === "number" ? saved.top : window.innerHeight - height - 24, 0, window.innerHeight - (mode === "minimized" ? BAR : height))
+		};
+	};
+//	the size the window was given: only one which the user changed is remembered
+	var applied = { width: 0, height: 0 };
+	var keepGeometry = function(moved) {
+		if (!dock || !floating() || document.fullscreenElement) {
+			return;
+		}
+		var box = dock[0].getBoundingClientRect();
+		var wide = box.width > 0 && Math.abs(box.width - applied.width) > 1;
+		var high = mode !== "minimized" && box.height > 0 && Math.abs(box.height - applied.height) > 1;
+		if (!wide && !high && moved !== true) {
+			return;
+		}
+		var saved = savedGeometry();
+		if (wide || !saved.width) {
+			applied.width = saved.width = box.width;
+		}
+		if (high || !saved.height) {
+			applied.height = saved.height = high ? box.height : geometry().height;
+		}
+		if (moved === true || typeof saved.left === "number") {
+			saved.left = box.left;
+			saved.top = box.top;
+		}
+		remember("webterminal.window", JSON.stringify(saved));
+	};
+//	the terminal stays where it is in the page, moving its frame would load it again
+	var placeWindow = function() {
+		if (!dock) {
+			return;
+		}
+		var on = floating();
+		dock.toggleClass("webterminal-floating", on);
+		$(document.body).toggleClass("webterminal-open", !host && !on);
+		showState(floatButton, on ? "dock" : "float");
+		if (on) {
+			if (!bar.parent().is(dock)) {
+				dock.prepend(bar);
+			}
+			dock.append(panel);
+//			the whole screen is given by the style sheet
+			if (document.fullscreenElement) {
+				dock.css({ left: "", top: "", width: "", height: "" });
+				return;
+			}
+			var size = geometry();
+			applied = { width: size.width, height: mode === "minimized" ? BAR : size.height };
+			dock.css({ left: size.left, top: size.top, width: applied.width, height: applied.height });
+		} else {
+			if (place) {
+				bar.append(panel);
+				if (!bar.parent().is(place)) {
+					bar.appendTo(place);
+				}
+			} else if (dock.children().first().is(bar)) {
+				dock.children(".webterminal-grip").after(bar);
+			}
+			dock.css({ left: "", top: "", width: "", height: "" });
+		}
+	};
+	var toggleFloating = function() {
+		remember("webterminal.floating", floating() ? "no" : "yes");
+		if (large) {
+			enlarge();
+		}
+		showPanel(false);
+		if (dock) {
+			setMode("normal");
+			focusTerminal();
+		}
+	};
 	var updateHeight = function() {
 		if (!host) {
 			setHeight(mode === "minimized" ? BAR : mode === "maximized" ? window.innerHeight : normalHeight());
 		}
+		placeWindow();
 	};
 	var setMode = function(value) {
 		mode = value;
@@ -226,18 +327,14 @@
 			focusTerminal();
 		}
 	};
-//	What the terminal does: its directory while a shell waits for a command, otherwise the program too. tmux sends it as title.
-	var showTitle = function(value) {
-		var parts = /^([^:\/\s]+):(\/[^|]*)/.exec(value || "");
-		if (!parts || !current) {
+//	the bar names the jail of a terminal, the directory is in the prompt
+	var showTitle = function() {
+		if (!current) {
 			return;
 		}
-		var program = /^-?(sh|csh|tcsh|bash|zsh|fish|ksh|su|login)$/.test(parts[1]) ? "" : parts[1];
-//		the directory of a jail is the one the server sees
-		var label = [current.jail, program, current.jail ? "" : parts[2].trim()].filter(Boolean).join(" · ");
-		badge.text(label);
+		badge.text(current.jail);
 		if (host) {
-			$(host).trigger("webterminal:title", [label]);
+			$(host).trigger("webterminal:title", [current.jail]);
 		}
 	};
 	var getTerm = function() { return frame && frame.contentWindow && frame.contentWindow.term; };
@@ -261,12 +358,15 @@
 			return button(name, text[name], function() { prefer("theme", name); }).attr("data-theme", name);
 		}));
 		var palette = $('<select id="webterminal_palette">').append(Object.keys(palettes).map(function(name) { return $("<option>").val(name).text(palettes[name].label); })).on("change", function() { prefer("palette", this.value); });
+		var font = $('<select id="webterminal_font">').append(Object.keys(FONTS).map(function(name) { return $("<option>").val(name).text(FONTS[name].label || text.devicefont); })).on("change", function() { prefer("font", this.value); });
 		var readonly = $('<input type="checkbox" id="webterminal_readonly">').on("change", function() { prefer("readonly", this.checked); });
 		var shortcutButton = $('<button type="button" class="webterminal-keys">').on("click", function() { record(!recording); }).on("blur", function() { record(false); });
 		return $('<div class="webterminal-panel" hidden="hidden">').append(
 			$('<label for="webterminal_size">').text(text.size),
 			$('<div class="webterminal-row">').append(size, button("reset", text.defaultsize, function() { prefer("size", DEFAULT_SIZE); })),
 			$('<p class="webterminal-hint">').text(text.wheel),
+			$('<label for="webterminal_font">').text(text.font),
+			font,
 			$('<span class="webterminal-label">').text(text.theme),
 			themes,
 			$('<label for="webterminal_palette">').text(text.colours),
@@ -294,7 +394,7 @@
 		if (document.fullscreenElement) {
 			document.exitFullscreen();
 		} else if (document.documentElement.requestFullscreen) {
-			(place ? host.parentElement : dock[0]).requestFullscreen().then(focusTerminal, function() { return; });
+			(place && !floating() ? host.parentElement : dock[0]).requestFullscreen().then(focusTerminal, function() { return; });
 		}
 	};
 	var leaveFullscreen = function() {
@@ -325,20 +425,22 @@
 		title = $('<span class="webterminal-title">').attr({ role: "img", "aria-label": text.terminal, title: text.terminal }).html(drawing("terminal"));
 		panel = buildPanel();
 		maximizeButton = button("maximize", text.maximize, enlarge).addClass("webterminal-maximize");
+		floatButton = button("float", text.float, toggleFloating).addClass("webterminal-float");
 		bar = $('<div class="webterminal-bar">').append(
 			title,
 			badge,
 			$('<span class="webterminal-lock">').attr("title", text.readonly).html(drawing("lock")),
 			$('<span class="webterminal-gap">'),
+			$('<button type="button" class="webterminal-settings">').attr({ title: text.settings, "aria-label": text.settings, "aria-expanded": "false" }).html(drawing("letters")).on("click", function() { showPanel(panel.prop("hidden")); }),
 			button("stop", text.stop, function() { window.webterminal.interrupt(); }).addClass("webterminal-tool"),
 			button("copy", text.copy, copy).addClass("webterminal-tool"),
 			button("download", text.download, download).addClass("webterminal-tool"),
-			$('<button type="button" class="webterminal-settings">').attr({ title: text.settings, "aria-label": text.settings, "aria-expanded": "false" }).text("Aa").on("click", function() { showPanel(panel.prop("hidden")); }),
 			button("minimize", text.minimize, function() { setMode(mode === "minimized" ? "normal" : "minimized"); }).addClass("webterminal-minimize"),
+			floatButton,
 			maximizeButton,
 			button("fullscreen", text.fullscreen, fullscreen).addClass("webterminal-tool webterminal-fullscreen"),
 			button("close", text.close, function() {
-				if (host && host.hidden) {
+				if (host && host.hidden && !floating()) {
 					open();
 				} else if (!current || window.confirm(text.confirm)) {
 					close();
@@ -346,12 +448,39 @@
 			})
 		).on("click", function(event) {
 //			the whole bar opens a minimized terminal, the second click of a double click does nothing more
-			if (mode === "minimized" && !$(event.target).closest("button").length) {
+			if (mode === "minimized" && !dragged && !$(event.target).closest("button").length) {
 				opened = event.timeStamp;
 				setMode("normal");
 			}
+		}).on("pointerdown", function(event) {
+			dragged = false;
+			if (!dock || !floating() || event.button !== 0 || $(event.target).closest("button, .webterminal-panel").length) {
+				return;
+			}
+			var box = dock[0].getBoundingClientRect();
+			drag = { x: event.clientX - box.left, y: event.clientY - box.top, fromX: event.clientX, fromY: event.clientY };
+			this.setPointerCapture(event.originalEvent.pointerId);
+			dock.addClass("webterminal-moving");
+			event.preventDefault();
+		}).on("pointermove", function(event) {
+			if (!drag || (!dragged && Math.abs(event.clientX - drag.fromX) + Math.abs(event.clientY - drag.fromY) < 4)) {
+				return;
+			}
+			dragged = true;
+			dock.css({
+				left: between(event.clientX - drag.x, 0, window.innerWidth - dock[0].offsetWidth),
+				top: between(event.clientY - drag.y, 0, window.innerHeight - dock[0].offsetHeight)
+			});
+		}).on("pointerup pointercancel", function() {
+			if (drag) {
+				drag = null;
+				dock.removeClass("webterminal-moving");
+				if (dragged) {
+					keepGeometry(true);
+				}
+			}
 		}).on("dblclick", function(event) {
-			if ((event.target === this || $(event.target).closest(title.add(badge)).length > 0) && event.timeStamp - opened > 1000) {
+			if (!floating() && (event.target === this || $(event.target).closest(title.add(badge)).length > 0) && event.timeStamp - opened > 1000) {
 				enlarge();
 			}
 		});
@@ -401,6 +530,9 @@
 		});
 		dock = $('<section class="webterminal">').attr("aria-label", text.terminal).append(grip, place ? [] : [bar], body, place ? [] : [panel]).appendTo(host || document.body);
 		dock.toggleClass("webterminal-embedded", !!host);
+		if (window.ResizeObserver) {
+			new ResizeObserver(function() { keepGeometry(); }).observe(dock[0]);
+		}
 		$(document.body).toggleClass("webterminal-open", !host);
 		showKeys();
 		setMode(value);
@@ -425,6 +557,10 @@
 		}
 		current = null;
 		if (dock) {
+//			the bar of a page which has a place for it is used again
+			if (place) {
+				bar.append(panel).detach().appendTo(place);
+			}
 			dock.remove();
 			dock = null;
 			$(document.body).removeClass("webterminal-open");
@@ -458,6 +594,7 @@
 			$(host).trigger("webterminal:style", [{ dark: name === "dark", size: preferences.size, colours: palette }]);
 		}
 		panel.find("#webterminal_size").val(preferences.size);
+		panel.find("#webterminal_font").val(preferences.font);
 		panel.find("#webterminal_palette").val(preferences.palette);
 		panel.find("#webterminal_readonly").prop("checked", preferences.readonly);
 		panel.find("[data-theme]").each(function() { $(this).attr("aria-pressed", String($(this).attr("data-theme") === preferences.theme)); });
@@ -474,7 +611,34 @@
 			inner.document.documentElement.style.colorScheme = name;
 			inner.document.body.style.background = palette.background;
 			inner.term.fit();
+			useFont(inner);
 		}
+	};
+
+//	the fonts come with the WebGUI, the letters are the same on every computer
+	var declareFonts = function(inner) {
+		var style = inner.document.createElement("style");
+		style.textContent = Object.keys(FONTS).map(function(name) {
+			return FONTS[name].files.map(function(file) {
+				return '@font-face { font-family: "' + FONTS[name].family + '"; font-weight: ' + file[1] + '; src: url("/fonts/' + file[0] + '.woff2") format("woff2"); }';
+			}).join(" ");
+		}).join(" ");
+		inner.document.head.appendChild(style);
+	};
+//	the terminal measures the letters when the font is set, it has to be there by then
+	var useFont = function(inner) {
+		var name = preferences.font, family = FONTS[name].family;
+		var use = function() {
+			if (frame && frame.contentWindow === inner && preferences.font === name) {
+				inner.term.options.fontFamily = family ? '"' + family + '", monospace' : "monospace";
+				inner.term.fit();
+			}
+		};
+		if (!family) {
+			use();
+			return;
+		}
+		Promise.all(["normal", "bold"].map(function(weight) { return inner.document.fonts.load(weight + ' 11px "' + family + '"'); })).then(use, use);
 	};
 
 //	a thin scrollbar which is only seen while the pointer moves or the terminal scrolls
@@ -549,7 +713,7 @@
 					}
 					return;
 				}
-				inner.term.options.fontFamily = '"JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Menlo, Consolas, monospace';
+								declareFonts(inner);
 				inner.term.options.cursorBlink = true;
 //				tmux asks which terminal this is. It takes an answer after 5 seconds, from a slow browser, as typed text: do not answer.
 				[{ final: "c" }, { prefix: ">", final: "c" }, { prefix: ">", final: "q" }, { prefix: "?", intermediates: "$", final: "p" }].forEach(function(question) {
@@ -580,7 +744,8 @@
 			};
 			ready();
 		});
-		frame.src = terminal.url + "?arg=" + encodeURIComponent(terminal.argument);
+		//		letters drawn as text of the page look like the rest of the WebGUI
+		frame.src = terminal.url + "?rendererType=dom&arg=" + encodeURIComponent(terminal.argument);
 		body.empty().append(frame);
 //		the server of the terminal ends with the shell
 		watcher = setInterval(function() {
@@ -689,7 +854,7 @@
 
 //	Opens the terminal, minimizes it and brings it back at its normal height; the whole window is only for the maximize button
 	var toggle = function() {
-		if (dock && mode !== "minimized" && !host) {
+		if (dock && mode !== "minimized" && (!host || floating())) {
 			setMode("minimized");
 			window.focus();
 		} else {
@@ -713,6 +878,9 @@
 	document.addEventListener("fullscreenchange", function() {
 		var label = document.fullscreenElement ? text.leavefullscreen : text.fullscreen;
 		$(".webterminal-fullscreen").attr({ title: label, "aria-label": label });
+		if (floatButton) {
+			placeWindow();
+		}
 	});
 	window.addEventListener("keydown", shortcut, true);
 //	changed in another tab of the browser

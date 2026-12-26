@@ -36,7 +36,7 @@
 #frmExecPlus > #area_data_frame { display: flex; flex-direction: column; padding: 0; }
 #frmExecPlus > .area_data_top, #frmExecPlus > .area_data_pot { display: none; }
 .command-ide {
-	--cs-mono: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+	--cs-mono: "XigmaNAS Mono", monospace;
 	--cc-bg: #eceff4; --cc-fg: #2e3440; --cc-scheme: light;
 	--cs-page: #ffffff; --cs-text: #22262e; --cs-side: #f8f9fa; --cs-link: var(--txc-a-link, #0000cc); --cs-frame: #c3cad5; --cs-soft: #5b6472; --cs-hover: #eeeff1; --cs-active: #e2e4e6; --cs-active-text: var(--cs-link);
 	display: grid; grid-template-columns: 16rem minmax(0, 1fr);
@@ -53,7 +53,9 @@
 }
 .command-ide.command-wide { grid-template-columns: minmax(0, 1fr); }
 .command-ide.command-wide .command-side { display: none; }
-.command-ide [hidden] { display: none !important; }
+.command-ide [hidden]:not(.command-console:has(> .webterminal-floating)) { display: none !important; }
+/* the floating terminal stays when another panel is shown */
+.command-ide .command-console[hidden]:has(> .webterminal-floating) { display: contents; }
 /* icons */
 .command-icon { flex: none; width: 16px; height: 16px; }
 .command-side .command-icon { width: 13px; height: 13px; }
@@ -80,8 +82,9 @@
 /* right side */
 .command-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 /* the same bar as the one of the terminal at the bottom of the other pages, in the blue of the titles of the WebGUI */
-.command-bar { flex: none; display: flex; align-items: center; gap: 0.3rem; height: 36px; box-sizing: border-box; padding: 0 0.6rem; background: var(--bgc-topic, #95a7c0); color: var(--txc-topic, #ffffff); }
+.command-bar { flex: none; display: flex; align-items: center; gap: 0.3rem; height: 36px; box-sizing: border-box; padding: 0 0.6rem; background: var(--bgc-topic, #95a7c0); background-image: var(--bgi-topic, linear-gradient(#95a7c0, #97aac2, #8197b4)); color: var(--txc-topic, #ffffff); }
 .command-bar .command-gap { flex: 1; }
+.command-tool .svgicon { width: 15px; height: 15px; }
 .command-tool { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; }
 .command-tool:hover { background: rgba(255, 255, 255, 0.22); }
 #command_state { padding: 0.15rem 0.65rem; border-radius: 7px; font-size: 1rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #eeeff1; color: #22262e; }

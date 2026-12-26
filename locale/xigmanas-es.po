@@ -17267,3 +17267,15 @@ msgstr "La terminal no hará caso del teclado ni de lo que se pegue en ella. Sir
 
 msgid "IPv6 must be activated when the interface has no IPv4 address."
 msgstr "IPv6 debe estar activado cuando la interfaz no tiene dirección IPv4."
+
+msgid "Floating window"
+msgstr "Ventana flotante"
+
+msgid "Dock window"
+msgstr "Acoplar ventana"
+
+msgid "Font"
+msgstr "Tipo de letra"
+
+msgid "Font of this device"
+msgstr "La de este equipo"

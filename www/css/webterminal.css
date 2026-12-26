@@ -39,9 +39,12 @@
 .svgicon-close { -webkit-mask-image: url("../images/svg/close.svg"); mask-image: url("../images/svg/close.svg"); }
 .svgicon-compress { -webkit-mask-image: url("../images/svg/compress.svg"); mask-image: url("../images/svg/compress.svg"); }
 .svgicon-copy { -webkit-mask-image: url("../images/svg/copy.svg"); mask-image: url("../images/svg/copy.svg"); }
+.svgicon-dock { -webkit-mask-image: url("../images/svg/dock.svg"); mask-image: url("../images/svg/dock.svg"); }
+.svgicon-float { -webkit-mask-image: url("../images/svg/float.svg"); mask-image: url("../images/svg/float.svg"); }
 .svgicon-download { -webkit-mask-image: url("../images/svg/download.svg"); mask-image: url("../images/svg/download.svg"); }
 .svgicon-expand { -webkit-mask-image: url("../images/svg/expand.svg"); mask-image: url("../images/svg/expand.svg"); }
 .svgicon-fullscreen { -webkit-mask-image: url("../images/svg/fullscreen.svg"); mask-image: url("../images/svg/fullscreen.svg"); }
+.svgicon-letters { -webkit-mask-image: url("../images/svg/letters.svg"); mask-image: url("../images/svg/letters.svg"); }
 .svgicon-lock { -webkit-mask-image: url("../images/svg/lock.svg"); mask-image: url("../images/svg/lock.svg"); }
 .svgicon-minimize { -webkit-mask-image: url("../images/svg/minimize.svg"); mask-image: url("../images/svg/minimize.svg"); }
 .svgicon-monitor { -webkit-mask-image: url("../images/svg/monitor.svg"); mask-image: url("../images/svg/monitor.svg"); }
@@ -59,19 +62,19 @@ body#main.webterminal-open { box-sizing: border-box; padding-bottom: var(--webte
 /* icon in the menu */
 .webterminal-grip { position: absolute; left: 0; right: 0; top: -4px; height: 8px; cursor: ns-resize; touch-action: none; }
 /* in the blue of the titles of the WebGUI */
-.webterminal-bar { flex: none; display: flex; align-items: center; gap: 0.3rem; height: 36px; box-sizing: border-box; padding: 0 0.6rem; background: var(--bgc-topic, #95a7c0); color: var(--txc-topic, #ffffff); user-select: none; }
+.webterminal-bar { flex: none; display: flex; align-items: center; gap: 0.3rem; height: 36px; box-sizing: border-box; padding: 0 0.6rem; background: var(--bgc-topic, #95a7c0); background-image: var(--bgi-topic, linear-gradient(#95a7c0, #97aac2, #8197b4)); color: var(--txc-topic, #ffffff); user-select: none; }
 .webterminal-title { flex: none; display: inline-flex; }
-.webterminal-title .svgicon { width: 18px; height: 18px; }
+.webterminal-title .svgicon { width: 16px; height: 16px; }
+.webterminal-bar > button .svgicon { width: 15px; height: 15px; }
 .webterminal-badge { min-width: 0; margin-left: 0.2rem; padding: 0.1rem 0.65rem; border-radius: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #eeeff1; color: #22262e; }
 .webterminal-badge:empty { display: none; }
 .webterminal-bar > button { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; }
 .webterminal-gap { flex: 1; }
-.webterminal-lock { display: none; }
-.webterminal-readonly .webterminal-lock { display: inline-flex; }
+.webterminal-lock { display: none; align-items: center; justify-content: center; width: 28px; height: 28px; }
+.webterminal-readonly .webterminal-lock { display: inline-flex; flex: none; }
 .webterminal-bar > button:hover { background: rgba(255, 255, 255, 0.22); }
 .webterminal-panel button:hover { background: rgba(128, 128, 128, 0.25); }
 .webterminal-bar button:focus-visible, .webterminal-panel button:focus-visible { outline: 2px solid #3875d6; }
-.webterminal-bar .webterminal-settings { padding: 0 6px; font: inherit; font-size: 1.15em; font-weight: bold; }
 .webterminal-panel { position: absolute; right: 8px; bottom: calc(100% + 6px); z-index: 2; box-sizing: border-box; width: 230px; max-height: calc(100vh - var(--webterminal-height) - 14px); overflow-y: auto; padding: 4px 12px 12px; border: 1px solid #c9ccd4; border-radius: 8px; background: #fafafa; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
 .webterminal-tall .webterminal-panel { top: 44px; bottom: auto; max-height: calc(var(--webterminal-height) - 52px); }
 .webterminal-panel[hidden] { display: none; }
@@ -87,7 +90,8 @@ body#main.webterminal-open { box-sizing: border-box; padding-bottom: var(--webte
 .webterminal-panel .webterminal-keys { width: 100%; box-sizing: border-box; }
 .webterminal-panel .webterminal-recording { border-color: #3875d6; background: rgba(56, 117, 214, 0.15); }
 .webterminal-hint { margin: 3px 0 0; opacity: 0.7; }
-.webterminal-lock .svgicon, .webterminal-panel .svgicon { width: 14px; height: 14px; }
+.webterminal-lock .svgicon { width: 15px; height: 15px; }
+.webterminal-panel .svgicon { width: 14px; height: 14px; }
 .webterminal-body { flex: 1; min-height: 0; display: flex; padding: 4px 0 0 8px; }
 .webterminal-body iframe { flex: 1; border: 0; min-width: 0; opacity: 0; }
 .webterminal-body .webterminal-ready { opacity: 1; }
@@ -109,3 +113,11 @@ body#main.webterminal-open { box-sizing: border-box; padding-bottom: var(--webte
 .command-bar .webterminal-bar { position: relative; padding: 0; background: none; }
 .command-bar .webterminal-bar .webterminal-panel { top: calc(100% + 0.6rem); right: 0; bottom: auto; max-height: 75vh; font: 1rem Tahoma, Verdana, Arial, Helvetica, sans-serif; color: var(--cs-text); }
 .command-bar :is(.webterminal-minimize, .webterminal-title, .webterminal-badge, .webterminal-gap) { display: none; }
+/* floating window */
+.webterminal.webterminal-floating { box-sizing: border-box; position: fixed; right: auto; bottom: auto; z-index: 1000; flex: none; min-width: 320px; min-height: 180px; max-width: 100vw; max-height: 100vh; border: 1px solid #8894ab; border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); resize: both; overflow: hidden; }
+.webterminal-floating .webterminal-bar { cursor: move; touch-action: none; }
+.webterminal-floating .webterminal-body { padding-bottom: 8px; }
+.webterminal-floating .webterminal-grip, .webterminal-floating .webterminal-maximize { display: none; }
+.webterminal-floating.webterminal-minimized { resize: none; min-height: 36px; }
+.webterminal-floating > .webterminal-panel { top: 40px; bottom: auto; max-height: calc(100% - 46px); }
+.webterminal-floating:fullscreen { left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; }

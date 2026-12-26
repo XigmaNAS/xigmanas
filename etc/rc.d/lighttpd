@@ -252,6 +252,7 @@ mimetype.assign	= (
   ".jpeg"	=>	"image/jpeg",
   ".png"	=>	"image/png",
   ".svg"	=>	"image/svg+xml",
+  ".woff2"	=>	"font/woff2",
   ".xbm"	=>	"image/x-xbitmap",
   ".xpm"	=>	"image/x-xpixmap",
   ".xwd"	=>	"image/x-xwindowdump",
@@ -409,13 +410,15 @@ EOF
 	fi
 	# Terminals of the WebGUI, see /etc/webterminal
 	if [ -x /usr/local/bin/ttyd ]; then
-		for _slot in 1 2 3 4; do
+		_slot=1
+		while [ ${_slot} -le 64 ]; do
 			cat <<-EOF >> ${lighttpd_conf}
 				\$HTTP["url"] =~ "^/terminal/${_slot}/" {
 					proxy.server = ( "" => (( "host" => "/var/run/webterminal/${_slot}/ttyd.sock", "disable-time" => 0 )) )
 					proxy.header = ( "upgrade" => "enable" )
 				}
 			EOF
+			_slot=$((_slot + 1))
 		done
 	fi
 	# Is authentication (RFC 2617) required?

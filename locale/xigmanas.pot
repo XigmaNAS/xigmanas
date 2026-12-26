@@ -14955,3 +14955,15 @@ msgstr ""
 
 msgid "IPv6 must be activated when the interface has no IPv4 address."
 msgstr ""
+
+msgid "Floating window"
+msgstr ""
+
+msgid "Dock window"
+msgstr ""
+
+msgid "Font"
+msgstr ""
+
+msgid "Font of this device"
+msgstr ""

@@ -54,7 +54,7 @@ class WebTerminal {
 	public const SERVER = '/usr/local/bin/ttyd';
 	public const KEEPER = '/bin/tmux';
 //	the same number as in /etc/webterminal and /etc/rc.d/lighttpd
-	public const SLOTS = 4;
+	public const SLOTS = 64;
 
 	/**
 	 *	@return bool True if the current user can open a terminal.
@@ -74,6 +74,8 @@ class WebTerminal {
 				'minimize' => gettext('Minimize'),
 				'maximize' => gettext('Maximize'),
 				'restore' => gettext('Restore'),
+				'float' => gettext('Floating window'),
+				'dock' => gettext('Dock window'),
 				'fullscreen' => gettext('Full screen'),
 				'leavefullscreen' => gettext('Exit full screen'),
 				'stop' => gettext('Stop'),
@@ -88,6 +90,8 @@ class WebTerminal {
 				'noshortcut' => gettext('No shortcut'),
 				'keys' => gettext('Keyboard shortcut'),
 				'settings' => gettext('Terminal settings'),
+				'font' => gettext('Font'),
+				'devicefont' => gettext('Font of this device'),
 				'size' => gettext('Font size'),
 				'defaultsize' => gettext('Reset to default size'),
 				'wheel' => gettext('You can also hold Ctrl and scroll to change it.'),
@@ -123,7 +127,7 @@ class WebTerminal {
 			return ['error' => 'jail'];
 		endif;
 		$session = self::session_file();
-		foreach(glob(self::DIRECTORY . '/[1-9]') ?: [] as $directory):
+		foreach(glob(self::DIRECTORY . '/[0-9]*') ?: [] as $directory):
 			if(self::belongs($directory,$session) && @file_get_contents($directory . '/jail') === $jail && !self::connected($directory)):
 				return self::connection($directory);
 			endif;
@@ -211,7 +215,7 @@ class WebTerminal {
 	 *	@return string Empty if there is no such terminal.
 	 */
 	private static function directory(mixed $id): string {
-		if(!is_string($id) || preg_match('/\A([1-9])-([0-9a-f]{32})\z/',$id,$part) !== 1):
+		if(!is_string($id) || preg_match('/\A([1-9][0-9]?)-([0-9a-f]{32})\z/',$id,$part) !== 1):
 			return '';
 		endif;
 		$directory = self::DIRECTORY . '/' . $part[1];

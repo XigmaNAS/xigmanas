@@ -45,7 +45,7 @@ $(function() {
 		$(".command-panel, .command-console").each(function() { this.hidden = this.id !== name; });
 		$(".command-side [data-panel]").each(function() { $(this).parent().toggleClass("active", $(this).attr("data-panel") === name); });
 		$("#command_terminal_bar").prop("hidden", name !== "panel_terminal");
-		label = name === "panel_terminal" && place !== "" ? place : $(".command-side [data-panel=" + name + "] span").text();
+		label = name === "panel_terminal" ? place : $(".command-side [data-panel=" + name + "] span").text();
 		state.text(label);
 	};
 //	a message takes the place of the name of the tool for a moment
