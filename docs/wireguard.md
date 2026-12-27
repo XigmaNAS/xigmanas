@@ -73,14 +73,14 @@ Address = 10.99.0.2/32
 
 [Peer]
 PublicKey = <public key of the NAS>
-AllowedIPs = 10.99.0.1/32, 192.168.1.10/32
+AllowedIPs = 10.99.0.1/32, 192.168.1.105/32
 Endpoint = vpn.example.com:51820
 PersistentKeepalive = 25
 ```
 
 Each device needs its own key and its own address: `10.99.0.3/32` for the next one, and so on.
 
-`192.168.1.10` stands for the address of the NAS in your home network. Use your own. It is needed for the
+`192.168.1.105` stands for the address of the NAS in your home network. Use your own. It is needed for the
 WebGUI, which listens only on that address and not on the address inside the tunnel.
 
 ## Open the WebGUI from outside
@@ -101,7 +101,38 @@ The entries are separated by spaces. Save, and restart the WebGUI if the page st
 option **Restart WebGUI** in the console menu.
 
 Then activate the tunnel on the device, with mobile data or another network, and open
-`http://192.168.1.10`, the address of the NAS in your home network.
+`http://192.168.1.105`, the address of the NAS in your home network.
+
+## Example: test it from a mobile network
+
+This is a setup that was tested with a phone on mobile data and a router with pfSense.
+
+**1. Forward the port in pfSense.** In **Firewall > NAT > Port Forward** click **Add**:
+
+| Field | Value |
+|---|---|
+| Interface | WAN |
+| Protocol | UDP |
+| Destination | WAN address |
+| Destination port range | `51821` to `51821` |
+| Redirect target IP | `192.168.1.105`, the NAS |
+| Redirect target port | `51820`, the **UDP Port** of the NAS |
+
+Keep **Add associated filter rule**, click **Save** and then **Apply Changes**. The outside port can be the
+same `51820`. Here it is another one, so it does not collide with other VPNs on the router.
+
+![The port forward rule in pfSense](images/wireguard/pfsense-rule.png)
+
+**2. Set up the phone.** The **Endpoint** is the public address of your router, or a name that points to it,
+with the outside port. pfSense shows the address in **Status > Interfaces > WAN**. The app of this example is
+in Spanish:
+
+![The tunnel in the WireGuard app](images/wireguard/phone-tunnel.png)
+
+**3. Test it.** Turn off Wi-Fi, activate the tunnel and open `http://192.168.1.105`. The login page of the
+NAS appears, and the app shows the received and sent data and the time of the last handshake.
+
+![The login page of the NAS on the phone](images/wireguard/phone-login.png)
 
 ## Connect two NAS
 
