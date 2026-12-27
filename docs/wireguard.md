@@ -27,6 +27,12 @@ You need:
 5. Click **Apply**. A key pair is created and the **Public Key** is shown. You need it for every device.
 6. Forward this UDP port in your router to the NAS.
 
+![The WireGuard settings with Enable selected](images/wireguard/settings.png)
+
+After **Apply** the page shows that the service is running, and the public key of the NAS:
+
+![The WireGuard service running](images/wireguard/status.png)
+
 | Setting | Meaning |
 |---|---|
 | Interface Address | One or more addresses, separated by commas, IPv4 or IPv6 |
@@ -44,15 +50,19 @@ The app creates a key pair and shows its public key.
 
 On the NAS open the tab **Peers** and add a peer:
 
+![The form to add a peer, filled in for a phone](images/wireguard/peer-add.png)
+
 | Field | Value |
 |---|---|
 | Name | For example `phone` |
 | Public Key | The public key shown by the app |
 | Allowed IPs | The address of this device: `10.99.0.2/32` |
 | Endpoint | Empty, a phone has no fixed address |
-| Keepalive | Empty, the device sends it |
+| Keepalive | Empty, the device sends it. The form comes with `25`: delete it |
 
-Click **Add**, then **Apply changes**.
+Click **Add**, then **Apply changes**. The peer is in the list:
+
+![The list of peers](images/wireguard/peers.png)
 
 Then complete the tunnel on the device:
 
