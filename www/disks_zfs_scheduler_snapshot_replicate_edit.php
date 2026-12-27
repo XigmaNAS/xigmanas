@@ -303,7 +303,15 @@ $content->
 		pop()->
 		push()->
 		addTBODY()->
+			c2_titleline(gettext('Source'))->
 			c2($cops['path'],$sphere,true,$cops['path']->is_readonly_rowmode($isrecordnewornewmodify))->
+			c2($cops['recursive'],$sphere,false,$cops['recursive']->is_readonly_rowmode($isrecordnewornewmodify))->
+			c2($cops['exclude'],$sphere,false,$cops['exclude']->is_readonly_rowmode($isrecordnewornewmodify))->
+		pop()->
+		push()->
+		addTBODY()->
+			c2_separator()->
+			c2_titleline(gettext('Destination'))->
 			c2($cop->get_destination_type(),$sphere,true,false)->
 			c2($cops['target'],$sphere,true,$cops['target']->is_readonly_rowmode($isrecordnewornewmodify))->
 		pop()->
@@ -319,17 +327,26 @@ $content->
 			c2($cops['host_key'],$sphere,false,$cops['host_key']->is_readonly_rowmode($isrecordnewornewmodify))->
 			c2_textinfo('fingerprint',gettext('Host Key Fingerprint'),$fingerprint)->
 		pop()->
+		push()->
 		addTBODY()->
+			c2_textinfo('copypath',gettext('Copy Location'),'')->
 			c2_separator()->
-			c2($cops['recursive'],$sphere,false,$cops['recursive']->is_readonly_rowmode($isrecordnewornewmodify))->
-			c2($cops['exclude'],$sphere,false,$cops['exclude']->is_readonly_rowmode($isrecordnewornewmodify))->
+			c2_titleline(gettext('Retention on the Destination'))->
 			c2($cops['keep_destination'],$sphere,false,$cops['keep_destination']->is_readonly_rowmode($isrecordnewornewmodify))->
 			c2($cops['keep_daily'],$sphere,false,$cops['keep_daily']->is_readonly_rowmode($isrecordnewornewmodify))->
 			c2($cops['keep_weekly'],$sphere,false,$cops['keep_weekly']->is_readonly_rowmode($isrecordnewornewmodify))->
 			c2($cops['keep_monthly'],$sphere,false,$cops['keep_monthly']->is_readonly_rowmode($isrecordnewornewmodify))->
+		pop()->
+		push()->
+		addTBODY()->
+			c2_separator()->
+			c2_titleline(gettext('Options'))->
 			c2($cops['bandwidth_limit'],$sphere,false,$cops['bandwidth_limit']->is_readonly_rowmode($isrecordnewornewmodify))->
 			c2($cops['description'],$sphere,false,$cops['description']->is_readonly_rowmode($isrecordnewornewmodify))->
+		pop()->
+		addTBODY()->
 			c2_separator()->
+			c2_titleline(gettext('Schedule'))->
 			c2_scheduler($cops,$sphere,false,$cops['scheduler']->is_readonly_rowmode($isrecordnewornewmodify));
 $buttons = $document->add_area_buttons();
 if($isrecordnew):
@@ -355,5 +372,23 @@ $('#destinationtype').on('change',function() {
 	$('#destination').prop('required',!remote);
 	$('#remotehost,#remotedataset').prop('required',remote);
 }).trigger('change');
+//	excluded datasets only make sense for a recursive task
+$('#recursive').on('change',function() {
+	$('#exclude_tr').toggle(this.checked);
+}).trigger('change');
+//	show where the copy is going to be: <destination>/<last name of the source>
+function copy_location() {
+	var name = String($('#path').val() || '').split('/').pop();
+	var remote = $('#destinationtype').val() === 'remote';
+	var parent = String((remote ? $('#remotedataset').val() : $('#destination').val()) || '').replace(/\/+$/,'');
+	var host = String($('#remotehost').val() || '').trim();
+	var text = '-';
+	if(name !== '' && parent !== '' && (!remote || host !== '')) {
+		text = (remote ? host + ':' : '') + parent + '/' + name;
+	}
+	$('#copypath').text(text);
+}
+$('#path,#destinationtype,#destination,#remotehost,#remotedataset').on('change input',copy_location);
+copy_location();
 EOJ);
 $document->render();
