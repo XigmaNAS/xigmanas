@@ -1637,10 +1637,12 @@ function get_host_ipversion(string $host,string $choice = ''): int {
 	if(filter_var(explode('%',$host)[0],FILTER_VALIDATE_IP,FILTER_FLAG_IPV6) !== false):
 		return 6;
 	endif;
-	if(gethostbynamel($host) !== false):
+//	ask the system like ping does, the first address is the one it prefers
+	$a_address = @socket_addrinfo_lookup($host,null,['ai_socktype' => SOCK_DGRAM]);
+	if(empty($a_address)):
 		return 4;
 	endif;
-	return empty(@dns_get_record($host,DNS_AAAA)) ? 4 : 6;
+	return socket_addrinfo_explain($a_address[0])['ai_family'] === AF_INET6 ? 6 : 4;
 }
 /*
  *	Get local IPv4 address
