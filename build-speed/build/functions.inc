@@ -1075,6 +1075,13 @@ create_image() {
 		return 1
 	fi
 
+	# create_all_images: use the files of the embedded image that was already created.
+	if [ -n "${XIGMANAS_IMAGE_CACHE}" ] && [ -f "${XIGMANAS_IMAGE_CACHE}/image.bin.xz" ]; then
+		echo "===> Using the embedded image of this build again"
+		cp -pf ${XIGMANAS_IMAGE_CACHE}/* ${XIGMANAS_WORKINGDIR} || return 1
+		return 0
+	fi
+
 	# Cleanup.
 	[ -f ${XIGMANAS_WORKINGDIR}/image.bin ] && rm -f ${XIGMANAS_WORKINGDIR}/image.bin
 	[ -f ${XIGMANAS_WORKINGDIR}/image.bin.xz ] && rm -f ${XIGMANAS_WORKINGDIR}/image.bin.xz
@@ -1219,6 +1226,12 @@ create_image() {
 	echo "===> Compress the IMG file"
 	xz -${XIGMANAS_COMPLEVEL}v -T $XIGMANAS_XZ_THREADS -M $XIGMANAS_XZ_MEM_LIMIT $XIGMANAS_WORKINGDIR/image.bin
 	cp $XIGMANAS_WORKINGDIR/image.bin.xz $XIGMANAS_ROOTDIR/${IMGFILENAME}.xz
+	if [ -n "${XIGMANAS_IMAGE_CACHE}" ]; then
+		# image.bin.xz is the last one, create_image looks for it.
+		for i in mfsroot mdlocal.xz mdlocal-mini.xz image.bin.xz; do
+			cp -p $XIGMANAS_WORKINGDIR/$i ${XIGMANAS_IMAGE_CACHE}/$i || return 1
+		done
+	fi
 
 	# Cleanup.
 	[ -d $XIGMANAS_TMPDIR ] && rm -rf $XIGMANAS_TMPDIR
@@ -2044,13 +2057,21 @@ create_all_images() {
 	echo "Build LiveCD-Tin is skipped"
 	echo
 
+	# The embedded image is part of LiveUSB and LiveCD, create it only once.
+	local XIGMANAS_IMAGE_CACHE="${XIGMANAS_WORKINGDIR}/image-cache" result=0
+	rm -rf "${XIGMANAS_IMAGE_CACHE}"
+	mkdir "${XIGMANAS_IMAGE_CACHE}" || return 1
+
 	# List of the images to be generated, comment to disable.
-	create_embedded || return 1
-	create_usb || return 1
-	create_usb_gpt || return 1
-	create_iso || return 1
-	# create_iso_tiny
-	create_full || return 1
+	create_embedded &&
+	create_usb &&
+	create_usb_gpt &&
+	create_iso &&
+	# create_iso_tiny &&
+	create_full || result=1
+
+	rm -rf "${XIGMANAS_IMAGE_CACHE}"
+	[ 0 != $result ] && return 1
 
 	echo "All $XIGMANAS_PRODUCTNAME release images created successfully!"
 	return 0
