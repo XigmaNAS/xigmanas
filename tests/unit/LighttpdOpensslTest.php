@@ -2,7 +2,7 @@
 
 /*
  * The lighttpd port and OpenSSL: which versions make mod_openssl warn that the
- * library is end-of-life.
+ * library is end-of-life, and which OpenSSL the port is built against.
  */
 
 function lighttpd_port_file(string $name): string
@@ -46,6 +46,17 @@ it('warns about an end-of-life OpenSSL', function (int $version) {
     '3.4.0' => 0x30400000,
     '3.6.0' => 0x30600000,
 ]);
+
+it('is built against OpenSSL 3.5 on FreeBSD 14, installed apart from base', function () {
+    preg_match('/^\.if \$\{OSVERSION\} < 1500000\n.*?^\.endif$/ms', lighttpd_port_file('Makefile'), $m);
+
+    expect($m[0] ?? '')
+        ->toContain('OPENSSL35=	${LOCALBASE}/openssl35')
+        ->toContain('--with-openssl-includes=${OPENSSL35}/include')
+        ->toContain('--with-openssl-libs=${OPENSSL35}/lib')
+        ->toContain('${PORTSDIR}/security/openssl')
+        ->toContain('PREFIX=${OPENSSL35}');
+});
 
 it('keeps the patch only for the version it was written for', function () {
     // lighttpd fixes this after 1.4.85 (issue 3327): drop the patch and this test with the update

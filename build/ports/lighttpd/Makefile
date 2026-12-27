@@ -76,4 +76,19 @@ do-install:
 # XigmaNAS® end install
 	@echo "End install to ${XIGMANAS_ROOTFS}"
 
+# FreeBSD 14 ships OpenSSL 3.0, which is end-of-life upstream. Build lighttpd against 3.5
+# (LTS) from ports, installed apart so that the other ports keep building against base.
+.if ${OSVERSION} < 1500000
+OPENSSL35=	${LOCALBASE}/openssl35
+CONFIGURE_ARGS+=	--with-openssl-includes=${OPENSSL35}/include \
+			--with-openssl-libs=${OPENSSL35}/lib
+LDFLAGS+=	-Wl,-rpath,${OPENSSL35}/lib
+
+pre-configure:
+	@if [ ! -e ${OPENSSL35}/lib/libssl.so ]; then \
+		${SETENVI} PATH=${PATH} ${MAKE} -C ${PORTSDIR}/security/openssl \
+			PREFIX=${OPENSSL35} BATCH=yes install clean; \
+	fi
+.endif
+
 .include <bsd.port.mk>
