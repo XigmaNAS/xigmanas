@@ -88,12 +88,10 @@ foreach($ifdescrs as $ifdescr => $ifname):
 			if(isset($sphere_record['gateway']) && $sphere_record['gateway']):
 				$tbody->c2_textinfo('gateway',gettext('Gateway'),$sphere_record['gateway']);
 			endif;
-			if(isset($sphere_record['ipv6addr']) && $sphere_record['ipv6addr']):
-				$tbody->c2_textinfo('ipv6addr',gettext('IPv6 Address'),$sphere_record['ipv6addr']);
-			endif;
-			if(isset($sphere_record['ipv6subnet']) && $sphere_record['ipv6subnet']):
-				$tbody->c2_textinfo('ipv6subnet',gettext('IPv6 Prefix'),$sphere_record['ipv6subnet']);
-			endif;
+			foreach($sphere_record['ipv6addresses'] ?? [] as $k_ipv6 => $ipv6):
+				$title = $ipv6['scope'] === 'link-local' ? gettext('IPv6 Link-Local Address') : gettext('IPv6 Address');
+				$tbody->c2_textinfo('ipv6addr' . ($k_ipv6 ?: ''),$title,sprintf('%s/%s',$ipv6['address'],$ipv6['prefixlen']));
+			endforeach;
 			if(isset($sphere_record['ipv6gateway']) && $sphere_record['ipv6gateway']):
 				$tbody->c2_textinfo('ipv6gateway',gettext('IPv6 Gateway'),$sphere_record['ipv6gateway']);
 			endif;

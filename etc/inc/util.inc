@@ -1735,6 +1735,28 @@ function get_ipv6addr($if) {
 	return !empty($ipaddr) ? $ipaddr : null;
 }
 /*
+ *	IPv6 addresses in the output of ifconfig: global addresses first, then unique local and link-local ones.
+ *	Addresses which cannot be used (yet) and the loopback address are left out.
+ */
+function get_ipv6_addresses(array $ifconfig): array {
+	$a_scope = ['global' => [],'unique-local' => [],'link-local' => []];
+	foreach($ifconfig as $line):
+		if(!preg_match('/^\s+inet6\s+([0-9a-f:.]+)(?:%\S+)?(?:\s+-->\s+\S+)?\s+prefixlen\s+(\d+)(.*)$/i',$line,$m)):
+			continue;
+		endif;
+		if($m[1] === '::1' || preg_match('/\b(tentative|duplicated|detached)\b/',$m[3])):
+			continue;
+		endif;
+		$scope = match(true) {
+			preg_match('/^fe[89ab]/i',$m[1]) === 1 => 'link-local',
+			preg_match('/^f[cd]/i',$m[1]) === 1 => 'unique-local',
+			default => 'global'
+		};
+		$a_scope[$scope][] = ['address' => $m[1],'prefixlen' => $m[2],'scope' => $scope];
+	endforeach;
+	return array_merge(...array_values($a_scope));
+}
+/*
  *	Get local MAC address
  */
 function get_macaddr($if) {
@@ -2066,13 +2088,13 @@ function get_interface_info($if) {
 						$ifinfo['subnet'] = long2ip(hexdec($matches[1]));
 					endif;
 				endif;
-				if(preg_match('/inet6 (\S+)%/',$ici,$matches)):
-					$ifinfo['ipv6addr'] = $matches[1];
-				endif;
-				if(preg_match('/prefixlen (\S+)/',$ici,$matches)):
-					$ifinfo['ipv6subnet'] = $matches[1];
-				endif;
 			endforeach;
+			$a_ipv6 = get_ipv6_addresses($ifconfiginfo ?? []);
+			if(!empty($a_ipv6)):
+				$ifinfo['ipv6addresses'] = $a_ipv6;
+				$ifinfo['ipv6addr'] = $a_ipv6[0]['address'];
+				$ifinfo['ipv6subnet'] = $a_ipv6[0]['prefixlen'];
+			endif;
 		endif;
 	endif;
 	return $ifinfo;
