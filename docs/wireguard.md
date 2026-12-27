@@ -177,6 +177,34 @@ and `::/0` have no effect on the NAS.
 This page covers access to the NAS itself. Reaching other devices of your home network through the tunnel
 needs more setup and is not covered here.
 
+## Is a device connected?
+
+:::{note}
+The status page and the log are not in the revisions named at the top of this page. They come in a later one.
+:::
+
+Open **Diagnostics > Information > WireGuard**. For every peer it shows:
+
+| Line | Meaning |
+|---|---|
+| Latest Handshake | How long ago the device and the NAS agreed on a key. `Never`: it has not connected since the service started |
+| Connects From | The address and port the device connects from |
+| Received, Sent | The data which went through the tunnel since the service started |
+
+![The status of a connected phone](images/wireguard/information.png)
+
+The page refreshes every 5 seconds, **Updated** shows the time. A connected device renews its handshake
+about every two minutes while it sends data. If the time stops changing, reload the page.
+
+## Log
+
+**Diagnostics > Log**, entry **WireGuard**, lists when the service was started and stopped, and its errors,
+for example a configuration which was not accepted.
+
+![The WireGuard log](images/wireguard/log.png)
+
+The log does not list the connections of the devices, use the status page for that.
+
 ## It does not work
 
 Open a shell on the NAS and run:
