@@ -549,7 +549,15 @@ lib_menu() {
 create_checksum_file() {
 	echo "Generating SHA512 CHECKSUM File"
 	XIGMANAS_CHECKSUMFILENAME="${XIGMANAS_PRODUCTNAME}-${XIGMANAS_XARCH}-${XIGMANAS_VERSION}.${XIGMANAS_REVISION}.SHA512-CHECKSUM"
-	cd ${XIGMANAS_ROOTDIR} && sha512 *.img.gz *.xz *.iso *.txz > ${XIGMANAS_ROOTDIR}/${XIGMANAS_CHECKSUMFILENAME}
+	# Only the images of this revision, the folder can have the images of older builds.
+	(
+		cd ${XIGMANAS_ROOTDIR} || exit 1
+		for i in *-${XIGMANAS_VERSION}.${XIGMANAS_REVISION}.img.gz *-${XIGMANAS_VERSION}.${XIGMANAS_REVISION}.img.xz *-${XIGMANAS_VERSION}.${XIGMANAS_REVISION}.iso *-${XIGMANAS_VERSION}.${XIGMANAS_REVISION}.txz; do
+			if [ -f "$i" ]; then
+				sha512 "$i"
+			fi
+		done > ${XIGMANAS_CHECKSUMFILENAME}
+	)
 
 	return 0
 }
