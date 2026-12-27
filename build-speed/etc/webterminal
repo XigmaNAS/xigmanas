@@ -1,0 +1,135 @@
+#!/bin/sh
+#
+# Part of XigmaNAS® (https://www.xigmanas.com).
+# Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
+# All rights reserved.
+#
+# Terminal of the WebGUI, started by common\WebTerminal.
+# Usage: webterminal run <slot>             serve one terminal and watch it
+#        webterminal shell <slot> <token>   called by ttyd when the browser has connected
+#        webterminal login <slot>           called by tmux to start the shell
+# The shell goes on when the page is left or loaded again, the browser only connects to it.
+
+_dir="/var/run/webterminal/$2"
+# seconds without connection, seconds without any input or output
+_timeout_connect=30
+_timeout_idle=3600
+
+webterminal_shell()
+{
+	# The token can be used once. It is not visible in the list of processes until it is used up.
+	mv "${_dir}/token" "${_dir}/token.used" 2> /dev/null || exit 1
+	_token=$(cat "${_dir}/token.used")
+	rm -f "${_dir}/token.used"
+	if [ -z "${_token}" ] || [ "${_token}" != "$1" ]; then
+		exit 1
+	fi
+	if webterminal_tmux has-session 2> /dev/null; then
+		# take the size of the browser first: it changes what is out of sight
+		_rows=$(stty size | cut -d ' ' -f 1)
+		_columns=$(stty size | cut -d ' ' -f 2)
+		if [ "${_rows:-0}" -gt 0 ] && [ "${_columns:-0}" -gt 0 ]; then
+			webterminal_tmux resize-window -x "${_columns}" -y "${_rows}" \; set-option -uw window-size 2> /dev/null
+		fi
+		# what has scrolled out of sight, the rest is drawn by tmux
+		webterminal_tmux capture-pane -p -e -S - -E -1 2> /dev/null
+		# tmux clears the screen, move these lines above it
+		while [ "${_rows:-0}" -gt 0 ]; do
+			echo
+			_rows=$((_rows - 1))
+		done
+		exec /bin/tmux -u -S "${_dir}/tmux" attach-session -d
+	fi
+	exec /bin/tmux -u -S "${_dir}/tmux" -f "${_dir}/tmux.conf" new-session "/bin/sh /etc/webterminal login ${_dir##*/}"
+}
+
+webterminal_login()
+{
+	unset TMUX TMUX_PANE
+	_jail=$(cat "${_dir}/jail")
+	if [ -n "${_jail}" ]; then
+		exec /usr/sbin/jexec -l "${_jail}" /usr/bin/login -fp root
+	fi
+	exec /usr/bin/su -l root
+}
+
+webterminal_tmux()
+{
+	/bin/tmux -u -S "${_dir}/tmux" -f "${_dir}/tmux.conf" "$@"
+}
+
+webterminal_run()
+{
+	umask 077
+	echo $$ > "${_dir}/pid"
+	_session=$(cat "${_dir}/session")
+	# the shell lives in tmux, which nobody notices: no status line and no keys of its own
+	cat > "${_dir}/tmux.conf" <<- 'EOF'
+		set -g default-terminal tmux-256color
+		set -ga terminal-overrides ",xterm*:Tc:smcup@:rmcup@"
+		set -g status off
+		set -g prefix None
+		set -g prefix2 None
+		unbind -a
+		unbind -a -T root
+		set -g mouse off
+		set -g escape-time 0
+		set -g history-limit 10000
+		set -g window-size latest
+		# the page shows the program and its directory
+		set -g automatic-rename on
+		set -g automatic-rename-format "#{pane_current_command}:#{pane_current_path}"
+		set -g allow-rename off
+		set -g set-titles on
+		set -g set-titles-string "#W"
+		set -g exit-empty on
+	EOF
+	# only a name which ends with .sock is a socket in the file system, others are network interfaces
+	/usr/local/bin/ttyd -i "${_dir}/ttyd.sock" -p 0 -b "/terminal/$1/$(cat "${_dir}/secret")" \
+		-a -W -O -m 2 -d 1 -t disableReconnect=true -t disableResizeOverlay=true -t disableLeaveAlert=true \
+		/bin/sh /etc/webterminal shell "$1" &
+	_ttyd=$!
+	_seconds=0
+	_started=""
+	while kill -0 ${_ttyd} 2> /dev/null; do
+		sleep 1
+		_seconds=$((_seconds + 1))
+		# closed by the page, or the user has logged out
+		if [ -e "${_dir}/stop" ] || [ ! -e "${_session}" ]; then
+			break
+		fi
+		if ! webterminal_tmux has-session 2> /dev/null; then
+			# the shell has ended, or nobody has connected
+			if [ -n "${_started}" ] || [ ${_seconds} -ge ${_timeout_connect} ]; then
+				break
+			fi
+			continue
+		fi
+		_started=yes
+		[ $((_seconds % 60)) -eq 0 ] || continue
+		# last input or output
+		_last=$(webterminal_tmux list-windows -F '#{session_activity} #{window_activity}' 2> /dev/null | tr ' ' '\n' | sort -n | tail -n 1)
+		if [ -n "${_last}" ] && [ $(($(date +%s) - _last)) -ge ${_timeout_idle} ]; then
+			break
+		fi
+		# the session of the WebGUI does not expire while the terminal is shown
+		if [ -n "$(webterminal_tmux list-clients 2> /dev/null)" ]; then
+			touch -c "${_session}"
+		fi
+	done
+	webterminal_tmux kill-server 2> /dev/null
+	kill ${_ttyd} 2> /dev/null
+	wait ${_ttyd} 2> /dev/null
+	rm -rf "${_dir}"
+}
+
+case "$2" in
+	[1-9]|[1-5][0-9]|6[0-4]) ;;
+	*) exit 1 ;;
+esac
+case "$1" in
+	run) webterminal_run "$2" ;;
+	shell) webterminal_shell "$3" ;;
+	login) webterminal_login ;;
+	*) exit 1 ;;
+esac

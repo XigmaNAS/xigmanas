@@ -1,0 +1,12 @@
+--- src/mod_openssl.c.orig	2026-12-21 21:00:00.000000000 +0000
++++ src/mod_openssl.c	2026-12-21 21:00:00.000000000 +0000
+@@ -4454,7 +4454,8 @@
+     }
+ 
+   #if OPENSSL_VERSION_NUMBER < 0x40000000L \
+-   && OPENSSL_VERSION_NUMBER != 0x30500000L \
++   && (OPENSSL_VERSION_NUMBER < 0x30500000L \
++       || OPENSSL_VERSION_NUMBER >= 0x30600000L) \
+    && !defined(BORINGSSL_API_VERSION) \
+    && !defined(LIBRESSL_VERSION_NUMBER)
+   if (log_epoch_secs >= 1792728000) /* 23 Oct 2026 */

@@ -1,0 +1,59 @@
+XigmaNAS® 15.2.0.5 - Scytale-BETA
+---------------------------------
+Changes:
+- Upgrade underlying OS to 14.5-RELEASE P5.
+- Upgrade jQuery to version 4.1.0.
+- Upgrade dmidecode to version 3.7.
+- Upgrade e2fsprogs to version 1.47.4.
+- Upgrade open-vm-tools to version 13.0.10.
+- Upgrade microcode amd to version 20251202.
+- Upgrade netatalk to version 4.4.3.
+- Upgrade pecl-APCu to version 5.1.28.
+- Upgrade bash to version 5.3p20.
+- Upgrade arconf to version 5.12.00.B28542.
+- Upgrade python to version 3.12.
+- Upgrade rsync to version 3.5.2.
+- Upgrade samba to version 4.22.11.
+- Upgrade lighttpd to version 1.4.85.
+- Upgrade syncthing to version 2.1.7.
+- Upgrade microcode intel to version 20261110.
+- Upgrade cdialog to version 1.3-20260721.
+- Upgrade zoneinfo to version 2026f.
+- Upgrade php8 to version 8.4.29.
+- Upgrade msmtp to version 1.8.34.
+- Upgrade nano to version 9.4.
+- Upgrade nut to version 2026.11.23.
+- Upgrade transmission to version 4.1.5.
+- Upgrade iperf3 to version 3.22.2.
+- Upgrade gzip to version 1.15.
+- Upgrade phpvirtualbox to version 7.2-4.
+- Upgrade proftpd to version 1.3.9g.
+- Upgrade virtualbox-ose to version 7.2.24.
+- Upgrade tmux to version 3.8a.
+- 
+
+New:
+- 
+
+Fixed:
+- 
+
+Permanent restrictions:
+- It is not possible to format a SoftRAID disk with MSDOS FAT16/32.
+- It is not possible to encrypt a disk partition, only complete disks are supported.
+- AFP shares with TimeMachine support are limited to max. 4 shares.
+Known bugs:
+- If DHCP for IPv4 is used, the IPv6 statically configured DNS server will be
+  overriden by the IPv4 DNS server.
+
+NEED TESTING:
+- IPv6: auto mode.
+- All services using IPv6 address. (NFS, FTP, etc...)
+- Netatalk VFS Samba module (automatically enabled when Netatalk starts) crashes
+  samba when accessing to share.
+- Need to write an online-test procedure.
+
+Help needed:
+- Need help for adding LDAP authentication feature:
+  Main services can be easily authenticated using PAM-LDAP, but is harder for Samba.
+
