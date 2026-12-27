@@ -81,7 +81,7 @@ do-install:
 .if ${OSVERSION} < 1500000
 OPENSSL35=	${LOCALBASE}/openssl35
 OPENSSL35_PORT=	${PORTSDIR}/security/openssl
-OPENSSL35_MAKE=	${SETENVI} PATH=${PATH} ${MAKE} -C ${OPENSSL35_PORT} PREFIX=${OPENSSL35} BATCH=yes
+OPENSSL35_MAKE=	${SETENVI} PATH=${PATH} UNAME_r=${:!uname -r!} UNAME_v="${:!uname -v!}" ${MAKE} -C ${OPENSSL35_PORT} PREFIX=${OPENSSL35} BATCH=yes
 CONFIGURE_ARGS+=	--with-openssl-includes=${OPENSSL35}/include \
 			--with-openssl-libs=${OPENSSL35}/lib
 LDFLAGS+=	-Wl,-rpath,${OPENSSL35}/lib
