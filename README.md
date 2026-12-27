@@ -593,6 +593,22 @@ Docs: example-name
 
 Write `Docs: none` if the feature does not need a page. Repeat the line in the message of the merge commit.
 
+**What happens if something is missing** (a warning does not stop the build):
+
+| The commit has | Result |
+|---|---|
+| `Changelog-New:` and `Docs: <page>`, the page exists | Fine |
+| `Changelog-New:` without `Docs:` | Warning |
+| `Changelog-New:` and `Docs: <page>`, there is no such page | Warning |
+| `Changelog-New:` and `Docs: none` | Fine, no page needed |
+| `Changelog-Changes:` or `Changelog-Fixed:` | No page asked. Update an existing page by hand if it is now wrong |
+| `Changelog: none` | Nothing in the release notes, no page asked |
+| No `Changelog` line at all | It is not in the release notes, and it is listed as forgotten |
+
+Failing unit tests **do** stop the build.
+
+The check only looks for the file: it does not know whether the page is complete or up to date.
+
 ---
 
 ## Tests
