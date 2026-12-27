@@ -1,0 +1,4 @@
+/* tables use the whole width of the text column */
+.table-wrapper table.docutils {
+    width: 100%;
+}

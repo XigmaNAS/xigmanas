@@ -12,6 +12,7 @@ html_theme = 'furo'
 html_title = 'XigmaNAS documentation'
 html_static_path = ['_static']
 html_js_files = ['readthedocs.js']
+html_css_files = ['custom.css']
 # "Edit this page" on every page. To be changed when the documentation has its final repository.
 html_theme_options = {
     'light_logo': 'logo.png',
