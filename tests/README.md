@@ -31,6 +31,7 @@ The **real code** runs with everything around it replaced by stubs. No ZFS, root
 | Services > WireGuard | `support/WireguardPage.php`: `wireguard_request()` | `unit/WireguardPageTest.php` |
 | `etc/inc/wireguard.inc` | | `unit/WireguardIncTest.php` |
 | `etc/rc.d/wireguard` | `support/WireguardRc.php`: `wireguard_rc()` | `unit/WireguardRcTest.php` |
+| lighttpd: OpenSSL end-of-life warning, `build/ports/lighttpd` | | `unit/LighttpdOpensslTest.php` |
 
 `support/stubs.php` has the stubs shared by the pages.
 
