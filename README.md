@@ -19,6 +19,11 @@
 - **[Release names](#release-names)**
 - **[Source code, branches and workflow](#source-code-branches-and-workflow)**
   - [Branches and workflow](#branches-and-workflow)
+- **[Tests](#tests)**
+  - [Run](#run)
+  - [How they work](#how-they-work)
+  - [Add a test](#add-a-test)
+  - [Before you change the code](#before-you-change-the-code)
 
 ---
 
@@ -475,7 +480,8 @@ Also see [Original Dune](https://dune.wikia.com/wiki/Category:Original_Dune) and
 ## Source code, branches and workflow
 
 The source code lives in the [SourceForge SVN repository](https://sourceforge.net/p/xigmanas/code/).
-The GitHub repository is a read-only mirror: do not commit or merge there.
+The GitHub repository is a read-only mirror: do not commit or merge there. The only
+exception is the `docs` branch (documentation), which lives only on GitHub.
 
 ### Branches and workflow
 
@@ -484,8 +490,76 @@ flowchart LR
   E[experimental<br/>drafts] -. what is useful .-> D[branches/develop<br/>daily work]
   D -->|merge when tested| T[trunk<br/>stable]
   T -. bring changes often .-> D
+  T -->|merge what the release needs| M[branches/14.5.0.5<br/>maintenance]
 ```
 
 1. Work in `branches/develop`.
 2. When a change is tested and stable, merge it into `trunk` with `svn merge`.
 3. Bring the changes of `trunk` into `develop` often.
+4. Changes for the maintenance branch `branches/14.5.0.5` go to `trunk` first, then are merged into it
+   with `svn merge`, from the root of the branch.
+5. Write the documentation of a change when it is stable in `develop`, and publish it in the `docs`
+   branch on GitHub after the merge into `trunk`.
+
+---
+
+## Tests
+
+
+Unit tests of the WebGUI, written with [Pest](https://pestphp.com) on top of PHPUnit, with fluent
+expectations. Development only, they are not part of the image.
+
+| Tool | Version |
+|---|---|
+| PHP | 8.4 |
+| Pest | 5.5 |
+| PHPUnit | 13.4 |
+
+The exact versions are in `composer.lock`.
+
+### Run
+
+```sh
+cd tests
+composer install   # first time only
+composer test
+```
+
+`XIGMANAS_SRC=/path/to/sources composer test` tests another source tree.
+
+### How they work
+
+The **real code** runs with everything around it replaced by stubs. No ZFS, root, browser or VM.
+
+| Under test | Support | Tests |
+|---|---|---|
+| Disks > ZFS > Pools > Tools | `support/ZpoolToolsPage.php`: `zpool_request()` | `unit/ZpoolToolsTest.php` |
+| Services > WireGuard | `support/WireguardPage.php`: `wireguard_request()` | `unit/WireguardPageTest.php` |
+| `etc/inc/wireguard.inc` | | `unit/WireguardIncTest.php` |
+| `etc/rc.d/wireguard` | `support/WireguardRc.php`: `wireguard_rc()` | `unit/WireguardRcTest.php` |
+
+`support/stubs.php` has the stubs shared by the pages.
+
+### Add a test
+
+Put it in the file of what it tests:
+
+```php
+it('stops a scrub on the selected pool', function () {
+    $r = zpool_request('scrub', 3, ['pool' => ['tank'], 'option' => 'stop']);
+    expect($r)->toRun("zpool scrub -s 'tank'");
+});
+```
+
+Use `->with([...])` when only the data changes.
+
+To test something new, add `support/<Name>.php` and `unit/<Name>Test.php`. Shared stubs go in
+`support/stubs.php`, never twice.
+
+### Before you change the code
+
+1. Write the test against the current code and see it pass.
+2. Break the code on purpose and see the test fail.
+3. Change the code and run the test again. If it fails, check whether you meant to change that
+   behaviour: if yes, update the test, if not, fix the code.
+4. Try the page by hand: JavaScript, styles and a real system are not tested.
