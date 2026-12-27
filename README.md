@@ -480,7 +480,8 @@ Also see [Original Dune](https://dune.wikia.com/wiki/Category:Original_Dune) and
 ## Source code, branches and workflow
 
 The source code lives in the [SourceForge SVN repository](https://sourceforge.net/p/xigmanas/code/).
-The GitHub repository is a read-only mirror: do not commit or merge there.
+The GitHub repository is a read-only mirror: do not commit or merge there. The only
+exception is the `docs` branch (documentation), which lives only on GitHub.
 
 ### Branches and workflow
 
@@ -489,11 +490,16 @@ flowchart LR
   E[experimental<br/>drafts] -. what is useful .-> D[branches/develop<br/>daily work]
   D -->|merge when tested| T[trunk<br/>stable]
   T -. bring changes often .-> D
+  T -->|merge what the release needs| M[branches/14.5.0.5<br/>maintenance]
 ```
 
 1. Work in `branches/develop`.
 2. When a change is tested and stable, merge it into `trunk` with `svn merge`.
 3. Bring the changes of `trunk` into `develop` often.
+4. Changes for the maintenance branch `branches/14.5.0.5` go to `trunk` first, then are merged into it
+   with `svn merge`, from the root of the branch.
+5. Write the documentation of a change when it is stable in `develop`, and publish it in the `docs`
+   branch on GitHub after the merge into `trunk`.
 
 ---
 
