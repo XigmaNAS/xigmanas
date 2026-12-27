@@ -22,6 +22,7 @@
 - **[Release names](#release-names)**
 - **[Source code, branches and workflow](#source-code-branches-and-workflow)**
   - [Branches and workflow](#branches-and-workflow)
+  - [When to build](#when-to-build)
   - [Commit messages and release notes](#commit-messages-and-release-notes)
 - **[Tests](#tests)**
   - [Run](#run)
