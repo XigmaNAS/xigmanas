@@ -73,14 +73,35 @@ Address = 10.99.0.2/32
 
 [Peer]
 PublicKey = <public key of the NAS>
-AllowedIPs = 10.99.0.1/32
+AllowedIPs = 10.99.0.1/32, 192.168.1.10/32
 Endpoint = vpn.example.com:51820
 PersistentKeepalive = 25
 ```
 
 Each device needs its own key and its own address: `10.99.0.3/32` for the next one, and so on.
 
-Activate the tunnel and open the WebGUI with the address of the NAS inside the tunnel, `10.99.0.1`.
+`192.168.1.10` stands for the address of the NAS in your home network. Use your own. It is needed for the
+WebGUI, which listens only on that address and not on the address inside the tunnel.
+
+## Open the WebGUI from outside
+
+The WebGUI accepts only the addresses in **System > General Setup > Hosts Allow**. When the field is empty,
+that is the home network. Add the network of the tunnel, and keep your home network in the list:
+
+```text
+192.168.1.0/24 10.99.0.0/24
+```
+
+```{warning}
+The field replaces the default, it does not add to it. With only `10.99.0.0/24` in it, the WebGUI no longer
+opens from your home network.
+```
+
+The entries are separated by spaces. Save, and restart the WebGUI if the page still answers with error 403:
+option **Restart WebGUI** in the console menu.
+
+Then activate the tunnel on the device, with mobile data or another network, and open
+`http://192.168.1.10`, the address of the NAS in your home network.
 
 ## Connect two NAS
 
@@ -140,7 +161,8 @@ A working connection has a recent **latest handshake** and counts received and s
 | The settings page says WireGuard is enabled but not running | Run `/etc/rc.d/wireguard start` to see the reason |
 | No latest handshake | The port forwarding in the router, the **Endpoint**, and the public keys on both sides |
 | Handshake, but no answer | **Allowed IPs** on both sides |
-| The WebGUI answers with error 403 | Add `10.99.0.0/24` to **System > General Setup > Hosts Allow** |
+| The WebGUI refuses the connection on `10.99.0.1` | Open it with the home network address of the NAS, and add that address to **AllowedIPs** of the device |
+| The WebGUI answers with error 403 | **Hosts Allow**, see [Open the WebGUI from outside](#open-the-webgui-from-outside) |
 | After a restart of one NAS the tunnel is silent | A side without **Endpoint** waits until the other side connects again. This can take two minutes |
 
 The state of the service is also shown in **Status > Services**.
