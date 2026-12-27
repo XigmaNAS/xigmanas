@@ -1,6 +1,6 @@
 <?php
 /*
-	ZpoolToolsTest.php
+	PoolToolsTest.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -32,7 +32,7 @@
 	of XigmaNAS®, either expressed or implied.
 */
 
-require_once __DIR__ . '/../support/ZpoolToolsPage.php';
+require_once __DIR__ . '/../../../support/Disks/Zfs/PoolToolsPage.php';
 
 //	the commands of a request, and no PHP warning while running it
 expect()->extend('toRun',function(string ...$commands) {

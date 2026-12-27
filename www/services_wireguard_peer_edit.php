@@ -195,7 +195,7 @@ $document->render();
 	<div id="submit">
 		<input name="Submit" type="submit" class="formbtn" value="<?=(isset($uuid) && ($cnid !== false)) ? gtext('Save') : gtext('Add')?>" />
 		<input name="Cancel" type="submit" class="formbtn" value="<?=gtext('Cancel');?>" />
-		<input name="uuid" type="hidden" value="<?=$pconfig['uuid'];?>" />
+		<input name="uuid" type="hidden" value="<?=htmlspecialchars((string)$pconfig['uuid']);?>" />
 	</div>
 <?php
 	include 'formend.inc';

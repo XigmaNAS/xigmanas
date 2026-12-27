@@ -22,6 +22,7 @@
 - **[Release names](#release-names)**
 - **[Source code, branches and workflow](#source-code-branches-and-workflow)**
   - [Branches and workflow](#branches-and-workflow)
+  - [When to build](#when-to-build)
   - [Commit messages and release notes](#commit-messages-and-release-notes)
 - **[Tests](#tests)**
   - [Run](#run)
@@ -517,20 +518,45 @@ exception is the `docs` branch (documentation), which lives only on GitHub.
 ```mermaid
 flowchart LR
   E[experimental<br/>drafts] -. what is useful .-> D[branches/develop<br/>daily work]
-  D --> Q{unit tests pass<br/>and tried by hand?}
+  D -. write its documentation .-> G[docs/drafts/<br/>not published]
+  D -. ports, kernel or build .-> B[test build]
+  D --> Q{unit tests pass and<br/>tried following the draft?}
+  B -.-> Q
+  G -.-> Q
   Q -- no --> D
   Q -- yes: svn merge --> T[trunk<br/>stable]
   T -. merged automatically .-> D
+  T -->|move the draft| P[docs/<br/>published]
+  P -. deployed automatically .-> W[xigmanas.readthedocs.io]
   T -->|merge what the release needs| M[branches/14.5.0.5<br/>maintenance]
+  T --> N[nightly build<br/>when decided]
+  M --> N
 ```
 
 1. Work in `branches/develop`.
-2. When a change is tested and stable, and the tests pass, merge it into `trunk` with `svn merge`.
-3. The changes of `trunk` are merged into `develop` automatically, run `svn update` before you work.
-4. Changes for the maintenance branch `branches/14.5.0.5` go to `trunk` first, then are merged into it
+2. Once a new feature can be used, write its documentation in `docs/drafts/`, in the `docs` branch.
+   What is there is not published.
+3. Try the change by hand following that text: if they do not match, the code or the text is wrong.
+   A change of ports, the kernel or the build scripts needs a test build first, the unit tests do not
+   compile anything.
+4. When the change is tested and stable, and the tests pass, merge it into `trunk` with `svn merge`. Its
+   documentation must be written by then.
+5. After the merge, move the page to `docs/` and say from which revision the feature is available:
+   Read the Docs deploys it by itself. A change of a page which is already published is edited after the
+   merge too. Corrections of the text can be published at any time.
+6. The changes of `trunk` are merged into `develop` automatically, run `svn update` before you work.
+7. Changes for the maintenance branch `branches/14.5.0.5` go to `trunk` first, then are merged into it
    with `svn merge`, from the root of the branch.
-5. Write the documentation of a change when it is stable in `develop`, and publish it in the `docs`
-   branch on GitHub after the merge into `trunk`.
+
+### When to build
+
+| Build | When | What for |
+|---|---|---|
+| Test build, from `develop` | Only for changes of ports, the kernel or the build scripts. The changed port alone is often enough | Try them before the merge |
+| Nightly, from `trunk` and `branches/14.5.0.5` | After the merge, when decided. It does not start by itself | Give it to the users |
+
+A change of the WebGUI can be tried by copying its files to a test machine, without a build. A change of
+a port which is used by both versions is tried on both.
 
 ### Commit messages and release notes
 
@@ -557,6 +583,32 @@ Changelog-Fixed: WireGuard peer form escapes the identifier.
 - A newer `Changelog-Changes: Upgrade samba to version X.` replaces the older line of that program.
 - The notes are read from the history of `trunk` (or of the maintenance branch): when you merge `develop`,
   write the lines **in the message of the merge commit**, those of `develop` are not inherited.
+
+A new feature (`Changelog-New:`) also names its documentation page with `Docs:`, the file name without
+`.md`, in `docs/` or `docs/drafts/` of the `docs` branch:
+
+```
+Changelog-New: Add an example feature.
+Docs: example-name
+```
+
+Write `Docs: none` if the feature does not need a page. Repeat the line in the message of the merge commit.
+
+**What happens if something is missing** (a warning does not stop the build):
+
+| The commit has | Result |
+|---|---|
+| `Changelog-New:` and `Docs: <page>`, the page exists | Fine |
+| `Changelog-New:` without `Docs:` | Warning |
+| `Changelog-New:` and `Docs: <page>`, there is no such page | Warning |
+| `Changelog-New:` and `Docs: none` | Fine, no page needed |
+| `Changelog-Changes:` or `Changelog-Fixed:` | No page asked. Update an existing page by hand if it is now wrong |
+| `Changelog: none` | Nothing in the release notes, no page asked |
+| No `Changelog` line at all | It is not in the release notes, and it is listed as forgotten |
+
+Failing unit tests **do** stop the build.
+
+The check only looks for the file: it does not know whether the page is complete or up to date.
 
 ---
 
@@ -590,14 +642,15 @@ composer test
 
 The **real code** runs with everything around it replaced by stubs. No ZFS, root, browser or VM.
 
-| Under test | Support | Tests |
-|---|---|---|
-| Disks > ZFS > Pools > Tools | `support/ZpoolToolsPage.php`: `zpool_request()` | `unit/ZpoolToolsTest.php` |
-| Services > WireGuard | `support/WireguardPage.php`: `wireguard_request()` | `unit/WireguardPageTest.php` |
-| `etc/inc/wireguard.inc` | | `unit/WireguardIncTest.php` |
-| `etc/rc.d/wireguard` | `support/WireguardRc.php`: `wireguard_rc()` | `unit/WireguardRcTest.php` |
+The folders of `unit/` and `support/` follow the menu of the WebGUI, for example `unit/Disks/Zfs/` or
+`unit/Services/Wireguard/`. Tests of the image build are in `unit/Build/`. `support/` has the code which
+runs what is tested, `support/stubs.php` the stubs shared by all.
 
-`support/stubs.php` has the stubs shared by the pages.
+To run only one part:
+
+```sh
+composer test -- unit/Services/Wireguard
+```
 
 ### Add a test
 
@@ -612,8 +665,8 @@ it('stops a scrub on the selected pool', function () {
 
 Use `->with([...])` when only the data changes.
 
-To test something new, add `support/<Name>.php` and `unit/<Name>Test.php`. Shared stubs go in
-`support/stubs.php`, never twice.
+To test something new, add its folder in `unit/` and, if it needs support code, the same folder in
+`support/`. Shared stubs go in `support/stubs.php`, never twice.
 
 ### Before you change the code
 

@@ -203,3 +203,48 @@ jQuery(function($){
 	$(window).on('load resize',placeAll);
 	placeAll();
 });
+
+// Kind of a ping or traceroute target: 4 or 6 for an address, 0 for a host name, null if it is none of them.
+// Keep in step with get_host_target_kind() of etc/inc/util.inc.
+function hostTargetKind(host) {
+	var ipv4 = /^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
+	if (ipv4.test(host)) return 4;
+	var ipv6 = /^([0-9a-f:.]+)(%[\w.\-]+)?$/i.exec(host);
+	if (ipv6 && ipv6[1].indexOf(':') !== -1) {
+		try {
+			new URL('http://[' + ipv6[1] + ']');
+			return 6;
+		} catch (e) {}
+	}
+	// only digits and dots is a mistyped IPv4 address, not a name
+	if (host.length > 253 || /^[0-9.]*$/.test(host)) return null;
+	var label = '[a-z0-9_]([a-z0-9_\\-]{0,61}[a-z0-9_])?';
+	return new RegExp('^' + label + '(\\.' + label + ')*\\.?$', 'i').test(host) ? 0 : null;
+}
+
+// Tell below the target field what is being typed. An error is only shown once the field is left.
+function watchHostTarget(text) {
+	var field = jQuery('#target'), version = jQuery('#ipversion');
+	var hint = jQuery('<span id="target_hint" aria-live="polite" style="margin-left: 0.6em; font-weight: bold;"></span>').insertAfter(field);
+	function show(done) {
+		var host = field.val().trim(), kind = hostTargetKind(host), message = '', ok = false;
+		if (host !== '') {
+			if (kind === null) {
+				if (done) message = text.invalid;
+			} else if (kind && version.val() && version.val() !== String(kind)) {
+				message = text.mismatch;
+			} else {
+				message = kind ? 'IPv' + kind : text.name;
+				ok = true;
+			}
+		}
+		hint.empty().css('color', ok ? '#2e7d32' : '#c62828');
+		if (message !== '') {
+			var icon = jQuery('<img alt="" style="vertical-align: middle; margin-right: 0.3em;">').attr('src', ok ? text.iconOk : text.iconError);
+			hint.append(icon, document.createTextNode(message));
+		}
+	}
+	field.on('input', function() { show(false); }).on('change blur', function() { show(true); });
+	version.on('change', function() { show(false); });
+	show(true);
+}

@@ -44,6 +44,11 @@ function diag_traceroute_get_sphere() {
 }
 $sphere = diag_traceroute_get_sphere();
 $do_traceroute = false;
+// keep what was typed, also when it does not pass the validation
+$target = is_string($_POST['target'] ?? null) ? trim($_POST['target']) : '';
+$max_ttl = $_POST['max_ttl'] ?? 10;
+$resolve = isset($_POST['resolve']);
+$ipversion = $_POST['ipversion'] ?? '';
 if($_POST):
 	unset($input_errors);
 	// Input validation
@@ -51,22 +56,20 @@ if($_POST):
 	$reqdfieldsn = [gtext('Target'),gtext('Count')];
 	$reqdfieldst = ['string','numeric'];
 	do_input_validation($_POST,$reqdfields,$reqdfieldsn,$input_errors);
+		if($target !== ''):
+			$kind = get_host_target_kind($target);
+			if($kind === null):
+				$input_errors[] = gtext('The target is not a valid IP address or host name.');
+			elseif($kind !== 0 && $ipversion !== '' && $ipversion !== (string)$kind):
+				$input_errors[] = gtext('The target address does not match the selected IP version.');
+			endif;
+		endif;
 	if(empty($input_errors)):
 		$do_traceroute = true;
-		$target = $_POST['target'];
-		$resolve = isset($_POST['resolve']);
-		$max_ttl = $_POST['max_ttl'];
-		$ipversion = $_POST['ipversion'] ?? '';
 		$program = get_host_ipversion($target,$ipversion) === 6 ? '/usr/sbin/traceroute6' : '/usr/sbin/traceroute';
 		$numeric = $resolve ? '' : '-n ';
 		$cmd = sprintf('%1$s %2$s-w 2 -m %3$s %4$s 2>&1',$program,$numeric,escapeshellarg($max_ttl),escapeshellarg($target));
 	endif;
-endif;
-if(!$do_traceroute):
-	$target = '';
-	$max_ttl = 10;
-	$resolve = false;
-	$ipversion = '';
 endif;
 $pgtitle = [gtext('Diagnostics'),gtext('Traceroute')];
 include 'fbegin.inc';
@@ -145,5 +148,10 @@ $document->render();
 	include 'formend.inc';
 ?>
 </td></tr></tbody></table></form>
+<script>
+jQuery(function() {
+	watchHostTarget(<?=json_encode(['name' => gettext('Host name'),'invalid' => gettext('Not a valid IP address or host name'),'mismatch' => gettext('Does not match the IP version'),'iconOk' => $g_img['ena'],'iconError' => $g_img['dis']],JSON_HEX_TAG | JSON_HEX_AMP);?>);
+});
+</script>
 <?php
 include 'fend.inc';

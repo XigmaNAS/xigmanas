@@ -40,7 +40,6 @@ require_once('util.inc');
 //	Permit display of IP address for "auto" NIC
 $if = get_ifname($config['interfaces']['lan']['if']);
 $ipaddr = get_ipaddr($if);
-$ipv6addr = get_ipv6addr($if);
 $if_isboot = @exec('/sbin/sysctl -q -n net.isboot.nic');
 $nic_prefix = @exec('/sbin/sysctl -q -n hw.ibft.nic_prefix');
 $ip_conf = $config['interfaces']['lan']['ipaddr'];
@@ -89,7 +88,15 @@ echo $spc4,$esc("\33[1;34m"),'Visit www.',$producturl,' for regular system updat
 echo $spc8,'WebGUI Address: ',$esc("\33[1;31m"),$webgui_url,$esc("\33[1;31m"),"\n\n";
 echo $spc8,$esc("\33[0;37m"),'LAN Network IPv4 Address:',$esc("\33[0;37m"),' ',$esc("\33[1;33m"),$ipaddr,$esc("\33[0;39m"),"\n";
 if(isset($config['interfaces']['lan']['ipv6_enable'])):
-	echo $spc8,'LAN Network IPv6 Address: ',$esc("\33[1;33m"),$ipv6addr,$esc("\33[0;39m"),"\n";
+//	all addresses which reach beyond the link, the link-local one only if there is no other
+	exec('/sbin/ifconfig ' . escapeshellarg($if) . ' inet6',$ifconfiginfo);
+	$a_ipv6 = get_ipv6_addresses($ifconfiginfo);
+	$a_routed = array_filter($a_ipv6,fn($ipv6) => $ipv6['scope'] !== 'link-local');
+	$a_address = array_column($a_routed ?: $a_ipv6,'address') ?: [''];
+	foreach($a_address as $k_address => $address):
+		$label = $k_address === 0 ? 'LAN Network IPv6 Address: ' : str_repeat(' ',26);
+		echo $spc8,$label,$esc("\33[1;33m"),$address,$esc("\33[0;39m"),"\n";
+	endforeach;
 endif;
 echo $spc8,'LAN Network Interface:    ',$esc("\33[1;33m"),$if,$esc("\33[0;39m"),"\n";
 for($i = 1;isset($config['interfaces']['opt' . $i]); $i++):
