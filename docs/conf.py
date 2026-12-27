@@ -2,7 +2,7 @@ project = 'XigmaNAS'
 author = 'XigmaNAS documentation contributors'
 version = release = '15.2'
 
-extensions = ['myst_parser', 'sphinx_copybutton']
+extensions = ['myst_parser', 'sphinx_copybutton', 'sphinxcontrib.lightbox2']
 myst_enable_extensions = ['colon_fence', 'deflist']
 myst_heading_anchors = 3
 exclude_patterns = ['_build']
