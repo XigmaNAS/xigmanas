@@ -14805,12 +14805,6 @@ msgstr ""
 msgid "Copy To"
 msgstr ""
 
-msgid "Retention on the Destination"
-msgstr ""
-
-msgid "Copy Location"
-msgstr ""
-
 msgid "This NAS"
 msgstr ""
 
