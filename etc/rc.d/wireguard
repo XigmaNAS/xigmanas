@@ -34,6 +34,7 @@ wireguard_enable=${wireguard_enable:-"NO"}
 wireguard_if=${wireguard_if:-"wg0"}
 wireguard_dir=${wireguard_dir:-"/var/etc/wireguard"}
 wireguard_config=${wireguard_config:-"${wireguard_dir}/${wireguard_if}.conf"}
+wireguard_logfile=${wireguard_logfile:-"/var/log/wireguard.log"}
 
 # The private key is written to a file that only root can read.
 wireguard_mkconf()
@@ -59,6 +60,15 @@ wireguard_mkconf()
 		${configxml_file} | /usr/local/bin/xml unesc > "${wireguard_config}" )
 }
 
+# Messages for the console, the system log and the WireGuard log (Diagnostics > Log).
+# The output of wg(8) is never logged, it can repeat lines of the file with the private key.
+wireguard_log()
+{
+	echo "$1"
+	/usr/bin/logger -t "${name}" -p "daemon.${2:-notice}" "$1"
+	echo "$(/bin/date '+%Y-%m-%d %H:%M:%S') $1" >> "${wireguard_logfile}"
+}
+
 # Add a route through the tunnel for every allowed IP of the enabled peers.
 # A default route (prefix length 0) is never added, so the NAS cannot lose its own network by accident.
 wireguard_routes()
@@ -68,7 +78,7 @@ wireguard_routes()
 	for _cidr in `/usr/local/bin/xml sel -t -m "(//wireguard[enable])[1]/peer[enable]" -v "allowedips" -n ${configxml_file} | /usr/bin/tr ',' ' '`; do
 		_prefix=${_cidr#*/}
 		if [ "${_prefix}" = "0" ]; then
-			echo "wireguard: no route added for ${_cidr} (default routes are not allowed)."
+			wireguard_log "no route added for ${_cidr} (default routes are not allowed)." warning
 			continue
 		fi
 		case "${_cidr}" in
@@ -87,11 +97,18 @@ wireguard_start()
 		echo "${name} is already running."
 		return 0
 	fi
-	/sbin/kldload -n if_wg || return 1
+	if ! /sbin/kldload -n if_wg; then
+		wireguard_log "could not load the kernel module if_wg." err
+		return 1
+	fi
 	wireguard_mkconf
-	/sbin/ifconfig ${wireguard_if} create || return 1
+	if ! /sbin/ifconfig ${wireguard_if} create; then
+		wireguard_log "could not create the interface ${wireguard_if}." err
+		return 1
+	fi
 	if ! /usr/bin/wg setconf ${wireguard_if} "${wireguard_config}"; then
 		/sbin/ifconfig ${wireguard_if} destroy
+		wireguard_log "wg(8) rejected the configuration, check the keys and the endpoints of the peers." err
 		return 1
 	fi
 	for _address in `configxml_get "//wireguard/address" | /usr/bin/tr ',' ' '`; do
@@ -102,13 +119,14 @@ wireguard_start()
 	done
 	/sbin/ifconfig ${wireguard_if} up
 	wireguard_routes
-	echo "Started ${desc} on ${wireguard_if}."
+	wireguard_log "Started ${desc} on ${wireguard_if}."
 }
 
 wireguard_stop()
 {
 	if /sbin/ifconfig ${wireguard_if} > /dev/null 2>&1; then
 		/sbin/ifconfig ${wireguard_if} destroy
+		wireguard_log "Stopped ${desc} on ${wireguard_if}."
 	fi
 	/bin/rm -f "${wireguard_config}"
 }

@@ -82,3 +82,36 @@ it('takes the line breaks out of a value',function() {
 it('asks wg(8) for no public key of something that is not a key',function() {
 	expect(wireguard_pubkey('nonsense'))->toBeNull();
 });
+
+//	Diagnostics > Information > WireGuard
+it('reads one value per peer of the running interface',function() {
+	expect(wireguard_show('transfer'))->toBe([PEER_KEY => ['2048','5242880'],OTHER_KEY => ['0','0']])
+		->and(wireguard_wg_log('args'))->toContain('show wg0 transfer');
+});
+
+it('writes bytes with their unit',function(int $bytes,string $text) {
+	expect(wireguard_bytes($bytes))->toBe($text);
+})->with([[0,'0 B'],[1023,'1023 B'],[1024,'1.0 KiB'],[5242880,'5.0 MiB']]);
+
+it('writes the time since a handshake',function(int $seconds,string $text) {
+	expect(wireguard_age($seconds))->toBe($text);
+})->with([[-3,'0 s ago'],[59,'59 s ago'],[60,'1 min 0 s ago'],[108,'1 min 48 s ago'],[3660,'1 h 1 min ago'],[86400,'1 d ago']]);
+
+it('shows the state of each peer',function() {
+	$peers = [
+		['enable' => true,'name' => 'phone','publickey' => PEER_KEY],
+		['enable' => true,'name' => 'laptop','publickey' => OTHER_KEY],
+		['name' => 'old','publickey' => PUBLIC_KEY],
+		['enable' => true,'name' => 'new','publickey' => PSK]
+	];
+	$text = wireguard_info_text($peers,wireguard_show('latest-handshakes'),wireguard_show('transfer'),wireguard_show('endpoints'),1090);
+	[$phone,$laptop,$old,$new] = explode("\n\n",$text);
+	expect($phone)->toContain('Peer: phone','Latest Handshake: 1 min 30 s ago','Connects From: 192.0.2.7:40000','Received: 2.0 KiB','Sent: 5.0 MiB')
+		->and($laptop)->toContain('Latest Handshake: Never','Connects From: Unknown')
+		->and($old)->toContain('Disabled.')
+		->and($new)->toContain('Not active.');
+});
+
+it('says when there are no peers',function() {
+	expect(wireguard_info_text([],[],[],[],0))->toBe('No peers are configured.');
+});

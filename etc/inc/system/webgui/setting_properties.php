@@ -259,6 +259,7 @@ class setting_properties extends grid_properties {
 			'/diag_infos_testparm.php' => gettext('testparm'),
 			'/diag_infos_nfs.php' => gettext('NFS'),
 			'/diag_infos_ftpd.php' => gettext('FTP'),
+			'/diag_infos_wireguard.php' => gettext('WireGuard'),
 			'/diag_infos_rsync_client.php' => gettext('RSYNC Client'),
 			'/diag_infos_netstat.php' => gettext('Netstat'),
 			'/diag_infos_sockets.php' => gettext('Sockets'),

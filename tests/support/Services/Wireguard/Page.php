@@ -169,6 +169,11 @@ case "$1" in
 genkey) echo "' . PRIVATE_KEY . '" ;;
 genpsk) echo "' . PSK . '" ;;
 pubkey) cat >> "' . $work . '/wg.stdin"; echo "' . PUBLIC_KEY . '" ;;
+show) case "$3" in
+	latest-handshakes) printf "%s\\t1000\\n%s\\t0\\n" "' . PEER_KEY . '" "' . OTHER_KEY . '" ;;
+	transfer) printf "%s\\t2048\\t5242880\\n%s\\t0\\t0\\n" "' . PEER_KEY . '" "' . OTHER_KEY . '" ;;
+	endpoints) printf "%s\\t192.0.2.7:40000\\n%s\\t(none)\\n" "' . PEER_KEY . '" "' . OTHER_KEY . '" ;;
+	esac ;;
 esac
 ');
 	chmod("$work/wg",0700);

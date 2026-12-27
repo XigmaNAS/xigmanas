@@ -48,6 +48,7 @@ create) : > "$WORK/up" ;;
 destroy) rm -f "$WORK/up" ;;
 esac',
 		'kldload' => ':',
+		'logger' => ':',
 		'route' => ':',
 		'wg' => '[ -z "$FAKE_SETCONF_FAIL" ]',
 		'xml' => 'case "$*" in
@@ -66,14 +67,14 @@ configxml_get() { echo "$FAKE_ADDRESS"; }
 run_rc_command() { eval "\$${1}_cmd"; }
 ');
 	$script = str_replace(
-		['. /etc/rc.subr','. /etc/configxml.subr','/sbin/ifconfig','/sbin/kldload','/sbin/route','/usr/bin/wg ','/usr/local/bin/xml'],
-		[". $work/rc.subr",':',"$work/bin/ifconfig","$work/bin/kldload","$work/bin/route","$work/bin/wg ","$work/bin/xml"],
+		['. /etc/rc.subr','. /etc/configxml.subr','/sbin/ifconfig','/sbin/kldload','/sbin/route','/usr/bin/logger','/usr/bin/wg ','/usr/local/bin/xml'],
+		[". $work/rc.subr",':',"$work/bin/ifconfig","$work/bin/kldload","$work/bin/route","$work/bin/logger","$work/bin/wg ","$work/bin/xml"],
 		file_get_contents("$root/etc/rc.d/wireguard")
 	);
 	file_put_contents("$work/wireguard",$script);
 	if($env['up'] ?? false) touch("$work/up");
 	$environment = [
-		'PATH' => getenv('PATH'),'WORK' => $work,'wireguard_dir' => "$work/etc",'configxml_file' => "$work/config.xml",
+		'PATH' => getenv('PATH'),'WORK' => $work,'wireguard_dir' => "$work/etc",'wireguard_logfile' => "$work/wireguard.log",'configxml_file' => "$work/config.xml",
 		'FAKE_ADDRESS' => $env['address'] ?? '10.99.0.1/24','FAKE_ALLOWED' => $env['allowed'] ?? '',
 		'FAKE_SETCONF_FAIL' => ($env['setconf_fails'] ?? false) ? '1' : ''
 	];
@@ -85,6 +86,7 @@ run_rc_command() { eval "\$${1}_cmd"; }
 		'status' => $status,'output' => $output,
 		'log' => is_file("$work/log") ? str_replace("$work/etc",'DIR',file_get_contents("$work/log")) : '',
 		'up' => is_file("$work/up"),
+		'events' => is_file("$work/wireguard.log") ? file_get_contents("$work/wireguard.log") : '',
 		'config' => is_file($config),
 		'config_mode' => is_file($config) ? fileperms($config) & 0777 : null,
 		'dir_mode' => is_dir("$work/etc") ? fileperms("$work/etc") & 0777 : null

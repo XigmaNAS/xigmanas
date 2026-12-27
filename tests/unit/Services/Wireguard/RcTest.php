@@ -38,7 +38,7 @@ require_once __DIR__ . '/../../../support/Services/Wireguard/Rc.php';
 it('starts the interface in order, with a file only root can read',function() {
 	$r = wireguard_rc('start');
 	expect($r['status'])->toBe(0)
-		->and($r['log'])->toBe("ifconfig wg0\nkldload -n if_wg\nifconfig wg0 create\nwg setconf wg0 DIR/wg0.conf\nifconfig wg0 inet 10.99.0.1/24 alias\nifconfig wg0 up\n")
+		->and($r['log'])->toBe("ifconfig wg0\nkldload -n if_wg\nifconfig wg0 create\nwg setconf wg0 DIR/wg0.conf\nifconfig wg0 inet 10.99.0.1/24 alias\nifconfig wg0 up\nlogger -t wireguard -p daemon.notice Started WireGuard VPN on wg0.\n")
 		->and($r['config_mode'])->toBe(0600)
 		->and($r['dir_mode'])->toBe(0700);
 });
@@ -57,7 +57,8 @@ it('adds a route for every allowed IP, never a default route',function() {
 
 it('removes the interface again when wg(8) rejects the configuration',function() {
 	$r = wireguard_rc('start',['setconf_fails' => true]);
-	expect($r['status'])->toBe(1)->and($r['up'])->toBeFalse()->and($r['log'])->not->toContain('alias');
+	expect($r['status'])->toBe(1)->and($r['up'])->toBeFalse()->and($r['log'])->not->toContain('alias')
+		->and($r['log'])->toContain('logger -t wireguard -p daemon.err wg(8) rejected the configuration');
 });
 
 it('does nothing when it is already running',function() {
@@ -67,9 +68,16 @@ it('does nothing when it is already running',function() {
 
 it('stops the interface and removes the configuration file',function() {
 	$r = wireguard_rc('stop',['up' => true]);
-	expect($r['log'])->toContain('ifconfig wg0 destroy')->and($r['up'])->toBeFalse()->and($r['config'])->toBeFalse();
+	expect($r['log'])->toContain('ifconfig wg0 destroy','daemon.notice Stopped WireGuard VPN on wg0.')->and($r['up'])->toBeFalse()->and($r['config'])->toBeFalse();
 });
 
 it('reports the state',function(bool $up,int $status) {
 	expect(wireguard_rc('status',['up' => $up])['status'])->toBe($status);
 })->with([[true,0],[false,1]]);
+
+//	Diagnostics > Log > WireGuard
+it('writes its events with date and time to its own log',function() {
+	expect(wireguard_rc('start')['events'])->toMatch('/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d Started WireGuard VPN on wg0\.\n$/')
+		->and(wireguard_rc('stop',['up' => true])['events'])->toContain('Stopped WireGuard VPN on wg0.')
+		->and(wireguard_rc('start',['setconf_fails' => true])['events'])->toContain('rejected the configuration');
+});
