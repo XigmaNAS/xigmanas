@@ -510,27 +510,36 @@ Also see [Original Dune](https://dune.wikia.com/wiki/Category:Original_Dune) and
 
 The source code lives in the [SourceForge SVN repository](https://sourceforge.net/p/xigmanas/code/).
 The GitHub repository is a read-only mirror: do not commit or merge there. The only
-exception is the `docs` branch (documentation), which lives only on GitHub.
+exceptions are the documentation branches, which live only on GitHub: `docs-develop` (drafts) and
+`docs` (published).
 
 ### Branches and workflow
 
 ```mermaid
 flowchart LR
   E[experimental<br/>drafts] -. what is useful .-> D[branches/develop<br/>daily work]
-  D --> Q{unit tests pass<br/>and tried by hand?}
+  D -. write its documentation .-> G[docs-develop<br/>draft on GitHub]
+  D --> Q{unit tests pass and<br/>tried following the draft?}
+  G -.-> Q
   Q -- no --> D
   Q -- yes: svn merge --> T[trunk<br/>stable]
   T -. merged automatically .-> D
+  T -->|publish the draft| P[docs<br/>branch on GitHub]
+  P -. deployed automatically .-> W[xigmanas.readthedocs.io]
   T -->|merge what the release needs| M[branches/14.5.0.5<br/>maintenance]
 ```
 
 1. Work in `branches/develop`.
-2. When a change is tested and stable, and the tests pass, merge it into `trunk` with `svn merge`.
-3. The changes of `trunk` are merged into `develop` automatically, run `svn update` before you work.
-4. Changes for the maintenance branch `branches/14.5.0.5` go to `trunk` first, then are merged into it
+2. Once a change can be used, write its documentation in the `docs/` folder of the `docs-develop`
+   branch. It is a draft, it is not published.
+3. Try the change by hand following that text: if they do not match, the code or the text is wrong.
+4. When the change is tested and stable, and the tests pass, merge it into `trunk` with `svn merge`. Its
+   documentation must be written by then.
+5. After the merge, move the text to the `docs` branch and say from which revision the change is
+   available: Read the Docs deploys it by itself. Corrections of the text can be published at any time.
+6. The changes of `trunk` are merged into `develop` automatically, run `svn update` before you work.
+7. Changes for the maintenance branch `branches/14.5.0.5` go to `trunk` first, then are merged into it
    with `svn merge`, from the root of the branch.
-5. Write the documentation of a change when it is stable in `develop`, and publish it in the `docs`
-   branch on GitHub after the merge into `trunk`.
 
 ### Commit messages and release notes
 
