@@ -1,0 +1,14 @@
+{
+	"description": "Tests of XigmaNAS. Development only, not part of the image.",
+	"require-dev": {
+		"pestphp/pest": "^5.0"
+	},
+	"scripts": {
+		"test": "pest --test-directory=unit"
+	},
+	"config": {
+		"allow-plugins": {
+			"pestphp/pest-plugin": true
+		}
+	}
+}
