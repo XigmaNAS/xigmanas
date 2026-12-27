@@ -19,6 +19,7 @@
 - **[Release names](#release-names)**
 - **[Source code, branches and workflow](#source-code-branches-and-workflow)**
   - [Branches and workflow](#branches-and-workflow)
+  - [Commit messages and release notes](#commit-messages-and-release-notes)
 - **[Tests](#tests)**
   - [Run](#run)
   - [How they work](#how-they-work)
@@ -500,6 +501,32 @@ flowchart LR
    with `svn merge`, from the root of the branch.
 5. Write the documentation of a change when it is stable in `develop`, and publish it in the `docs`
    branch on GitHub after the merge into `trunk`.
+
+### Commit messages and release notes
+
+The release notes of a build are made from these lines in the commit messages:
+
+```
+WireGuard: escape the peer identifier
+
+Free text for the history. It is not part of the release notes.
+
+Changelog-Fixed: WireGuard peer form escapes the identifier.
+```
+
+| Line | Section of the release notes |
+|---|---|
+| `Changelog-New:` | New |
+| `Changelog-Changes:` | Changes |
+| `Changelog-Fixed:` | Fixed |
+| `Changelog: none` | None, nothing for the user |
+
+- A commit can have several of these lines.
+- A long text goes on in the next line, indented.
+- Write them in English, for the user and not about the code.
+- A newer `Changelog-Changes: Upgrade samba to version X.` replaces the older line of that program.
+- The notes are read from the history of `trunk` (or of the maintenance branch): when you merge `develop`,
+  write the lines **in the message of the merge commit**, those of `develop` are not inherited.
 
 ---
 
