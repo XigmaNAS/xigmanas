@@ -730,6 +730,13 @@ create_mdlocal_mini() {
 	return 0
 }
 
+#	Write a tar archive of a folder to stdout, with the files sorted by name.
+#	The order of the folder depends on the filesystem of the build machine (random on ZFS).
+#	Sorted files compress better and the order is the same on every build machine.
+tar_sorted() {
+	(cd "$1" && find . -print0 | LC_ALL=C sort -z | tar -cf - -n --null -T -)
+}
+
 #	Creating msfroot
 make_mfsroot() {
 	echo "-------------------------------------------------------------------------------";
@@ -834,7 +841,7 @@ create_mfsroot() {
 	mkdir -p ${XIGMANAS_TMPDIR}/usr/local
 	mount /dev/${md2} ${XIGMANAS_TMPDIR}/usr/local
 	cd $XIGMANAS_TMPDIR
-	tar -cf - -C $XIGMANAS_ROOTFS ./ | tar -xvpf -
+	tar_sorted $XIGMANAS_ROOTFS | tar -xvpf -
 
 	echo "Creating linker.hints"
 	kldxref -R $XIGMANAS_TMPDIR/boot
@@ -2009,7 +2016,7 @@ create_full() {
 	if [ "${EXTENSION}" = "tgz" ]; then
 		tar cvfz ${FULLFILENAME} -C ${XIGMANAS_TMPDIR} ./
 	elif [ "${EXTENSION}" = "txz" ]; then
-		tar -c -f - -C ${XIGMANAS_TMPDIR} ./ | xz -8 -v -T $XIGMANAS_XZ_THREADS -M $XIGMANAS_XZ_MEM_LIMIT  > ${FULLFILENAME}
+		tar_sorted ${XIGMANAS_TMPDIR} | xz -8 -v -T $XIGMANAS_XZ_THREADS -M $XIGMANAS_XZ_MEM_LIMIT  > ${FULLFILENAME}
 	fi
 
 	# Cleanup.
