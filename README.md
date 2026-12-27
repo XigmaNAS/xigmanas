@@ -2,6 +2,9 @@
 
 ## Contents
 
+- **[Downloads](#downloads)**
+- **[Bugs and support](#bugs-and-support)**
+- **[License](#license)**
 - **[Development Manual: compile XigmaNAS®](#development-manual-compile-xigmanas)**
   - [1. Install FreeBSD XX.X RELEASE](#1-install-freebsd-xxx-release)
   - [2. Update FreeBSD](#2-update-freebsd)
@@ -25,6 +28,31 @@
   - [How they work](#how-they-work)
   - [Add a test](#add-a-test)
   - [Before you change the code](#before-you-change-the-code)
+
+---
+
+## Downloads
+
+- **Official releases:** [SourceForge](https://sourceforge.net/projects/xigmanas/files/).
+- **Nightly builds:** [SourceForge](https://sourceforge.net/projects/xigmanas/files/XigmaNAS-Nightly_Builds/) or
+  [GitHub](https://github.com/rucko24/xigmanas-source-mirror/releases).
+
+> **Nightly builds are for testing only.** They are not official releases: do not use them on a NAS with
+> important data, and back up your configuration first.
+
+## Bugs and support
+
+**Do not open issues or pull requests on GitHub**, this repository is only a mirror and they are not followed. Use:
+
+- [XigmaNAS forum](https://www.xigmanas.com/forums/)
+- SourceForge: [bugs](https://sourceforge.net/p/xigmanas/bugs/),
+  [feature requests](https://sourceforge.net/p/xigmanas/feature-requests/),
+  [patches](https://sourceforge.net/p/xigmanas/patches/)
+
+## License
+
+XigmaNAS® is distributed under the BSD 2-clause license, see the header of the source files. Third-party
+software included in the images has its own licenses, see [www/license.php](www/license.php).
 
 ---
 
@@ -489,8 +517,10 @@ exception is the `docs` branch (documentation), which lives only on GitHub.
 ```mermaid
 flowchart LR
   E[experimental<br/>drafts] -. what is useful .-> D[branches/develop<br/>daily work]
-  D -->|merge when tested| T[trunk<br/>stable]
-  T -. bring changes often .-> D
+  D --> Q{unit tests pass<br/>and tried by hand?}
+  Q -- no --> D
+  Q -- yes: svn merge --> T[trunk<br/>stable]
+  T -. merged automatically .-> D
   T -->|merge what the release needs| M[branches/14.5.0.5<br/>maintenance]
 ```
 
