@@ -69,7 +69,7 @@ function wireguard_run(string $args,string $input = ''): ?string {
  *	Check a WireGuard key: 32 bytes in base64, which is 43 characters and a final '='.
  */
 function wireguard_key_is_valid($key): bool {
-	return is_string($key) && (preg_match('/^[A-Za-z0-9+\/]{43}=$/',$key) === 1);
+	return is_string($key) && (preg_match('/^[A-Za-z0-9+\/]{43}=$/D',$key) === 1);
 }
 /**
  *	@return string|null A new private key.
@@ -100,7 +100,7 @@ function wireguard_cidr_is_valid($cidr): bool {
 		return false;
 	endif;
 	[$ip,$prefix] = explode('/',$cidr);
-	if(preg_match('/^[0-9]{1,3}$/',$prefix) !== 1):
+	if(preg_match('/^[0-9]{1,3}$/D',$prefix) !== 1):
 		return false;
 	endif;
 	if(filter_var($ip,FILTER_VALIDATE_IP,FILTER_FLAG_IPV4) !== false):
@@ -132,7 +132,7 @@ function wireguard_endpoint_is_valid($endpoint): bool {
 	if(!is_string($endpoint)):
 		return false;
 	endif;
-	if(preg_match('/^(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+):([0-9]{1,5})$/',$endpoint,$m) !== 1):
+	if(preg_match('/^(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+):([0-9]{1,5})$/D',$endpoint,$m) !== 1):
 		return false;
 	endif;
 	$port = (int)$m[2];

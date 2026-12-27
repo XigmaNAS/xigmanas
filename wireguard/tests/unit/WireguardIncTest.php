@@ -66,6 +66,15 @@ it('accepts a host and a port as endpoint',function(mixed $endpoint,bool $valid)
 	['2001:db8::1:51820',false],['[nas]:51820',false],['a b:51820',false],[null,false]
 ]);
 
+//	"$" in a regular expression also matches before a final line break
+it('rejects a final line break',function(string $check,string $value) {
+	expect($check($value))->toBeFalse();
+})->with([
+	'key' => ['wireguard_key_is_valid',str_repeat('a',43) . "=\n"],
+	'address' => ['wireguard_cidr_is_valid',"10.99.0.1/24\n"],
+	'endpoint' => ['wireguard_endpoint_is_valid',"vpn.example.com:51820\n"]
+]);
+
 it('takes the line breaks out of a value',function() {
 	expect(wireguard_clean(" a\r\nb "))->toBe('ab')->and(wireguard_clean(['x']))->toBe('');
 });

@@ -189,6 +189,11 @@ describe('peer, form',function() {
 			->and($r->arg('info.presharedkey','text'))->toBe(PSK)
 			->and($r->times('checkbox.removepsk'))->toBe(1);
 	});
+	it('escapes the identifier that comes back from the browser',function() {
+		//	an empty name keeps the form on screen
+		$r = wireguard_request('peer',['uuid' => '"><script>x</script>','name' => ''] + NEW_PEER);
+		expect($r->html)->toContain('value="&quot;&gt;&lt;script&gt;x&lt;/script&gt;"')->not->toContain('<script>x');
+	});
 	it('goes back to the list on cancel',function() {
 		$r = wireguard_request('peer',['Cancel' => 'Cancel'] + NEW_PEER);
 		expect($r->location)->toBe('Location: services_wireguard_peer.php')->and($r->times('write_config'))->toBe(0);
