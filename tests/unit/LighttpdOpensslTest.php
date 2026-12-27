@@ -58,6 +58,14 @@ it('is built against OpenSSL 3.5 on FreeBSD 14, installed apart from base', func
         ->toContain('PREFIX=${OPENSSL35}');
 });
 
+it('installs OpenSSL again when the version of the port changes', function () {
+    expect(lighttpd_port_file('Makefile'))
+        ->toContain('-V PKGVERSION')
+        ->toContain('!= "$$want" ]')
+        ->toContain('clean deinstall install clean')
+        ->toContain('> ${OPENSSL35}/.port-version');
+});
+
 it('keeps the patch only for the version it was written for', function () {
     // lighttpd fixes this after 1.4.85 (issue 3327): drop the patch and this test with the update
     expect(lighttpd_port_file('Makefile'))->toMatch('/^PORTVERSION=\s+1\.4\.85$/m');

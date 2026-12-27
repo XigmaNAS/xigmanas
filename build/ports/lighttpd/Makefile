@@ -80,14 +80,20 @@ do-install:
 # (LTS) from ports, installed apart so that the other ports keep building against base.
 .if ${OSVERSION} < 1500000
 OPENSSL35=	${LOCALBASE}/openssl35
+OPENSSL35_PORT=	${PORTSDIR}/security/openssl
+OPENSSL35_MAKE=	${SETENVI} PATH=${PATH} ${MAKE} -C ${OPENSSL35_PORT} PREFIX=${OPENSSL35} BATCH=yes
 CONFIGURE_ARGS+=	--with-openssl-includes=${OPENSSL35}/include \
 			--with-openssl-libs=${OPENSSL35}/lib
 LDFLAGS+=	-Wl,-rpath,${OPENSSL35}/lib
 
+# Install OpenSSL again when the version of the port changes, so that its fixes arrive.
 pre-configure:
-	@if [ ! -e ${OPENSSL35}/lib/libssl.so ]; then \
-		${SETENVI} PATH=${PATH} ${MAKE} -C ${PORTSDIR}/security/openssl \
-			PREFIX=${OPENSSL35} BATCH=yes install clean; \
+	@want=`${OPENSSL35_MAKE} -V PKGVERSION`; \
+	if [ ! -e ${OPENSSL35}/lib/libssl.so ] || [ "`cat ${OPENSSL35}/.port-version 2>/dev/null`" != "$$want" ]; then \
+		if [ -e ${LOCALBASE}/lib/libssl.so ]; then \
+			${ECHO_MSG} "Remove the openssl package from ${LOCALBASE} before building lighttpd."; exit 1; \
+		fi; \
+		${OPENSSL35_MAKE} clean deinstall install clean && ${ECHO_CMD} "$$want" > ${OPENSSL35}/.port-version; \
 	fi
 .endif
 
