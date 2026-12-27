@@ -560,5 +560,6 @@ To test something new, add `support/<Name>.php` and `unit/<Name>Test.php`. Share
 
 1. Write the test against the current code and see it pass.
 2. Break the code on purpose and see the test fail.
-3. Change the code. The test passes, or you update it because the behaviour changed on purpose.
+3. Change the code and run the test again. If it fails, check whether you meant to change that
+   behaviour: if yes, update the test, if not, fix the code.
 4. Try the page by hand: JavaScript, styles and a real system are not tested.
