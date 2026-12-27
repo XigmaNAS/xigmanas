@@ -1628,6 +1628,22 @@ function get_ifname($if) {
 	endif;
 	return $if;
 }
+// Kind of a ping or traceroute target: 4 or 6 for an address, 0 for a host name, null if it is none of them.
+// Keep in step with hostTargetKind() of www/js/gui.js.
+function get_host_target_kind(string $host): ?int {
+	if(filter_var($host,FILTER_VALIDATE_IP,FILTER_FLAG_IPV4) !== false):
+		return 4;
+	endif;
+	if(preg_match('/^([0-9a-f:.]+)(%[\w.\-]+)?\z/i',$host,$m) && filter_var($m[1],FILTER_VALIDATE_IP,FILTER_FLAG_IPV6) !== false):
+		return 6;
+	endif;
+//	only digits and dots is a mistyped IPv4 address, not a name
+	if(strlen($host) > 253 || preg_match('/^[0-9.]*\z/',$host)):
+		return null;
+	endif;
+	$label = '[a-z0-9_]([a-z0-9_\-]{0,61}[a-z0-9_])?';
+	return preg_match("/^$label(\\.$label)*\\.?\\z/i",$host) ? 0 : null;
+}
 // IP version to use for a host: 4 or 6. $choice is '', '4' or '6', '' decides by the host.
 function get_host_ipversion(string $host,string $choice = ''): int {
 	if($choice === '4' || $choice === '6'):
