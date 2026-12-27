@@ -583,6 +583,16 @@ Changelog-Fixed: WireGuard peer form escapes the identifier.
 - The notes are read from the history of `trunk` (or of the maintenance branch): when you merge `develop`,
   write the lines **in the message of the merge commit**, those of `develop` are not inherited.
 
+A new feature (`Changelog-New:`) also names its documentation page with `Docs:`, the file name without
+`.md`, in `docs/` or `docs/drafts/` of the `docs` branch:
+
+```
+Changelog-New: Add an example feature.
+Docs: example-name
+```
+
+Write `Docs: none` if the feature does not need a page. Repeat the line in the message of the merge commit.
+
 ---
 
 ## Tests
