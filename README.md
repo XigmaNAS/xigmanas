@@ -494,8 +494,8 @@ flowchart LR
 ```
 
 1. Work in `branches/develop`.
-2. When a change is tested and stable, merge it into `trunk` with `svn merge`.
-3. Bring the changes of `trunk` into `develop` often.
+2. When a change is tested and stable, and the tests pass, merge it into `trunk` with `svn merge`.
+3. The changes of `trunk` are merged into `develop` automatically, run `svn update` before you work.
 4. Changes for the maintenance branch `branches/14.5.0.5` go to `trunk` first, then are merged into it
    with `svn merge`, from the root of the branch.
 5. Write the documentation of a change when it is stable in `develop`, and publish it in the `docs`
@@ -516,6 +516,8 @@ expectations. Development only, they are not part of the image.
 | PHPUnit | 13.4 |
 
 The exact versions are in `composer.lock`.
+
+PHP needs the `gettext` extension, also on FreeBSD (`php84-gettext`).
 
 ### Run
 
