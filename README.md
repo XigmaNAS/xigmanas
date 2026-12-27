@@ -505,7 +505,6 @@ flowchart LR
 
 ## Tests
 
-> The WireGuard tests named here are in `branches/develop` until they are merged into `trunk`.
 
 Unit tests of the WebGUI, written with [Pest](https://pestphp.com) on top of PHPUnit, with fluent
 expectations. Development only, they are not part of the image.
