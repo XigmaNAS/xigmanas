@@ -480,22 +480,12 @@ The GitHub repository is a read-only mirror: do not commit or merge there.
 ### Branches and workflow
 
 ```mermaid
-flowchart TD
-  T[(SVN trunk<br/>stable)] -->|svn copy, only once| D[(SVN branches/develop<br/>daily work)]
-  D --> P{Tested<br/>and stable?}
-  P -- no --> D
-  P -- yes: svn merge --> T
+flowchart LR
+  E[experimental<br/>drafts] -. what is useful .-> D[branches/develop<br/>daily work]
+  D -->|merge when tested| T[trunk<br/>stable]
   T -. bring changes often .-> D
-
-  D -. mirror every 10 min .-> GD[GitHub develop]
-  T -. mirror every 10 min .-> GM[GitHub main]
-
-  T --> N[Nightly build]
-
-  E[(SVN experimental<br/>drafts)] -. only what is useful .-> D
 ```
 
 1. Work in `branches/develop`.
 2. When a change is tested and stable, merge it into `trunk` with `svn merge`.
 3. Bring the changes of `trunk` into `develop` often.
-4. Nightly builds are made from `trunk` and from the maintenance branch `branches/14.5.0.5`.
