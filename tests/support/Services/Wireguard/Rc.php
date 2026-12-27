@@ -1,6 +1,6 @@
 <?php
 /*
-	WireguardRc.php
+	Rc.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -38,7 +38,7 @@
  *	The XMLStarlet query that writes wg0.conf is not tested here.
  */
 function wireguard_rc(string $command,array $env = []) : array {
-	$root = getenv('XIGMANAS_SRC') ?: dirname(__DIR__,2);
+	$root = getenv('XIGMANAS_SRC') ?: dirname(__DIR__,4);
 	$work = sys_get_temp_dir() . '/wireguard-rc-' . bin2hex(random_bytes(6));
 	mkdir("$work/bin",0700,true);
 	$fakes = [

@@ -590,14 +590,15 @@ composer test
 
 The **real code** runs with everything around it replaced by stubs. No ZFS, root, browser or VM.
 
-| Under test | Support | Tests |
-|---|---|---|
-| Disks > ZFS > Pools > Tools | `support/ZpoolToolsPage.php`: `zpool_request()` | `unit/ZpoolToolsTest.php` |
-| Services > WireGuard | `support/WireguardPage.php`: `wireguard_request()` | `unit/WireguardPageTest.php` |
-| `etc/inc/wireguard.inc` | | `unit/WireguardIncTest.php` |
-| `etc/rc.d/wireguard` | `support/WireguardRc.php`: `wireguard_rc()` | `unit/WireguardRcTest.php` |
+The folders of `unit/` and `support/` follow the menu of the WebGUI, for example `unit/Disks/Zfs/` or
+`unit/Services/Wireguard/`. Tests of the image build are in `unit/Build/`. `support/` has the code which
+runs what is tested, `support/stubs.php` the stubs shared by all.
 
-`support/stubs.php` has the stubs shared by the pages.
+To run only one part:
+
+```sh
+composer test -- unit/Services/Wireguard
+```
 
 ### Add a test
 
@@ -612,8 +613,8 @@ it('stops a scrub on the selected pool', function () {
 
 Use `->with([...])` when only the data changes.
 
-To test something new, add `support/<Name>.php` and `unit/<Name>Test.php`. Shared stubs go in
-`support/stubs.php`, never twice.
+To test something new, add its folder in `unit/` and, if it needs support code, the same folder in
+`support/`. Shared stubs go in `support/stubs.php`, never twice.
 
 ### Before you change the code
 

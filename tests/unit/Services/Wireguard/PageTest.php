@@ -1,6 +1,6 @@
 <?php
 /*
-	WireguardPageTest.php
+	PageTest.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -32,7 +32,7 @@
 	of XigmaNAS®, either expressed or implied.
 */
 
-require_once __DIR__ . '/../support/WireguardPage.php';
+require_once __DIR__ . '/../../../support/Services/Wireguard/Page.php';
 
 //	no PHP warning while running the request
 expect()->extend('toBeClean',function() {

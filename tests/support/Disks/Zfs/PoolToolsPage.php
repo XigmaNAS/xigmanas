@@ -1,6 +1,6 @@
 <?php
 /*
-	ZpoolToolsPage.php
+	PoolToolsPage.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -38,7 +38,7 @@
  *	XIGMANAS_SRC selects another source tree than the one these tests are in.
  */
 namespace {
-	require_once __DIR__ . '/stubs.php';
+	require_once __DIR__ . '/../../stubs.php';
 
 	function stub_is_dir($d) { return in_array($d,$GLOBALS['dirs'],true); }
 	class co_zpool_info {
@@ -81,7 +81,7 @@ namespace {
 	function zpool_stub_dir() : string {
 		static $work = null;
 		if($work !== null) return $work;
-		$root = getenv('XIGMANAS_SRC') ?: dirname(__DIR__,2);
+		$root = getenv('XIGMANAS_SRC') ?: dirname(__DIR__,4);
 		$work = sys_get_temp_dir() . '/zpool-test-' . getmypid();
 		mkdir($work,0700,true);
 		register_shutdown_function(function() use ($work) { array_map('unlink',glob("$work/*")); rmdir($work); });

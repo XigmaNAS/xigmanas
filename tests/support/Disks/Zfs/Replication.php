@@ -1,6 +1,6 @@
 <?php
 /*
-	ZfsReplicate.php
+	Replication.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -40,7 +40,7 @@
  */
 
 function repl_script(): string {
-	return file_get_contents((getenv('XIGMANAS_SRC') ?: dirname(__DIR__,2)) . '/etc/zfs_replicate.sh');
+	return file_get_contents((getenv('XIGMANAS_SRC') ?: dirname(__DIR__,4)) . '/etc/zfs_replicate.sh');
 }
 
 //	the source code of a function of the script

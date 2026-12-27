@@ -1,6 +1,6 @@
 <?php
 /*
-	WireguardIncTest.php
+	IncTest.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -32,7 +32,7 @@
 	of XigmaNAS®, either expressed or implied.
 */
 
-require_once __DIR__ . '/../support/WireguardPage.php';
+require_once __DIR__ . '/../../../support/Services/Wireguard/Page.php';
 
 //	the real functions of etc/inc/wireguard.inc
 beforeAll(function() { wireguard_stub_dir(); });

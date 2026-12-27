@@ -7,7 +7,7 @@
 
 function lighttpd_port_file(string $name): string
 {
-    $src = getenv('XIGMANAS_SRC') ?: dirname(__DIR__, 2);
+    $src = getenv('XIGMANAS_SRC') ?: dirname(__DIR__, 4);
 
     return file_get_contents("$src/build/ports/lighttpd/$name");
 }

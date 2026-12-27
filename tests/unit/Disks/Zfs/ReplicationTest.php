@@ -1,6 +1,6 @@
 <?php
 /*
-	ZfsReplicateTest.php
+	ReplicationTest.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -32,7 +32,7 @@
 	of XigmaNAS®, either expressed or implied.
 */
 
-require_once __DIR__ . '/../support/ZfsReplicate.php';
+require_once __DIR__ . '/../../../support/Disks/Zfs/Replication.php';
 
 const REPL_PREFIX = 'repl-0000abcd-';
 

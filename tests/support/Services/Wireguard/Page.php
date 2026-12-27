@@ -1,6 +1,6 @@
 <?php
 /*
-	WireguardPage.php
+	Page.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -36,7 +36,7 @@
  *	Runs the pages of Services > WireGuard without a running system. etc/inc/wireguard.inc
  *	is the real one, wg(8) is replaced by a script and everything else by stubs.
  */
-require_once __DIR__ . '/stubs.php';
+require_once __DIR__ . '/../../stubs.php';
 
 const PAGE_MODE_VIEW = 0;
 const PAGE_MODE_EDIT = 1;
@@ -158,7 +158,7 @@ final class WireguardRequest {
 function wireguard_stub_dir() : string {
 	static $work = null;
 	if($work !== null) return $work;
-	$root = getenv('XIGMANAS_SRC') ?: dirname(__DIR__,2);
+	$root = getenv('XIGMANAS_SRC') ?: dirname(__DIR__,4);
 	$work = sys_get_temp_dir() . '/wireguard-test-' . getmypid();
 	mkdir($work,0700,true);
 	register_shutdown_function(function() use ($work) { array_map('unlink',glob("$work/*")); rmdir($work); });

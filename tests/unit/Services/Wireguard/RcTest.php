@@ -1,6 +1,6 @@
 <?php
 /*
-	WireguardRcTest.php
+	RcTest.php
 
 	Part of XigmaNAS® (https://www.xigmanas.com).
 	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
@@ -32,7 +32,7 @@
 	of XigmaNAS®, either expressed or implied.
 */
 
-require_once __DIR__ . '/../support/WireguardRc.php';
+require_once __DIR__ . '/../../../support/Services/Wireguard/Rc.php';
 
 //	etc/rc.d/wireguard
 it('starts the interface in order, with a file only root can read',function() {
