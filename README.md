@@ -518,7 +518,9 @@ exception is the `docs` branch (documentation), which lives only on GitHub.
 flowchart LR
   E[experimental<br/>drafts] -. what is useful .-> D[branches/develop<br/>daily work]
   D -. write its documentation .-> G[docs/drafts/<br/>not published]
+  D -. ports, kernel or build .-> B[test build]
   D --> Q{unit tests pass and<br/>tried following the draft?}
+  B -.-> Q
   G -.-> Q
   Q -- no --> D
   Q -- yes: svn merge --> T[trunk<br/>stable]
@@ -526,12 +528,16 @@ flowchart LR
   T -->|move the draft| P[docs/<br/>published]
   P -. deployed automatically .-> W[xigmanas.readthedocs.io]
   T -->|merge what the release needs| M[branches/14.5.0.5<br/>maintenance]
+  T --> N[nightly build<br/>when decided]
+  M --> N
 ```
 
 1. Work in `branches/develop`.
 2. Once a new feature can be used, write its documentation in `docs/drafts/`, in the `docs` branch.
    What is there is not published.
 3. Try the change by hand following that text: if they do not match, the code or the text is wrong.
+   A change of ports, the kernel or the build scripts needs a test build first, the unit tests do not
+   compile anything.
 4. When the change is tested and stable, and the tests pass, merge it into `trunk` with `svn merge`. Its
    documentation must be written by then.
 5. After the merge, move the page to `docs/` and say from which revision the feature is available:
@@ -540,6 +546,16 @@ flowchart LR
 6. The changes of `trunk` are merged into `develop` automatically, run `svn update` before you work.
 7. Changes for the maintenance branch `branches/14.5.0.5` go to `trunk` first, then are merged into it
    with `svn merge`, from the root of the branch.
+
+### When to build
+
+| Build | When | What for |
+|---|---|---|
+| Test build, from `develop` | Only for changes of ports, the kernel or the build scripts. The changed port alone is often enough | Try them before the merge |
+| Nightly, from `trunk` and `branches/14.5.0.5` | After the merge, when decided. It does not start by itself | Give it to the users |
+
+A change of the WebGUI can be tried by copying its files to a test machine, without a build. A change of
+a port which is used by both versions is tried on both.
 
 ### Commit messages and release notes
 
