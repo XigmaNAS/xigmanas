@@ -37,30 +37,10 @@
  *	dependency is a stub that records its calls.
  *	XIGMANAS_SRC selects another source tree than the one these tests are in.
  */
-namespace common {
-	class arr {
-		static function &make_branch(array &$c,...$k) { foreach($k as $x) { if(!isset($c[$x])) $c[$x] = []; $c = &$c[$x]; } return $c; }
-		static function sort_key(array &$a,$k) { uasort($a,fn($x,$y) => strcmp($x[$k],$y[$k])); return $a; }
-		static function search_ex($n,$h,$k) { foreach($h as $i => $r) { if(($r[$k] ?? null) === $n) return $i; } return false; }
-	}
-}
-namespace gui {
-	class document { function __call($n,$a) { return $this; } }
-}
 namespace {
-	function called(string $name,array $args) {
-		$GLOBALS['calls'][] = [$name,$args];
-		if($name === 'render_command_and_execute'):
-			$GLOBALS['commands'][] = trim("zpool {$args['subcommand']} " . implode(' ',$args['a_param']));
-			return $GLOBALS['exit_code'];
-		endif;
-		return !in_array($name,$GLOBALS['failing'],true);
-	}
+	require_once __DIR__ . '/stubs.php';
+
 	function stub_is_dir($d) { return in_array($d,$GLOBALS['dirs'],true); }
-	function gtext($s) { return $s; }
-	function html_separator2() {}
-	function html_titleline2($title = '') { called('title',['title' => $title]); return ''; }
-	function html_text2($id,$tag,$text) { called('text',['id' => $id,'text' => $text]); }
 	class co_zpool_info {
 		public function configuration_loaded() { return true; }
 		public function __call($n,$a) {
@@ -85,20 +65,13 @@ namespace {
 	 *	What one request did.
 	 */
 	final class ZpoolRequest {
+		use RecordedCalls;
 		public function __construct(public readonly array $calls,public readonly array $commands,public readonly array $warnings) {}
-		public function arg(string $name,string $arg) : mixed {
-			foreach($this->calls as [$n,$a]):
-				if($n === $name) return $a[$arg] ?? null;
-			endforeach;
-			return "<$name not called>";
-		}
-		public function times(string $name) : int { return count(array_filter($this->calls,fn($c) => $c[0] === $name)); }
 		public function titles() : array { return array_column($this->column('title'),'title'); }
 		public function results() : array { return array_column($this->column('render_command_result'),'result'); }
 		public function nextStep() : mixed { return $this->arg('render_submit','pageindex'); }
 		public function offeredPools() : array { return array_keys($this->arg('render_pool_edit','a_items')); }
 		public function devicesFrom() : string { return $this->arg('render_pooldev_edit','a_items')['111']['from']; }
-		private function column(string $name) : array { return array_column(array_values(array_filter($this->calls,fn($c) => $c[0] === $name)),1); }
 	}
 
 	/*
@@ -149,6 +122,10 @@ PHP;
 		$calls = $commands = [];
 		$exit_code = $exit;
 		$GLOBALS['failing'] = $failing;
+		$GLOBALS['overrides'] = ['render_command_and_execute' => function(array $args) {
+			$GLOBALS['commands'][] = trim("zpool {$args['subcommand']} " . implode(' ',$args['a_param']));
+			return $GLOBALS['exit_code'];
+		}];
 		$dirs = ['/dev/gpt','/dev/diskid','/dev'];
 		$config = ['zfs' => ['pools' => ['pool' => []],'vdevices' => ['vdevice' => [
 			['name' => 'vd_mirror','type' => 'mirror','device' => ['/dev/ada6','/dev/ada7']],
