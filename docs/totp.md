@@ -102,9 +102,13 @@ keyboard), see below. This also works for a portal user.
 
 ## Reset at the console
 
+![The console menu with the option 14](images/totp/console-menu.png)
+
 1. In the console menu choose **14) Reset Two-Factor Authentication**.
 2. Select the account, or **All accounts**.
 3. Confirm with **Yes**.
+
+![The question before the reset, with No selected](images/totp/console-reset.png)
 
 The authentication app, the passkeys and the recovery codes of the account are removed, and blocks after
 failed logins are forgotten. **The password is not changed.** Log in and set up two-factor authentication
