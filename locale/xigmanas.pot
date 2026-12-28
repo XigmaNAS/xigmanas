@@ -14343,7 +14343,7 @@ msgstr ""
 msgid "The login also accepts a recovery code, which works only once."
 msgstr ""
 
-msgid "If you lose your phone and your recovery codes, choose \"Reset WebGUI Password\" in the console menu: it sets the default password and turns off two-factor authentication for the administrator account. For a portal user, the administrator has to disable it."
+msgid "If you lose your phone and your recovery codes, choose \"Reset Two-Factor Authentication\" in the console menu: it turns off two-factor authentication for the account you select and keeps its password. It also works for a portal user."
 msgstr ""
 
 msgid "Failed attempts are limited: after %d wrong passwords the address is blocked, and after %d wrong codes the account is blocked, for %d minutes."

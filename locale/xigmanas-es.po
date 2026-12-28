@@ -16654,8 +16654,8 @@ msgstr "Cada clave de acceso queda ligada al nombre de host con el que se añadi
 msgid "The login also accepts a recovery code, which works only once."
 msgstr "También puede entrar con un código de recuperación, válido una sola vez."
 
-msgid "If you lose your phone and your recovery codes, choose \"Reset WebGUI Password\" in the console menu: it sets the default password and turns off two-factor authentication for the administrator account. For a portal user, the administrator has to disable it."
-msgstr "Si se queda sin el teléfono y sin los códigos de recuperación, elija «Reset WebGUI Password» en el menú de la consola: el administrador recupera la contraseña predeterminada y se le quita la autenticación de dos factores. En el caso de un usuario del portal, debe quitársela el administrador."
+msgid "If you lose your phone and your recovery codes, choose \"Reset Two-Factor Authentication\" in the console menu: it turns off two-factor authentication for the account you select and keeps its password. It also works for a portal user."
+msgstr "Si se queda sin el teléfono y sin los códigos de recuperación, elija «Reset Two-Factor Authentication» en el menú de la consola: quita la autenticación de dos factores a la cuenta elegida y conserva su contraseña. También sirve para un usuario del portal."
 
 msgid "Failed attempts are limited: after %d wrong passwords the address is blocked, and after %d wrong codes the account is blocked, for %d minutes."
 msgstr "Hay un límite de fallos: con %d contraseñas erróneas se bloquea la dirección, y con %d códigos erróneos, la cuenta, durante %d minutos."

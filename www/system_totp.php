@@ -746,7 +746,7 @@ endif;
 			'<li>' . gtext('You can use the app, passkeys, or both. Passkeys work only over HTTPS with a certificate the browser trusts, and with a host name, not with an IP address.') . '</li>' .
 			'<li>' . gtext('A passkey only works with the host name it was added with. Keep the recovery codes in case the name changes.') . '</li>' .
 			'<li>' . gtext('The login also accepts a recovery code, which works only once.') . '</li>' .
-			'<li>' . gtext('If you lose your phone and your recovery codes, choose "Reset WebGUI Password" in the console menu: it sets the default password and turns off two-factor authentication for the administrator account. For a portal user, the administrator has to disable it.') . '</li>' .
+			'<li>' . gtext('If you lose your phone and your recovery codes, choose "Reset Two-Factor Authentication" in the console menu: it turns off two-factor authentication for the account you select and keeps its password. It also works for a portal user.') . '</li>' .
 			'<li>' . sprintf(gtext('Failed attempts are limited: after %d wrong passwords the address is blocked, and after %d wrong codes the account is blocked, for %d minutes.'),$limit_failures,$limit_failures,$limit_minutes) . '</li>' .
 			'</ul></div>';
 		html_remark2('note',gtext('Note'),$helpinghand);

@@ -38,13 +38,23 @@ require_once __DIR__ . '/../../support/Console/Menu.php';
 it('numbers the entries without gaps',function() {
 	$numbers = array_keys(console_menu([])['entries']);
 	sort($numbers);
-	expect($numbers)->toBe([1,2,3,4,5,6,7,8,10,11,12,13]);
+	expect($numbers)->toBe([1,2,3,4,5,6,7,8,10,11,12,13,14]);
 });
 
 it('opens the keyboard map with 13',function() {
 	$r = console_menu(['13']);
 	expect($r['entries'][13])->toBe('Console Keyboard Map')
 		->and($r['called'])->toBe(['rc.initial.keymap']);
+});
+
+it('opens the reset of two-factor authentication with 14',function() {
+	$r = console_menu(['14']);
+	expect($r['entries'][14])->toBe('Reset Two-Factor Authentication')
+		->and($r['called'])->toBe(['rc.initial.totp']);
+});
+
+it('does not reset two-factor authentication on a LiveCD with little memory',function() {
+	expect(console_menu(['14'],'x64-liveCD',true)['called'])->toBe([]);
 });
 
 it('does not know the old number any more',function() {
