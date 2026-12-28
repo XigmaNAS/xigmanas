@@ -517,13 +517,15 @@ exception is the `docs` branch (documentation), which lives only on GitHub.
 
 ```mermaid
 flowchart LR
-  E[experimental<br/>drafts] -. what is useful .-> D[branches/develop<br/>daily work]
+  L[local working copy<br/>write and try] --> D[branches/develop<br/>tested work]
+  L -. long or risky work .-> E[experimental/name<br/>work branch]
+  E -. when it works .-> D
   D -. write its documentation .-> G[docs/drafts/<br/>not published]
   D -. ports, kernel or build .-> B[test build]
   D --> Q{unit tests pass and<br/>tried following the draft?}
   B -.-> Q
   G -.-> Q
-  Q -- no --> D
+  Q -- no: fix --> L
   Q -- yes: svn merge --> T[trunk<br/>stable]
   T -. merged automatically .-> D
   T -->|move the draft| P[docs/<br/>published]
@@ -533,7 +535,8 @@ flowchart LR
   M --> N
 ```
 
-1. Work in `branches/develop`.
+1. Work in your local working copy of `branches/develop`. Run `composer test` and try the change before you
+   commit. Long or risky work goes to its own branch in `experimental/`.
 2. Once a new feature can be used, write its documentation in `docs/drafts/`, in the `docs` branch.
    What is there is not published.
 3. Try the change by hand following that text: if they do not match, the code or the text is wrong.
