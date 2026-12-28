@@ -44,5 +44,5 @@ it('does not join the Active Directory again when the join is valid',function() 
 
 it('joins the Active Directory with Kerberos when there is no valid join',function() {
 	$r = samba_ad_start(false);
-	expect($r['log'])->toBe("net ads testjoin\nnet ads join -S dc -U admin%secret\n");
+	expect($r['log'])->toBe("net ads testjoin\nnet ads join -S dc -U admin%two words\n");
 });

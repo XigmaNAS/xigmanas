@@ -51,7 +51,7 @@ echo "net $*" >> "' . $work . '/log"
 	$shell = implode("\n",[
 		'configxml_get_count() { echo 0; }',
 		'get_hast_role() { :; }',
-		'configxml_get() { case "$1" in //ad/domaincontrollername) echo dc;; //ad/username) echo admin;; //ad/password) echo secret;; esac; }',
+		'configxml_get() { case "$1" in //ad/domaincontrollername) echo dc;; //ad/username) echo admin;; //ad/password) echo "two words";; esac; }',
 		str_replace(['/usr/local/bin/net','/etc/rc.d/passdb'],["$work/net",':'],implode("\n",$functions[0])),
 		'rc_arg=start samba_idmap=0 samba_ldap=1 samba_daemons=',
 		'samba_cmd'
