@@ -14,6 +14,7 @@ XigmaNAS is a network-attached storage system based on FreeBSD, with ZFS and a w
 | create a pool and datasets | [](zfs.md) |
 | reach the NAS from outside | [](wireguard.md) |
 | copy my data to another NAS | [](replication.md) |
+| protect the login with a code or a passkey | [](totp.md), [](webauthn.md) |
 
 ```{toctree}
 :hidden:
@@ -23,5 +24,7 @@ upgrade
 zfs
 wireguard
 replication
+totp
+webauthn
 contributing
 ```
