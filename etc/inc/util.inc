@@ -1628,6 +1628,22 @@ function get_ifname($if) {
 	endif;
 	return $if;
 }
+// Kind of a ping or traceroute target: 4 or 6 for an address, 0 for a host name, null if it is none of them.
+// Keep in step with hostTargetKind() of www/js/gui.js.
+function get_host_target_kind(string $host): ?int {
+	if(filter_var($host,FILTER_VALIDATE_IP,FILTER_FLAG_IPV4) !== false):
+		return 4;
+	endif;
+	if(preg_match('/^([0-9a-f:.]+)(%[\w.\-]+)?\z/i',$host,$m) && filter_var($m[1],FILTER_VALIDATE_IP,FILTER_FLAG_IPV6) !== false):
+		return 6;
+	endif;
+//	only digits and dots is a mistyped IPv4 address, not a name
+	if(strlen($host) > 253 || preg_match('/^[0-9.]*\z/',$host)):
+		return null;
+	endif;
+	$label = '[a-z0-9_]([a-z0-9_\-]{0,61}[a-z0-9_])?';
+	return preg_match("/^$label(\\.$label)*\\.?\\z/i",$host) ? 0 : null;
+}
 // IP version to use for a host: 4 or 6. $choice is '', '4' or '6', '' decides by the host.
 function get_host_ipversion(string $host,string $choice = ''): int {
 	if($choice === '4' || $choice === '6'):
@@ -1637,10 +1653,12 @@ function get_host_ipversion(string $host,string $choice = ''): int {
 	if(filter_var(explode('%',$host)[0],FILTER_VALIDATE_IP,FILTER_FLAG_IPV6) !== false):
 		return 6;
 	endif;
-	if(gethostbynamel($host) !== false):
+//	ask the system like ping does, the first address is the one it prefers
+	$a_address = @socket_addrinfo_lookup($host,null,['ai_socktype' => SOCK_DGRAM]);
+	if(empty($a_address)):
 		return 4;
 	endif;
-	return empty(@dns_get_record($host,DNS_AAAA)) ? 4 : 6;
+	return socket_addrinfo_explain($a_address[0])['ai_family'] === AF_INET6 ? 6 : 4;
 }
 /*
  *	Get local IPv4 address
@@ -1715,6 +1733,28 @@ function get_ipv6addr($if) {
 		endif;
 	endforeach;
 	return !empty($ipaddr) ? $ipaddr : null;
+}
+/*
+ *	IPv6 addresses in the output of ifconfig: global addresses first, then unique local and link-local ones.
+ *	Addresses which cannot be used (yet) and the loopback address are left out.
+ */
+function get_ipv6_addresses(array $ifconfig): array {
+	$a_scope = ['global' => [],'unique-local' => [],'link-local' => []];
+	foreach($ifconfig as $line):
+		if(!preg_match('/^\s+inet6\s+([0-9a-f:.]+)(?:%\S+)?(?:\s+-->\s+\S+)?\s+prefixlen\s+(\d+)(.*)$/i',$line,$m)):
+			continue;
+		endif;
+		if($m[1] === '::1' || preg_match('/\b(tentative|duplicated|detached)\b/',$m[3])):
+			continue;
+		endif;
+		$scope = match(true) {
+			preg_match('/^fe[89ab]/i',$m[1]) === 1 => 'link-local',
+			preg_match('/^f[cd]/i',$m[1]) === 1 => 'unique-local',
+			default => 'global'
+		};
+		$a_scope[$scope][] = ['address' => $m[1],'prefixlen' => $m[2],'scope' => $scope];
+	endforeach;
+	return array_merge(...array_values($a_scope));
 }
 /*
  *	Get local MAC address
@@ -2048,13 +2088,13 @@ function get_interface_info($if) {
 						$ifinfo['subnet'] = long2ip(hexdec($matches[1]));
 					endif;
 				endif;
-				if(preg_match('/inet6 (\S+)%/',$ici,$matches)):
-					$ifinfo['ipv6addr'] = $matches[1];
-				endif;
-				if(preg_match('/prefixlen (\S+)/',$ici,$matches)):
-					$ifinfo['ipv6subnet'] = $matches[1];
-				endif;
 			endforeach;
+			$a_ipv6 = get_ipv6_addresses($ifconfiginfo ?? []);
+			if(!empty($a_ipv6)):
+				$ifinfo['ipv6addresses'] = $a_ipv6;
+				$ifinfo['ipv6addr'] = $a_ipv6[0]['address'];
+				$ifinfo['ipv6subnet'] = $a_ipv6[0]['prefixlen'];
+			endif;
 		endif;
 	endif;
 	return $ifinfo;

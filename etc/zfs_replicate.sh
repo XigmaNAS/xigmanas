@@ -71,6 +71,11 @@ load_rc_config msmtp
 PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
 export PATH
 
+# mbuffer looks for its defaults file there. Without it, a run started by the WebGUI begins
+# the message of a failure with a warning of mbuffer instead of the reason.
+HOME="${HOME:-/root}"
+export HOME
+
 _tag="zfsreplicate"
 
 _mode=""
@@ -599,16 +604,13 @@ if [ -n "${_base}" ]; then
 fi
 
 say "sending ${_source}@${_snapshot} to ${_where} ${_incremental}"
-# keep the state of an interrupted transfer, ZFS can only resume a single dataset. After an
-# interrupted recursive transfer the missing datasets are sent one by one, and can be resumed.
-_resumable=""
-[ -n "${_recursive}" ] || _resumable="-s"
-
+# "receive -s" keeps the state of an interrupted transfer. In a recursive one that is the dataset
+# which was on the way, the next attempt resumes it and then sends the ones still missing.
 set -o pipefail
 # the options of send are separate words on purpose
 # shellcheck disable=SC2086
 if ! { zfs send ${_send} ${_incremental} "${_source}@${_snapshot}" | buffer |
-		dst_in /sbin/zfs receive ${_resumable} -u -o readonly=on -x mountpoint -x sharenfs -x sharesmb "${_target}"; } 2>"${_log}"; then
+		dst_in /sbin/zfs receive -s -u -o readonly=on -x mountpoint -x sharenfs -x sharesmb "${_target}"; } 2>"${_log}"; then
 	_error=$( cat "${_log}" )
 #	drop the snapshot only if the destination can be asked, did not receive it and
 #	has nothing to resume, otherwise it is still needed
