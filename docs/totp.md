@@ -85,13 +85,21 @@ the app log in with the password alone. Their settings are kept and work again w
 
 Log in with a **recovery code**, then disable the authenticator app and set it up again.
 
-**Administrator** without phone and recovery codes: at the **console** of the NAS (screen and keyboard)
-choose **3) Reset WebGUI Password**. It sets the default password and turns off two-factor authentication of
-the administrator, passkeys included. Change the password right after you have logged in.
+Without phone and recovery codes the second factor has to be reset at the **console** of the NAS (screen and
+keyboard), see below. This also works for a portal user.
 
-**Portal user** without phone and recovery codes: there is no reset for a single account. The administrator
-has to clear **Two-factor authentication** (and **WebAuthn** for passkeys) in **System > Advanced**, which
-turns it off for everybody until it is selected again.
+## Reset at the console
+
+1. In the console menu choose **14) Reset Two-Factor Authentication**.
+2. Select the account, or **All accounts**.
+3. Confirm with **Yes**.
+
+The authentication app, the passkeys and the recovery codes of the account are removed, and blocks after
+failed logins are forgotten. **The password is not changed.** Log in and set up two-factor authentication
+again.
+
+If you also forgot the administrator password, use **3) Reset WebGUI Password**: it sets the default password
+and turns off two-factor authentication of the administrator.
 
 ## Backup and restore
 
