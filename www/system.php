@@ -59,6 +59,14 @@ $config['system']['username'] ??= 'admin';
 $config['system']['webgui']['auxparam'] ??= [];
 $config['system']['webgui']['certificate'] ??= '';
 $config['system']['webgui']['hostsallow'] ??= '';
+$config['system']['webgui']['listeninterfaces'] ??= '';
+//	additional interfaces the WebGUI can listen on, LAN is always included
+$webgui_opt_interfaces = [];
+foreach($config['interfaces'] as $key => $interface):
+	if(preg_match('/^opt\d+$/',$key) && isset($interface['enable'])):
+		$webgui_opt_interfaces[$key] = $interface['descr'] ?? strtoupper($key);
+	endif;
+endforeach;
 $test = $config['system']['webgui']['hostsallow_disable'] ?? false;
 $config['system']['webgui']['hostsallow_disable'] = is_bool($test) ? $test : true;
 $config['system']['webgui']['privatekey'] ??= '';
@@ -76,6 +84,7 @@ $pconfig['username'] = $config['system']['username'];
 $pconfig['webguiproto'] = $config['system']['webgui']['protocol'];
 $pconfig['webguiport'] = $config['system']['webgui']['port'];
 $pconfig['webguihostsallow'] = $config['system']['webgui']['hostsallow'];
+$pconfig['webguilisten'] = preg_split('/\s+/',$config['system']['webgui']['listeninterfaces'],-1,PREG_SPLIT_NO_EMPTY);
 $pconfig['webguihostsallow_disable'] = $config['system']['webgui']['hostsallow_disable'];
 $pconfig['language'] = $config['system']['language'];
 $pconfig['auxparam'] = implode("\n",$config['system']['webgui']['auxparam']);
@@ -91,6 +100,7 @@ if($_POST):
 	$input_errors = [];
 	$reboot_required = false;
 	$pconfig = $_POST;
+	$pconfig['webguilisten'] = array_values(array_filter(array_keys($webgui_opt_interfaces),fn($key) => isset($_POST["webguilisten_{$key}"])));
 //	Input validation.
 	$reqdfields = ['hostname','username'];
 	$reqdfieldsn = [gtext('Hostname'),gtext('Username')];
@@ -164,6 +174,7 @@ if($_POST):
 		$oldwebguiport = $config['system']['webgui']['port'];
 		$oldwebguihostsallow = $config['system']['webgui']['hostsallow'];
 		$oldwebguihostsallow_disable = $config['system']['webgui']['hostsallow_disable'];
+		$oldwebguilisten = $config['system']['webgui']['listeninterfaces'];
 		$oldlanguage = $config['system']['language'] ?? '';
 		$config['system']['hostname'] = strtolower($_POST['hostname']);
 		$config['system']['domain'] = strtolower($_POST['domain']);
@@ -180,6 +191,7 @@ if($_POST):
 		$config['system']['webgui']['port'] = $_POST['webguiport'];
 		$config['system']['webgui']['hostsallow'] = $_POST['webguihostsallow'];
 		$config['system']['webgui']['hostsallow_disable'] = filter_input(INPUT_POST,'webguihostsallow_disable',FILTER_VALIDATE_BOOL,['flags' => FILTER_REQUIRE_SCALAR,'options' => ['default' => false]]);
+		$config['system']['webgui']['listeninterfaces'] = implode(' ',$pconfig['webguilisten']);
 		$config['system']['language'] = $_POST['language'] ?? '';
 //		Write auxiliary parameters.
 		$config['system']['webgui']['auxparam'] = [];
@@ -241,6 +253,9 @@ if($_POST):
 		endif;
 		if(!$reboot_required):
 			$reboot_required = ($oldwebguihostsallow_disable != ($config['system']['webgui']['hostsallow_disable'] ?? false));
+		endif;
+		if(!$reboot_required):
+			$reboot_required = ($oldwebguilisten !== $config['system']['webgui']['listeninterfaces']);
 		endif;
 		if(!$reboot_required):
 			$reboot_required = ($oldcert != $config['system']['webgui']['certificate']);
@@ -377,6 +392,9 @@ $document->render();
 			html_combobox2('webguiproto',gettext('Protocol'),$pconfig['webguiproto'],['http' => 'HTTP','https' => 'HTTPS'],gettext('Select Hypertext Transfer Protocol (HTTP) or Hypertext Transfer Protocol Secure (HTTPS) for the WebGUI.'),true,false,'webguiproto_change()');
 			html_inputbox2('webguiport',gettext('Port'),$pconfig['webguiport'],gettext('Enter a custom port number for the WebGUI if you want to override the default (80 for HTTP, 443 for HTTPS).'),true,6);
 			html_inputbox2('webguihostsallow',gettext('Hosts Allow'),$pconfig['webguihostsallow'],gettext('Space delimited set of IP or CIDR notation that permitted to access the WebGUI. (empty is the same network of LAN interface)'),false,60);
+			foreach($webgui_opt_interfaces as $key => $descr):
+				html_checkbox2("webguilisten_{$key}",sprintf(gettext('Listen on %s'),htmlspecialchars($descr)),in_array($key,$pconfig['webguilisten']),gettext('The WebGUI is also reachable on this interface. LAN is always included.'));
+			endforeach;
 			$caption = gettext('Enable this option to allow any IP address to access the WebGUI.');
 			$desc = '<strong><span class="red">' . gettext('Security Warning') . '!</span><span> ' . gettext('Enabling this option may expose your system to additional security risk!') . '</span></strong>';
 			html_checkbox2('webguihostsallow_disable',gettext('Ignore Hosts Allow'),!empty($pconfig['webguihostsallow_disable']),$caption,$desc);
