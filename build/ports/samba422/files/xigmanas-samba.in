@@ -714,16 +714,24 @@ samba_cmd() {
 		echo 'Looking for additional processes'
 		if [ 0 -eq ${samba_idmap} ]; then
 			echo 'Connecting to AD service'
-			local _srvname=$(configxml_get "//ad/domaincontrollername")
-			local _username=$(configxml_get "//ad/username")
-			local _password_encoded=$(configxml_get "//ad/password_encoded")
-			if [ -n "${_password_encoded}" ]; then
-				local _password=$(echo ${_password_encoded} | /usr/bin/b64decode -r)
+#			A valid join is kept, join only when there is none, i.e. after a reboot
+#			FreeBSD sh has local
+#			shellcheck disable=SC3043
+			if /usr/local/bin/net ads testjoin >/dev/null 2>&1; then
+				echo 'Already joined to the domain'
 			else
-				local _password=$(configxml_get "//ad/password")
+				local _srvname _username _password _password_encoded _up
+				_srvname="$(configxml_get "//ad/domaincontrollername")"
+				_username="$(configxml_get "//ad/username")"
+				_password_encoded="$(configxml_get "//ad/password_encoded")"
+				if [ -n "${_password_encoded}" ]; then
+					_password="$(echo "${_password_encoded}" | /usr/bin/b64decode -r)"
+				else
+					_password="$(configxml_get "//ad/password")"
+				fi
+				_up="$(safe_shellquote "${_username}%${_password}")"
+				/usr/local/bin/net ads join -S "${_srvname}" -U "${_up}"
 			fi
-			local _up=$(safe_shellquote "${_username}%${_password}")
-			/usr/local/bin/net rpc join -S "${_srvname}" -U "${_up}"
 		fi
  		if [ 0 -eq ${samba_ldap} ]; then
 			echo 'Connecting to LDAP service'
