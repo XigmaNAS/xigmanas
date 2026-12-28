@@ -30,6 +30,8 @@ It is off by default. As administrator:
 2. Select **Two-factor authentication**.
 3. Click **Save**.
 
+![The two settings in System > Advanced](images/totp/advanced.png)
+
 The menu now has **System > Two-factor authentication**. Every user who can log in to the WebGUI sets up
 their own account there, the administrator and portal users alike.
 
@@ -43,6 +45,8 @@ their own account there, the administrator and portal users alike.
 5. **Code**: enter the 6 digits the app shows now and click **Enable**.
 6. **Keep the recovery codes.** They are shown only now. Then click **I have saved the codes**.
 
+![The QR image, the setup key and the field for the code](images/totp/setup.png)
+
 **Randomize** makes another key before you have confirmed it. After 5 wrong codes you have to start again.
 
 ## Recovery codes
@@ -50,12 +54,18 @@ their own account there, the administrator and portal users alike.
 You get 10 codes like `abcde-fghij`. Each one works **once**, instead of the code of the app, for example
 when the phone is lost. Print them or keep them in a password manager, not only on the phone.
 
+![The recovery codes, shown once](images/totp/recovery-codes.png)
+
 The page shows how many are left. **New recovery codes** replaces all of them.
+
+![The authentication app enabled, with 10 unused recovery codes](images/totp/enabled.png)
 
 ## Log in
 
 1. Enter user name and password as usual.
 2. **Authentication code or recovery code**: enter the code of the app and click **Login**.
+
+![The login asks for the code](images/totp/login.png)
 
 You have 5 minutes for the second step. A code which was already used is not accepted again: wait for the
 next one.
@@ -72,6 +82,8 @@ section **Login limits**:
 
 Wrong passwords block the address they come from, wrong codes block the account. A restart of the NAS
 forgets the blocks.
+
+![The section Login limits](images/totp/limits.png)
 
 ## Turn it off
 

@@ -41,10 +41,14 @@ It is off by default. As administrator:
 An account can have up to 10 keys. Add a second one, or keep the recovery codes, so that one lost device
 does not lock you out.
 
+![A passkey added with the name laptop](images/webauthn/passkeys.png)
+
 ## Log in
 
 1. Enter user name and password.
 2. Click **Use passkey or security key** and follow the browser.
+
+![The login with the button to use a passkey](images/webauthn/login.png)
 
 A recovery code, or the code of the [authentication app](totp.md) if you use one, works too.
 
