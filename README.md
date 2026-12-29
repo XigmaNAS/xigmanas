@@ -580,6 +580,11 @@ Changelog-Fixed: WireGuard peer form escapes the identifier.
 | `Changelog-Fixed:` | Fixed |
 | `Changelog: none` | None, nothing for the user |
 
+- Which line to use:
+  - `Changelog-Changes:` only for upgrades of the OS and of programs, such as
+    `Upgrade samba to version X.`
+  - `Changelog-New:` for new features, new programs and changes of how something works.
+  - `Changelog-Fixed:` for corrections, also the removal of something which should not be there.
 - A commit can have several of these lines.
 - A long text goes on in the next line, indented.
 - Write them in English, for the user and not about the code.
@@ -640,6 +645,9 @@ composer test
 ```
 
 `XIGMANAS_SRC=/path/to/sources composer test` tests another source tree.
+
+On FreeBSD the tests can also run in a jail which has everything, nothing else has to be installed. As root,
+in `tests/`: `sh jail.sh create` (once, about 600 MB), `sh jail.sh test` and `sh jail.sh delete`.
 
 ### How they work
 
