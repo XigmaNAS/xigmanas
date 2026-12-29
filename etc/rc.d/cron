@@ -84,7 +84,8 @@ mkconf_ntp() {
 	local _xpaex _interval _seconds
 
 	_xpaex="//system/ntp/enable"
-	if configxml_isset "${_xpaex}"; then
+#	the NTP server keeps the clock synchronized by itself
+	if configxml_isset "${_xpaex}" && ! configxml_isset "//ntpd/enable"; then
 		_interval=$( configxml_get "//system/ntp/updateinterval" )
 		_seconds=$(( ${_interval} * 60 ))
 		if [ "${_seconds}" -ne "0" ]; then
