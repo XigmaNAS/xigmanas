@@ -641,6 +641,9 @@ composer test
 
 `XIGMANAS_SRC=/path/to/sources composer test` tests another source tree.
 
+On FreeBSD the tests can also run in a jail which has everything, nothing else has to be installed. As root,
+in `tests/`: `sh jail.sh create` (once, about 600 MB), `sh jail.sh test` and `sh jail.sh delete`.
+
 ### How they work
 
 The **real code** runs with everything around it replaced by stubs. No ZFS, root, browser or VM.
