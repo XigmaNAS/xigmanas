@@ -52,7 +52,6 @@ function diagInfosAddTabs($document,string $activePage): void {
 		'diag_infos_samba.php' => gettext('SMB'),
 		'diag_infos_testparm.php' => gettext('testparm'),
 		'diag_infos_nfs.php' => gettext('NFS'),
-		'diag_infos_ntpd.php' => gettext('NTP Server'),
 		'diag_infos_ftpd.php' => gettext('FTP'),
 		'diag_infos_rsync_client.php' => gettext('RSYNC Client'),
 		'diag_infos_netstat.php' => gettext('Netstat'),
