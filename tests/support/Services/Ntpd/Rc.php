@@ -41,11 +41,11 @@ function ntp_script(string $script,string $command,array $config,array $fakes = 
 	$work = sys_get_temp_dir() . '/ntpd-rc-' . bin2hex(random_bytes(6));
 	mkdir("$work/config",0700,true);
 	foreach($config as $xpath => $value):
-		file_put_contents("$work/config/" . md5($xpath),$value);
+		file_put_contents("$work/config/" . preg_replace('/[^A-Za-z0-9]/','_',$xpath),$value);
 	endforeach;
-//	configxml answers from one file for each XPath expression
+//	configxml answers from one file for each XPath expression, XigmaNAS has no md5sum
 	file_put_contents("$work/rc.subr",'load_rc_config() { :; }
-configxml_file_of() { printf %s "$1" | md5sum | cut -d" " -f1; }
+configxml_file_of() { printf %s "$1" | tr -c \'A-Za-z0-9\' _; }
 configxml_isset() { [ -f "$WORK/config/$( configxml_file_of "$1" )" ]; }
 configxml_get() { cat "$WORK/config/$( configxml_file_of "$1" )" 2>/dev/null; echo; }
 configxml_get_count() { _i=0; while configxml_isset "$1[$(( _i + 1 ))]"; do _i=$(( _i + 1 )); done; echo ${_i}; }
