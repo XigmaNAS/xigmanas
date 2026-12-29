@@ -60,11 +60,12 @@ else
 			echo -n "3) Reset WebGUI Password       "
 			echo "    12) Restart WebGUI, force HTTP on port 80"
 			echo -n "4) Reset to Factory Defaults   "
-			echo "    20) Console Keyboard Map"
-			echo    "5) Ping Host                   "
+			echo "    13) Console Keyboard Map"
+			echo -n "5) Ping Host                   "
+			echo "    14) Reset Two-Factor Authentication"
 		else
 			echo "1-5) Disabled (LiveCD requires 2GB memory)"
-			echo "20) Console Keyboard Map"
+			echo "13) Console Keyboard Map"
 		fi
 		echo "6) Shell"
 		echo "7) Reboot Server"
@@ -158,13 +159,19 @@ else
 					/etc/rc.banner
 				fi
 				;;
-			20)
+			13)
 				if [ ${DISABLE_LIVEMODE} -eq 0 ]; then
 					/etc/rc.initial.keymap
 				else
 					/usr/sbin/kbdmap
 				fi
 				/etc/rc.banner
+				;;
+			14)
+				if [ ${DISABLE_LIVEMODE} -eq 0 ]; then
+					/etc/rc.initial.totp
+					/etc/rc.banner
+				fi
 				;;
 			 *)
 				/etc/rc.banner

@@ -55,7 +55,7 @@ $tbody = $table->addTBODY();
 $thead->c2_titleline(gettext('MS Active Directory Information & Status'));
 if(is_bool($test = $config['ad']['enable'] ?? false) ? $test : true):
 	unset($rawdata);
-	$cmd = sprintf('/usr/local/bin/net rpc testjoin -S %s 2>&1',escapeshellarg($config['ad']['domaincontrollername']));
+	$cmd = '/usr/local/bin/net ads testjoin 2>&1';
 	exec($cmd,$rawdata);
 	$tbody->addTR()->
 		insTDwC('celltag',gettext('Result of testjoin'))->
@@ -84,10 +84,7 @@ if(is_bool($test = $config['ad']['enable'] ?? false) ? $test : true):
 	$tbody = $table->addTBODY();
 	$thead->c2_titleline(gettext('Imported Users'));
 	unset($rawdata);
-	$cmd = sprintf('/usr/local/bin/net rpc user -S %s -U %s -v 2>&1',
-		escapeshellarg($config['ad']['domaincontrollername']),
-		escapeshellarg(sprintf('%s%%%s',$config['ad']['username'],$config['ad']['password']))
-	);
+	$cmd = '/usr/local/bin/wbinfo -u 2>&1';
 	exec($cmd,$rawdata);
 	$tbody->addTR()->
 		insTDwC('celltag',gettext('Information'))->
