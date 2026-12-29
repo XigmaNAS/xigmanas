@@ -27,6 +27,8 @@ A NAS without internet access does not need these settings, see [Without interne
 
 **Service Active** shows **Yes**. The server also appears in **Status > Services**.
 
+![The running NTP server](images/ntp-server/settings.png)
+
 | Setting | Meaning |
 |---|---|
 | Time Servers | The servers of **System > General**. You change them there |
@@ -43,6 +45,8 @@ Synchronization** of **System > General** is not used.
 
 Open **Diagnostics > Information > NTP Server**. The page shows the time servers the NAS talks to, as the
 command `ntpq -p` prints them, and it updates every few seconds.
+
+![The time servers of the NAS, the one marked with * sets its clock](images/ntp-server/status.png)
 
 | Column | Meaning |
 |---|---|
