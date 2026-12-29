@@ -37,6 +37,21 @@ The clients can only ask for the time. They cannot query or change the server.
 While the NTP server runs, the NAS keeps its clock synchronized all the time. The setting **Time
 Synchronization** of **System > General** is not used.
 
+## See if the server is synchronized
+
+Open **Diagnostics > Information > NTP Server**. The page shows the time servers the NAS talks to, as the
+command `ntpq -p` prints them, and it updates every few seconds.
+
+| Column | Meaning |
+|---|---|
+| remote | The time server. A `*` in front marks the one which sets the clock of the NAS |
+| st | Stratum, the distance to a reference clock. `16` means not usable |
+| reach | `0` means no answer yet |
+| offset | Difference to the clock of that server, in milliseconds |
+
+A line with `.POOL.` stands for a pool of servers, its stratum `16` is normal. A `*` appears some seconds
+after the start.
+
 ## Limit the clients
 
 In **Allowed Networks** write IP addresses or networks with prefix length, separated by a space:
@@ -86,5 +101,7 @@ automatically**.
 - **Just started?** After the start, or after a large correction of the clock, the server can need some
   minutes until it is synchronized. Clients do not use it before.
 - **Service Active** shows **No**: look at **Diagnostics > Log** for lines of `ntpd`.
+- **Diagnostics > Information > NTP Server** shows no line with a `*`: the NAS has no time from its
+  servers. Check DNS and the internet connection.
 - Check **Allowed Networks** and the firewall.
 - **No time server can be reached** and **Local Clock** is off: the server has no time to give.
