@@ -111,8 +111,7 @@ $listtags = [
 	'agauth' => 'agauth',
 	'pgigmap' => 'pgigmap',
 	'agmap' => 'agmap',
-	'lunmap' => 'lunmap',
-	'peer' => 'peer'
+	'lunmap' => 'lunmap'
 ];
 class config_xml_reader {
 	private $parser;

@@ -57,7 +57,6 @@ function status_services_sphere() {
 		$sphere->grid[] = ['name' => gettext('NFS'),'link' => 'services_nfs.php','config' => 'nfsd','scriptname' => 'nfsd'];
 		$sphere->grid[] = ['name' => gettext('AFP'),'link' => 'services_afp.php','config' => 'afp','scriptname' => 'netatalk'];
 		$sphere->grid[] = ['name' => gettext('RSYNC'),'link' => 'services_rsyncd.php','config' => 'rsyncd','scriptname' => 'rsyncd'];
-		$sphere->grid[] = ['name' => gettext('WireGuard'),'link' => 'services_wireguard.php','config' => 'wireguard','scriptname' => 'wireguard'];
 		$sphere->grid[] = ['name' => gettext('Syncthing'),'link' => 'services_syncthing.php','config' => 'syncthing','scriptname' => 'syncthing'];
 		$sphere->grid[] = ['name' => gettext('Unison'),'link' => 'services_unison.php','config' => 'unison','scriptname' => 'unison'];
 		$sphere->grid[] = ['name' => gettext('iSCSI Target CTL'),'link' => 'services_ctl.php','config' => 'ctld','scriptname' => 'ctld'];
