@@ -52,6 +52,7 @@ function status_services_sphere() {
 		$sphere->grid[] = ['name' => gettext('SMB'),'link' => 'services_samba.php','config' => 'samba','scriptname' => 'samba'];
 		$sphere->grid[] = ['name' => gettext('WSD'),'link' => 'services_wsd.php','config' => 'wsdd','scriptname' => 'wsdd'];
 		$sphere->grid[] = ['name' => gettext('FTP'),'link' => 'services_ftp.php','config' => 'ftpd','scriptname' => 'proftpd'];
+		$sphere->grid[] = ['name' => gettext('NTP Server'),'link' => 'services_ntpd.php','config' => 'ntpd','scriptname' => 'ntpd'];
 		$sphere->grid[] = ['name' => gettext('TFTP'),'link' => 'services_tftp.php','config' => 'tftpd','scriptname' => 'tftpd'];
 		$sphere->grid[] = ['name' => gettext('SSH'),'link' => 'services_sshd.php','config' => 'sshd','scriptname' => 'sshd'];
 		$sphere->grid[] = ['name' => gettext('NFS'),'link' => 'services_nfs.php','config' => 'nfsd','scriptname' => 'nfsd'];

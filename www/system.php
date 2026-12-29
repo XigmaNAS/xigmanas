@@ -286,6 +286,8 @@ if($_POST):
 			$retval |= rc_exec_service('htpasswd');
 			$retval |= rc_exec_service('websrv_htpasswd');
 			$retval |= rc_update_service('ntpdate');
+//			the NTP server takes its upstream servers from this page
+			$retval |= rc_update_service('ntpd');
 			$retval |= rc_update_service('mdnsresponder');
 			$retval |= rc_update_service('bsnmpd');
 			$retval |= rc_update_service('cron');
