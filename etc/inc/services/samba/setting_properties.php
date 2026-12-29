@@ -360,28 +360,6 @@ class setting_properties extends grid_properties {
 			filter_use_default();
 		return $property;
 	}
-	public function init_pwdsrv(): myp\property_text {
-		$description = gettext('Password server name or IP address (e.g. Active Directory domain controller).');
-		$property = parent::init_pwdsrv();
-		$property->
-			set_defaultvalue('')->
-			set_description($description)->
-			set_id('pwdsrv')->
-			filter_use_default_or_empty();
-		return $property;
-	}
-	public function init_winssrv(): myp\property_text {
-		$description = gettext('WINS server IP address (e.g. from MS Active Directory server).');
-		$property = parent::init_winssrv();
-		$property->
-			set_defaultvalue('')->
-			set_description($description)->
-			set_id('winssrv')->
-			set_size(60)->
-			set_maxlength(1024)->
-			filter_use_default_or_empty();
-		return $property;
-	}
 	public function init_trusteddomains(): myp\property_bool {
 		$caption = gettext('Allow trusted domains.');
 		$description = gettext('If allowed, a user of the trusted domains can access the share.');
