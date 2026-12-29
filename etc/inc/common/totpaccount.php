@@ -205,6 +205,24 @@ class TotpAccount {
 	}
 
 	/**
+	 *	The accounts which have two-factor settings, also the ones that are switched off.
+	 *	@return array User id => login name.
+	 */
+	public function accounts(): array {
+		$entries = $this->config['access']['totp'] ?? null;
+		if(!is_array($entries)):
+			return [];
+		endif;
+		$result = [];
+		foreach($entries as $key => $entry):
+			if(is_array($entry) && is_string($entry['name'] ?? null) && preg_match('/^u(\d+)$/',(string)$key,$match) === 1):
+				$result[$match[1]] = $entry['name'];
+			endif;
+		endforeach;
+		return $result;
+	}
+
+	/**
 	 *	Remove the two-factor entry of an account from the configuration array.
 	 *	The caller saves the configuration.
 	 *	@return bool True if there was an entry.

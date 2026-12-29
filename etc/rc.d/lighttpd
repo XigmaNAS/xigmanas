@@ -88,11 +88,27 @@ sslconfig() {
 	fi
 }
 
+# Try to bind an address, a new one needs a moment. IPv6 addresses in brackets.
+lighttpd_can_bind()
+{
+	# shellcheck disable=SC3043 # FreeBSD sh has local
+	local _try
+	_try=5
+	while ! /usr/local/bin/php -r 'exit(@stream_socket_server("tcp://" . $argv[1] . ":0") ? 0 : 1);' -- "$1"; do
+		_try=$((_try - 1))
+		[ "${_try}" -eq 0 ] && return 1
+		sleep 1
+	done
+	return 0
+}
+
 lighttpd_mkconf()
 {
 	local _protocol _certificate _privatekey
 	local _ifn _ipaddr _ipv6addr _port
-	local _subnet _network _ipv6subnet _ipv6network _hostsallow _try
+	local _subnet _network _ipv6subnet _ipv6network _hostsallow
+	# shellcheck disable=SC3043
+	local _opt _optif _addr _network_opt _extra _extranetworks
 
 	# get LAN interface
 	_ifn=$( configxml_get "//interfaces/lan/if" )
@@ -126,15 +142,53 @@ lighttpd_mkconf()
 	# lighttpd does not start at all when it cannot bind one of its addresses,
 	# so an unusable IPv6 address is left out. A new address needs a moment.
 	if [ -n "${_ipv6addr}" ]; then
-		_try=5
-		while ! /usr/local/bin/php -r 'exit(@stream_socket_server("tcp://[" . $argv[1] . "]:0") ? 0 : 1);' -- "${_ipv6addr}"; do
-			_try=$((_try - 1))
-			if [ ${_try} -eq 0 ]; then
-				echo "IPv6 address ${_ipv6addr} is not available, the WebGUI does not listen on it."
-				_ipv6addr=""
-				break
+		if ! lighttpd_can_bind "[${_ipv6addr}]"; then
+			echo "IPv6 address ${_ipv6addr} is not available, the WebGUI does not listen on it."
+			_ipv6addr=""
+		fi
+	fi
+	# additional interfaces the WebGUI listens on, LAN is always included
+	_extra=""
+	_extranetworks=""
+	if [ ! -f "${lighttpd_forcehttpfile}" ]; then
+		for _opt in $( configxml_get "//system/webgui/listeninterfaces" ); do
+			configxml_isset "//interfaces/${_opt}/enable" || continue
+			_optif=$( get_if "$( configxml_get "//interfaces/${_opt}/if" )" )
+			# IPv4
+			_addr=$( configxml_get "//interfaces/${_opt}/ipaddr" )
+			_network_opt=""
+			if [ "${_addr}" = "dhcp" ]; then
+				_addr=$( get_ipaddr inet "${_optif}" )
+				_network_opt=$( get_network inet "${_optif}" )
+			elif [ -n "${_addr}" ]; then
+				_network_opt="${_addr}/$( configxml_get "//interfaces/${_opt}/subnet" )"
 			fi
-			sleep 1
+			if [ -n "${_addr}" ] && [ "${_addr}" != "0.0.0.0" ]; then
+				if lighttpd_can_bind "${_addr}"; then
+					_extra="${_extra} ${_addr}"
+					_extranetworks="${_extranetworks} ${_network_opt}"
+				else
+					echo "Address ${_addr} is not available, the WebGUI does not listen on it."
+				fi
+			fi
+			# IPv6
+			if configxml_isset "//interfaces/${_opt}/ipv6_enable"; then
+				_addr=$( configxml_get "//interfaces/${_opt}/ipv6addr" )
+				if [ "${_addr}" = "auto" ]; then
+					_addr=$( get_ipv6addr_nll "${_optif}" )
+					_network_opt=$( get_ipv6network_nll "${_optif}" )
+				else
+					_network_opt="${_addr}/$( configxml_get "//interfaces/${_opt}/ipv6subnet" )"
+				fi
+				if [ -n "${_addr}" ]; then
+					if lighttpd_can_bind "[${_addr}]"; then
+						_extra="${_extra} [${_addr}]"
+						_extranetworks="${_extranetworks} ${_network_opt}"
+					else
+						echo "IPv6 address ${_addr} is not available, the WebGUI does not listen on it."
+					fi
+				fi
+			fi
 		done
 	fi
 	# get protocol
@@ -181,6 +235,8 @@ lighttpd_mkconf()
 		if [ -n "${_ipv6network}" ]; then
 			_hostsallow="${_hostsallow} ${_ipv6network}"
 		fi
+		# add the networks of the additional interfaces
+		_hostsallow="${_hostsallow} ${_extranetworks}"
 	fi
 	# add IPv4 localhost
 	if [ -n "${_network}" ]; then
@@ -380,6 +436,21 @@ EOF
 			EOF
 		fi
 	fi
+	# one socket for every address of the additional interfaces
+	# shellcheck disable=SC2086 # a space separated list
+	for _addr in ${_extra}; do
+		if [ "${_protocol}" = "https" ]; then
+			cat <<-EOF >> ${lighttpd_conf}
+				\$SERVER["socket"] == "${_addr}:${_port}" {
+				$( sslconfig )
+				}
+			EOF
+		else
+			cat <<-EOF >> ${lighttpd_conf}
+				\$SERVER["socket"] == "${_addr}:${_port}" { }
+			EOF
+		fi
+	done
 	# hosts allow
 	if [ $_hostsallow_disable -eq 0 ]; then
 		cat <<-EOF >> ${lighttpd_conf}

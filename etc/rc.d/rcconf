@@ -546,7 +546,7 @@ EOF
 					--if "ipv6addr[. = 'auto']" \
 						--output "inet6 accept_rtadv no_dad" \
 					--else \
-						--value-of "concat(ipv6addr,'/',ipv6subnet)" \
+						--value-of "concat('inet6 ',ipv6addr,'/',ipv6subnet)" \
 					--break \
 				--break \
 			--break \
@@ -583,7 +583,7 @@ EOF
 						--if "ipv6addr[. = 'auto']" \
 							--output "inet6 accept_rtadv no_dad" \
 						--else \
-							--value-of "concat(ipv6addr,'/',ipv6subnet)" \
+							--value-of "concat('inet6 ',ipv6addr,'/',ipv6subnet)" \
 						--break \
 					--break \
 				--break \
