@@ -239,7 +239,7 @@ it('leaves a partial receive of others alone',function(string $setup,string $arg
 
 it('limits the speed with mbuffer, if it is installed',function(string $setup,string $expected) {
 	$code = '_tmp=$( mktemp -d ) && trap \'rm -rf "${_tmp}"\' EXIT' . "\n"
-		. 'printf \'#!/bin/sh\necho "$*"\n\' > "${_tmp}/mbuffer"; chmod +x "${_tmp}/mbuffer"' . "\n"
+		. 'printf \'#!/bin/sh\ncat > /dev/null\necho "$*"\n\' > "${_tmp}/mbuffer"; chmod +x "${_tmp}/mbuffer"' . "\n"
 		. "$setup\necho stream | buffer";
 	expect(repl_sh(['buffer'],$code))->toBe([$expected]);
 })->with([
@@ -249,7 +249,9 @@ it('limits the speed with mbuffer, if it is installed',function(string $setup,st
 ]);
 
 it('runs the commands of the destination where it is',function(string $host,array $expected) {
-	$code = "_host=\"$host\" _ssh=\"echo ssh\"\ndst echo one\necho two | dst_in cat";
+	$code = "_host=\"$host\" _ssh=fake_ssh\n"
+		. "fake_ssh() { [ \"\$1\" = -n ] || cat > /dev/null; echo ssh \"\$@\"; }\n"	//	like ssh, it reads its input
+		. "dst echo one\necho two | dst_in cat";
 	expect(repl_sh(['dst','dst_in'],$code))->toBe($expected);
 })->with([
 	'this NAS' => ['',['one','two']],
