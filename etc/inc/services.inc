@@ -51,7 +51,6 @@ function services_is_port_used($port,string $except = '') {
 		['name' => 'websrv','default_port' => ''],
 		['name' => 'minidlna','default_port' => '8200'],
 		['name' => 'rsyncd','default_port' => '873'],
-		['name' => 'wireguard','default_port' => '51820'],
 		['name' => 'bittorrent','default_port' => '9091']
 	];
 //	list of ports

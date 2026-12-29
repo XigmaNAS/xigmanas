@@ -230,19 +230,6 @@ $loginfo = [
 			['title' => gtext('Date & Time'),'width' => '15%','hdrclass' => 'lhell','class' => 'lcell','param' => 'style="white-space: nowrap;"','pmid' => 'timestamp'],
 			['title' => gtext('Event'),'width' => '85%','hdrclass' => 'lhebl','class' => 'lcebl','param' => '','pmid' => 'msg']
 		]
-	],
-	[
-		'visible' => true,
-		'desc' => gtext('WireGuard'),
-		'logfile' => "{$g['varlog_path']}/wireguard.log",
-		'filename' => 'wireguard.log',
-		'type' => 'plain',
-		'pattern' => '/^(?<timestamp>\S+\s+\S+)\s+(?<msg>.*)$/',
-		'test.rfc5424' => false,
-		'columns' => [
-			['title' => gtext('Date & Time'),'width' => '15%','hdrclass' => 'lhell','class' => 'lcell','param' => 'style="white-space: nowrap;"','pmid' => 'timestamp'],
-			['title' => gtext('Event'),'width' => '85%','hdrclass' => 'lhebl','class' => 'lcebl','param' => '','pmid' => 'msg']
-		]
 	]
 ];
 function log_get_contents($logfile,$type) {

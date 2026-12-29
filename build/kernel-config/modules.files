@@ -13,7 +13,6 @@ geom/geom_virstor/geom_virstor.ko
 # Interfaces
 carp/carp.ko
 if_tuntap/if_tuntap.ko
-if_wg/if_wg.ko
 
 # File systems
 ext2fs/ext2fs.ko
