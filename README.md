@@ -566,11 +566,11 @@ a port which is used by both versions is tried on both.
 The release notes of a build are made from these lines in the commit messages:
 
 ```
-WireGuard: escape the peer identifier
+Ping: validate the target
 
 Free text for the history. It is not part of the release notes.
 
-Changelog-Fixed: WireGuard peer form escapes the identifier.
+Changelog-Fixed: Ping validates the target while typing.
 ```
 
 | Line | Section of the release notes |
@@ -654,13 +654,13 @@ in `tests/`: `sh jail.sh create` (once, about 600 MB), `sh jail.sh test` and `sh
 The **real code** runs with everything around it replaced by stubs. No ZFS, root, browser or VM.
 
 The folders of `unit/` and `support/` follow the menu of the WebGUI, for example `unit/Disks/Zfs/` or
-`unit/Services/Wireguard/`. Tests of the image build are in `unit/Build/`. `support/` has the code which
+`unit/Services/Samba/`. Tests of the image build are in `unit/Build/`. `support/` has the code which
 runs what is tested, `support/stubs.php` the stubs shared by all.
 
 To run only one part:
 
 ```sh
-composer test -- unit/Services/Wireguard
+composer test -- unit/Services/Samba
 ```
 
 ### Add a test
