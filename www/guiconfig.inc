@@ -803,7 +803,9 @@ function get_headermenu(): array {
  *	'link': link, string
  *	'visible': visible, boolean
  */
-	if(empty($_SESSION['g']['headermenu'])):
+//	the menu is kept in the session, which may outlive an upgrade: build it again for another build
+	$menu_build = get_product_revision() . ' ' . get_product_buildtimestamp();
+	if(empty($_SESSION['g']['headermenu']) || ($_SESSION['g']['headermenu_build'] ?? '') !== $menu_build):
 //		create new menu
 		$menu = [];
 		$isAdminSession = session::is_admin();
@@ -971,6 +973,7 @@ function get_headermenu(): array {
 		$menu_items[] = ['type' => 'external','visible' => true,'description' => gettext('Donate'),'link' => 'https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=info%40xigmanas%2ecom&lc=US&item_name=XigmaNAS&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted'];
 		unset($menu_items);
  		$_SESSION['g']['headermenu'] = $menu;
+		$_SESSION['g']['headermenu_build'] = $menu_build;
 	endif;
 	return $_SESSION['g']['headermenu'];
 }
