@@ -4,6 +4,8 @@ The NAS can give the time to the other computers and devices of your network wit
 Protocol. This is useful when the devices have no access to the internet, or when you want all of them to
 use the same clock.
 
+Available in XigmaNAS 15.2.0.5 from revision 10931.
+
 The older **SAMBA time server** is a different thing and NTP clients cannot use it.
 
 ## Before you start
