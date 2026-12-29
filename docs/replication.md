@@ -143,6 +143,25 @@ which the network cable of the destination was unplugged:
 A failed run also sends an email, if email is configured. Other problems need you, for example a key that
 was refused, or a destination that was changed by hand. These are reported at once.
 
+## How to test
+
+Use test data, not the only copy of your files. Tests 1 to 3 need one NAS, tests 4 and 6 need two.
+
+| No. | Test | Expected result |
+|---|---|---|
+| 1 | Create a task that copies a dataset with a few files to another dataset or pool. Click **Test connection**, then **Run now** | The copy has the files, **Last run** shows OK |
+| 2 | Change or add files and run the task again | Only the changes are sent, the copy is up to date |
+| 3 | Use a dataset with child datasets, select **Recursive** and exclude one child | All other datasets are in the copy, the excluded one is not |
+| 4 | Copy to another NAS over SSH | The same as on one NAS |
+| 5 | Set **Snapshots to keep** to `2` and run the task 4 times | The destination keeps 2 snapshots of the task |
+| 6 | Unplug the network during a large transfer and plug it in again | The run is tried again and resumes, without your help |
+| 7 | Set the schedule a few minutes ahead | The task runs by itself |
+
+After each run, check **Last run** and **Diagnostics > Log > ZFS Replication**. To see the snapshots of the
+copy, use `zfs list -t snapshot -r` with the destination dataset.
+
+If a test fails, report your version of XigmaNAS, what you did and the lines of the log.
+
 ## Good to know
 
 - The copy is read-only.
