@@ -155,28 +155,6 @@ class grid_properties extends myp\container {
 	final public function get_timesrv(): myp\property_list {
 		return $this->x_timesrv ?? $this->init_timesrv();
 	}
-	protected $x_pwdsrv;
-	public function init_pwdsrv(): myp\property_text {
-		$property = $this->x_pwdsrv = new myp\property_text($this);
-		$property->
-			set_name('pwdsrv')->
-			set_title(gettext('Password Server'));
-		return $property;
-	}
-	final public function get_pwdsrv(): myp\property_text {
-		return $this->x_pwdsrv ?? $this->init_pwdsrv();
-	}
-	protected $x_winssrv;
-	public function init_winssrv(): myp\property_text {
-		$property = $this->x_winssrv = new myp\property_text($this);
-		$property->
-			set_name('winssrv')->
-			set_title(gettext('WINS Server'));
-		return $property;
-	}
-	final public function get_winssrv(): myp\property_text {
-		return $this->x_winssrv ?? $this->init_winssrv();
-	}
 	protected $x_trusteddomains;
 	public function init_trusteddomains(): myp\property_bool {
 		$property = $this->x_trusteddomains = new myp\property_bool($this);

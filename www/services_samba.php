@@ -76,7 +76,6 @@ $cops = [
 	$cop->get_maxprotocol(),
 	$cop->get_minprotocol(),
 	$cop->get_netbiosname(),
-	$cop->get_pwdsrv(),
 	$cop->get_rcvbuf(),
 	$cop->get_security(),
 	$cop->get_serverdesc(),
@@ -85,7 +84,6 @@ $cops = [
 	$cop->get_timesrv(),
 	$cop->get_trusteddomains(),
 	$cop->get_unixcharset(),
-	$cop->get_winssrv(),
 	$cop->get_workgroup()
 ];
 $a_user = [];
@@ -298,8 +296,6 @@ foreach($security_hooks as $hook_key => $hook_obj):
 	switch($hook_key):
 		case 'ads':
 			$hook_obj->addDIV(['class' => 'showifchecked'])->cr($cop->get_trusteddomains(),$sphere,false,$is_readonly);
-			$hook_obj->addDIV(['class' => 'showifchecked'])->cr($cop->get_pwdsrv(),$sphere,false,$is_readonly);
-			$hook_obj->addDIV(['class' => 'showifchecked'])->cr($cop->get_winssrv(),$sphere,false,$is_readonly);
 			break;
 	endswitch;
 endforeach;
