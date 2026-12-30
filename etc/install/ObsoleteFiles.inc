@@ -268,3 +268,8 @@ usr/local/lib/lighttpd/mod_simple_vhost.so
 usr/local/lib/lighttpd/mod_staticfile.so
 usr/local/lib/lighttpd/mod_uploadprogress.so
 usr/local/lib/lighttpd/mod_usertrack.so
+# 10953
+etc/inc/services/ntpd
+etc/rc.d/ntpd
+usr/local/www/diag_infos_ntpd.php
+usr/local/www/services_ntpd.php
