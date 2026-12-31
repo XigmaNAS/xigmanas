@@ -45,3 +45,4 @@ cam/cam.ko
 
 # UFS
 ufs/ufs.ko
+if_wg.ko
