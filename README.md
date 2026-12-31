@@ -1,5 +1,10 @@
 # XigmaNAS®
 
+[![Nightly 15.2](https://img.shields.io/github/v/release/XigmaNAS/xigmanas?include_prereleases&filter=Nightly_Builds-15.2%2A&label=nightly)](https://github.com/XigmaNAS/xigmanas/releases)
+[![Nightly 14.5](https://img.shields.io/github/v/release/XigmaNAS/xigmanas?include_prereleases&filter=Nightly_Builds-14.5%2A&label=nightly)](https://github.com/XigmaNAS/xigmanas/releases)
+[![Boot test](https://github.com/XigmaNAS/boot-tests/actions/workflows/boot-test.yml/badge.svg)](https://github.com/XigmaNAS/boot-tests/actions/workflows/boot-test.yml)
+[![SourceForge downloads](https://img.shields.io/sourceforge/dt/xigmanas?label=SourceForge%20downloads)](https://sourceforge.net/projects/xigmanas/files/)
+
 ## Contents
 
 - **[Downloads](#downloads)**
