@@ -52,6 +52,7 @@ if(isset($_POST['submit'])):
 	endswitch;
 endif;
 $hlm_available = false;
+$language = '';
 if(isset($_POST['submit'])):
 	switch($_POST['submit']):
 		case 'rowcol':
