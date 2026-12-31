@@ -289,3 +289,11 @@ usr/local/www/images/svg
 usr/local/www/js/command.js
 usr/local/www/js/webterminal.js
 usr/local/www/webterminal.php
+# 10960
+etc/inc/wireguard.inc
+etc/rc.d/wireguard
+usr/bin/wg
+usr/local/www/diag_infos_wireguard.php
+usr/local/www/services_wireguard.php
+usr/local/www/services_wireguard_peer.php
+usr/local/www/services_wireguard_peer_edit.php
