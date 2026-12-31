@@ -244,10 +244,6 @@ $software = [
 		'A fast, easy, and free multi-platform BitTorrent client (<a href="https://transmissionbt.com" target="_blank" rel="noreferrer">https://transmissionbt.com</a>).',
 		'Copyright © 2005-2025 Transmission Project. All Rights Reserved.'
 	]],
-	['ttyd',[
-		'Shares a terminal with the browser, used by the terminal of the WebGUI (<a href="https://github.com/tsl0922/ttyd" target="_blank" rel="noreferrer">https://github.com/tsl0922/ttyd</a>).',
-		'Copyright © 2016-2022 Shuanglei Tao. All Rights Reserved.'
-	]],
 	['VirtualBox',[
 		'Open Source Edition (OSE) & (Guest Additions) (<a href="https://www.virtualbox.org" target="_blank" rel="noreferrer">https://www.virtualbox.org</a>).',
 		'Copyright © 2010-2026, Oracle and/or its affiliates. All Rights Reserved.'
