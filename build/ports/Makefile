@@ -64,7 +64,6 @@
     SUBDIR += tftp-hpa
     SUBDIR += tmux
     SUBDIR += transmission
-    SUBDIR += ttyd
     SUBDIR += tw_cli
     SUBDIR += unison
     SUBDIR += vbox

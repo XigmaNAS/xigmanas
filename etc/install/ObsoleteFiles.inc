@@ -249,3 +249,19 @@ usr/local/lib/samba4/private/libpyldb-util.cpython-311-private-samba.so
 usr/local/lib/samba4/private/libpytalloc-util.cpython-311-private-samba.so
 usr/local/lib/samba4/private/libsamba-net-join.cpython-311-private-samba.so
 usr/local/lib/samba4/private/libsamba-python.cpython-311-private-samba.so
+# 10956
+etc/inc/common/webterminal.php
+etc/webterminal
+usr/local/bin/ttyd
+usr/local/lib/libwebsockets-evlib_uv.so
+usr/local/lib/libwebsockets.a
+usr/local/lib/libwebsockets.so
+usr/local/lib/libwebsockets.so.19
+usr/local/lib/libwebsockets.so.23
+usr/local/www/css/command.css
+usr/local/www/css/webterminal.css
+usr/local/www/fonts
+usr/local/www/images/svg
+usr/local/www/js/command.js
+usr/local/www/js/webterminal.js
+usr/local/www/webterminal.php
