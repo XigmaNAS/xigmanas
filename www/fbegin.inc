@@ -58,15 +58,6 @@ echo '<!DOCTYPE html>',"\n";
 		<script src="<?=\gui\asset::url('/js/spinner.js');?>"></script>
 		<script src="<?=\gui\asset::url('/js/spin.min.js');?>"></script>
 <?php
-		if(\common\WebTerminal::available()):
-?>
-		<meta name="webterminal" content="<?=htmlspecialchars(\common\WebTerminal::settings());?>">
-		<link href="<?=\gui\asset::url('/css/webterminal.css');?>" rel="stylesheet" type="text/css">
-		<script src="<?=\gui\asset::url('/js/webterminal.js');?>"></script>
-<?php
-		endif;
-?>
-<?php
 		if(isset($pglocalheader) && !empty($pglocalheader)):
 			if(is_array($pglocalheader)):
 				foreach($pglocalheader as $pglocalheaderv):

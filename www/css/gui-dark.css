@@ -31,20 +31,6 @@
 	of XigmaNAS®, either expressed or implied.
 */
 
-@font-face {
-	font-family: "XigmaNAS Mono";
-	font-weight: normal;
-	font-display: swap;
-	src: url("../fonts/LiberationMono-Regular.woff2") format("woff2");
-}
-
-@font-face {
-	font-family: "XigmaNAS Mono";
-	font-weight: bold;
-	font-display: swap;
-	src: url("../fonts/LiberationMono-Bold.woff2") format("woff2");
-}
-
 :root
 {
 /*
@@ -265,7 +251,7 @@ pre,
 .formpre,
 .formprero
 {
-	font-family: "XigmaNAS Mono",monospace;
+	font-family: monospace,monospace;
 }
 
 input[type=checkbox]

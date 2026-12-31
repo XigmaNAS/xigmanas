@@ -37,7 +37,6 @@ namespace gui;
 use common\properties\property;
 use common\session;
 use common\uuid;
-use common\WebTerminal;
 use DOMDocument;
 use DOMNode;
 
@@ -2033,12 +2032,6 @@ EOJ;
 			insElement(name: 'script',attributes: ['src' => asset::url('/js/gui.js')])->
 			insElement(name: 'script',attributes: ['src' => asset::url('/js/spinner.js')])->
 			insElement(name: 'script',attributes: ['src' => asset::url('/js/spin.min.js')]);
-		if(!$this->option_exists(option: 'login') && WebTerminal::available()):
-			$head->
-				insElement(name: 'meta',attributes: ['name' => 'webterminal','content' => WebTerminal::settings()])->
-				insElement(name: 'link',attributes: ['href' => asset::url('/css/webterminal.css'),'rel' => 'stylesheet','type' => 'text/css'])->
-				insElement(name: 'script',attributes: ['src' => asset::url('/js/webterminal.js')]);
-		endif;
 		if($this->option_exists(option: 'tablesort')):
 			$head->insElement(name: 'script',attributes: ['src' => asset::url('/js/jquery.compat.js')]);
 			$head->insElement(name: 'script',attributes: ['src' => asset::url('/js/jquery.tablesorter.min.js')]);

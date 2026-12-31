@@ -26,10 +26,6 @@ setenv EDITOR nano
 if ($?prompt) then
 	# An interactive shell -- set some stuff up
 	set prompt="%{\033[1;32m%}%m: %{\033[1;32m%}%.%{\033[0m%}%# "
-	# the terminal of the WebGUI (etc/webterminal): blue, like the header above it
-	if ( $?TERM ) then
-		if ( "$TERM" == "tmux-256color" ) set prompt="%{\033[1;34m%}%m: %.%{\033[0m%}%# "
-	endif
 	set promptchars = "%#"
 	set filec
 	set autolist

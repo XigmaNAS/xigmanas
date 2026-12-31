@@ -267,7 +267,6 @@ server.modules = (
   "mod_cgi",
   "mod_fastcgi",
   "mod_openssl",
-  "mod_proxy",
   "mod_setenv"
  )
 server.document-root = "${lighttpd_docroot}"
@@ -277,7 +276,7 @@ server.max-write-idle = ${lighttpd_server_maxwriteidle}
 index-file.names = ( "index.php" )
 # set trust path
 setenv.add-environment = ( "PATH" => "/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin" )
-\$HTTP["url"] =~ "\.(js|css|css.php|png|gif|jpg|svg)$" {
+\$HTTP["url"] =~ "\.(js|css|css.php|png|gif|jpg)$" {
     expire.url = ( "" => "access plus 1 hours" )
 }
 # mimetype mapping
@@ -308,7 +307,6 @@ mimetype.assign	= (
   ".jpeg"	=>	"image/jpeg",
   ".png"	=>	"image/png",
   ".svg"	=>	"image/svg+xml",
-  ".woff2"	=>	"font/woff2",
   ".xbm"	=>	"image/x-xbitmap",
   ".xpm"	=>	"image/x-xpixmap",
   ".xwd"	=>	"image/x-xwindowdump",
@@ -478,19 +476,6 @@ EOF
 				url.access-deny = ( "" )
 			}
 		EOF
-	fi
-	# Terminals of the WebGUI, see /etc/webterminal
-	if [ -x /usr/local/bin/ttyd ]; then
-		_slot=1
-		while [ ${_slot} -le 64 ]; do
-			cat <<-EOF >> ${lighttpd_conf}
-				\$HTTP["url"] =~ "^/terminal/${_slot}/" {
-					proxy.server = ( "" => (( "host" => "/var/run/webterminal/${_slot}/ttyd.sock", "disable-time" => 0 )) )
-					proxy.header = ( "upgrade" => "enable" )
-				}
-			EOF
-			_slot=$((_slot + 1))
-		done
 	fi
 	# Is authentication (RFC 2617) required?
 	if checkyesno lighttpd_authrequire; then

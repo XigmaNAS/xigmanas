@@ -39,8 +39,8 @@ require_once 'autoload.php';
 require_once 'auth.inc';
 require_once 'guiconfig.inc';
 
-use common\session;
-use gui\asset;
+use system\proxy\ftp\cfg_toolbox as cfg_proxy_ftp_toolbox;
+use system\proxy\http\cfg_toolbox as cfg_proxy_http_toolbox;
 
 function exec_get_sphere() {
 //	global $config;
@@ -54,135 +54,313 @@ function exec_get_sphere() {
 	$sphere->header = 'Location: ' . $sphere->scriptname;
 	return $sphere;
 }
-//	send an answer to the script of the page
-function exec_send_json(array $data,int $status = 200) {
-	http_response_code($status);
-	header('Content-Type: application/json; charset=utf-8');
-	header('Cache-Control: no-store');
-	echo json_encode($data,JSON_INVALID_UTF8_SUBSTITUTE);
-	exit;
-}
-//	The requests of the script. The session is released at once, other pages do not have to wait.
-if(isset($_POST['action'])):
-	session::commit();
-	if($_POST['action'] === 'upload'):
-		$file = $_FILES['script'] ?? null;
-		$name = is_string($file['name'] ?? null) ? basename($file['name']) : '';
-		$destination = '/tmp/' . $name;
-		if($name === '' || $name === '.' || $name === '..' || !is_uploaded_file($file['tmp_name']) || is_dir($destination)):
-			exec_send_json(['error' => 'upload'],400);
-		endif;
-//		a script names its interpreter or is a text file with the extension sh, anything else is not kept
-		$start = (string)file_get_contents($file['tmp_name'],false,null,0,8192);
-		$executable = str_starts_with($start,'#!');
-		if(!$executable && (strtolower(pathinfo($name,PATHINFO_EXTENSION)) !== 'sh' || str_contains($start,"\0"))):
-			exec_send_json(['rejected' => $name]);
-		endif;
-		if(!move_uploaded_file($file['tmp_name'],$destination)):
-			exec_send_json(['error' => 'upload'],400);
-		endif;
-//		propose how to run it, a script which names its interpreter is run directly
-		if($executable):
-			chmod($destination,0700);
-		endif;
-		$path = preg_match('~\A[A-Za-z0-9_./-]+\z~',$destination) === 1 ? $destination : escapeshellarg($destination);
-		exec_send_json(['file' => $destination,'command' => $executable ? $path : 'sh ' . $path]);
-	endif;
-	exec_send_json(['error' => 'action'],400);
-endif;
 //	get environment
 $sphere = exec_get_sphere();
 //	local variables
-$panel = 'panel_terminal';
-$php_command = is_string($_POST['txtPHPCommand'] ?? null) ? $_POST['txtPHPCommand'] : '';
-$run_php = preg_match('/\S/',$php_command) === 1;
-if($run_php):
-	$panel = 'panel_php';
+$a_message = [];
+$a_message[] = gtext('This is a very powerful tool. Use at your own risk!');
+if($_POST):
+	if(isset($_POST['submit'])):
+		switch($_POST['submit']):
+			case 'upload':
+				$source = $_FILES['ulfile']['tmp_name'];
+				$destination = sprintf('/tmp/%s',$_FILES['ulfile']['name']);
+				if(is_uploaded_file($source)):
+					move_uploaded_file($source,$destination);
+					$a_message[] = gtext('Script has been uploaded.') . sprintf(' [%s]',$destination);
+					unset($_POST['txtCommand']);
+				endif;
+				break;
+		endswitch;
+	endif;
 endif;
-$script_text = [
-	'error' => gettext('Something went wrong. Please try again.'),
-	'uploaded' => gettext('Script has been uploaded.'),
-	'toolarge' => gettext('This file is too large to upload.'),
-	'notscript' => gettext('Only scripts are accepted here: .sh files, or files that start with #!')
-];
-//	images of the WebGUI, the others are in images/svg
-$images = [
-	'upload' => 'fm_img/smallicons/drive-upload.png',
-	'code' => 'fm_img/smallicons/blue-document-code.png'
-];
-$icon = static fn(string $name): string => isset($images[$name]) ?
-	sprintf('<img class="command-icon" src="/images/%s" width="16" height="16" alt="">',$images[$name]) :
-	sprintf('<span class="svgicon svgicon-%s" aria-hidden="true"></span>',$name);
 $pgtitle = [gtext('Tools'),gtext('Execute Command')];
-$pglocalheader = [
-	sprintf('<link href="%s" rel="stylesheet" type="text/css">',asset::url('css/command.css')),
-	sprintf('<script src="%s"></script>',asset::url('js/command.js'))
-];
 include 'fbegin.inc';
 ?>
 <script>
 //<![CDATA[
 $(window).on("load", function() {
+	// Init onsubmit()
 	$("#frmExecPlus").submit(function() { spinner(); });
+	$(".spin").click(function() { spinner(); });
+	$("#txtCommand").click(function () { txtCommand_onKey(event) });
 });
+<?php
+//	Create recall buffer array (of encoded strings).
+if(isset($_POST['txtRecallBuffer']) && preg_match('/\S/',$_POST['txtRecallBuffer'])):
+	echo 'var arrRecallBuffer = new Array(',"\n";
+	$a_in = explode('&',$_POST['txtRecallBuffer']);
+	$a_out = [];
+	foreach($a_in as $r_in):
+		$a_out[] = sprintf("'%s'",$r_in);
+	endforeach;
+	echo "\t",implode(",\n\t",$a_out),"\n";
+	echo ');',"\n";
+else:
+	echo 'var arrRecallBuffer = new Array;',"\n";
+endif;
+//	Set pointer to end of recall buffer.
+?>
+	var intRecallPtr = arrRecallBuffer.length;
+<?php
+//	Functions to extend String class.
+?>
+	function str_encode() { return escape( this ) }
+	function str_decode() { return unescape( this ) }
+<?php
+//	Extend string class to include encode() and decode() functions.
+?>
+	String.prototype.encode = str_encode
+	String.prototype.decode = str_decode
+<?php
+//	Function: is Blank
+//	Returns boolean true or false if argument is blank.
+?>
+	function isBlank( strArg ) { return strArg.match( /^\s*$/ ) }
+<?php
+//	Function: frmExecPlus onSubmit (event handler)
+//	Builds the recall buffer from the command string on submit.
+?>
+	function frmExecPlus_onSubmit( form ) {
+		if (!isBlank(form.txtCommand.value)) {
+<?php
+//			If this command is a repetition of the previous command, then do not store command.
+?>
+			if (form.txtCommand.value.encode() == arrRecallBuffer[arrRecallBuffer.length-1]) { return true }
+<?php
+//				Stuff encoded command string into the recall buffer.
+?>
+			if (isBlank(form.txtRecallBuffer.value))
+				form.txtRecallBuffer.value = form.txtCommand.value.encode();
+			else
+				form.txtRecallBuffer.value += '&' + form.txtCommand.value.encode();
+		}
+		return true;
+	}
+<?php
+//	Function: btnRecall onClick (event handler)
+//	Recalls command buffer going either up or down.
+?>
+	function btnRecall_onClick( form, n ) {
+<?php
+//		If nothing in recall buffer, then error.
+?>
+		if (!arrRecallBuffer.length) {
+<?php
+			//	alert( 'Nothing to recall!' );
+?>
+			form.txtCommand.focus();
+			return;
+		}
+<?php
+//		Increment recall buffer pointer in positive or negative direction
+//		according to <n>.
+?>
+		intRecallPtr += n;
+<?php
+//		Make sure the buffer stays circular.
+?>
+		if (intRecallPtr < 0) { intRecallPtr = arrRecallBuffer.length - 1 }
+		if (intRecallPtr > (arrRecallBuffer.length - 1)) { intRecallPtr = 0 }
+<?php
+//		Recall the command.
+?>
+		form.txtCommand.value = arrRecallBuffer[intRecallPtr].decode();
+	}
+<?php
+//		Function: Reset onClick (event handler)
+//		Resets form on reset button click event.
+?>
+	function Reset_onClick( form ) {
+<?php
+//		Reset recall buffer pointer.
+?>
+		intRecallPtr = arrRecallBuffer.length;
+<?php
+//		Clear form (could have spaces in it) and return focus ready for cmd.
+?>
+		form.txtCommand.value = '';
+		form.txtCommand.focus();
+		return true;
+	}
+<?php
+//	hansmi, 2005-01-13
+?>
+	function txtCommand_onKey(e) {
+		if(!e) var e = window.event; // IE-Fix
+		var code = (e.keyCode?e.keyCode:(e.which?e.which:0));
+		if(!code) return;
+		var f = document.getElementsByName('frmExecPlus')[0];
+		if(!f) return;
+		switch(code) {
+			case 38: // up
+				btnRecall_onClick(f, -1);
+				break;
+			case 40: // down
+				btnRecall_onClick(f, 1);
+				break;
+		}
+	}
 //]]>
 </script>
-<form action="<?=$sphere->scriptname;?>" method="post" enctype="multipart/form-data" name="frmExecPlus" id="frmExecPlus" class="pagecontent">
+<form action="<?=$sphere->scriptname;?>" method="post" enctype="multipart/form-data" name="frmExecPlus" id="frmExecPlus" onsubmit="return frmExecPlus_onSubmit(this);" class="pagecontent">
 	<div class="area_data_top"></div>
 	<div id="area_data_frame">
-		<div id="command_box" class="command-ide" data-panel="<?=$panel;?>" data-upload-max="<?=min(ini_parse_quantity(ini_get('upload_max_filesize')),ini_parse_quantity(ini_get('post_max_size')));?>" data-text="<?=htmlspecialchars(json_encode($script_text));?>">
-			<div class="command-side">
-				<ul aria-label="<?=gtext('Tools');?>">
-					<li><button type="button" class="command-item" data-panel="panel_terminal"><?=$icon('terminal');?><span><?=gtext('Terminal');?></span></button></li>
-					<li class="command-dropzone"><button type="button" class="command-item" id="command_upload" title="<?=gtext('Drag and drop a script here to upload it.');?>"><?=$icon('upload');?><span><?=gtext('Upload Script');?></span></button><input type="file" id="command_file" aria-label="<?=gtext('Upload Script');?>" multiple="multiple" hidden="hidden"></li>
-					<li><button type="button" class="command-item" data-panel="panel_php"><?=$icon('code');?><span><?=gtext('PHP Command');?></span></button></li>
-				</ul>
-			</div>
-			<div class="command-drop" id="command_drop" hidden="hidden"><?=$icon('upload');?><span><?=gtext('Drop your script here');?></span></div>
-			<div class="command-main">
-				<div class="command-bar">
-					<button type="button" class="command-tool" id="command_sidebar" title="<?=gtext('Show or hide the sidebar');?>" aria-label="<?=gtext('Show or hide the sidebar');?>"><?=$icon('sidebar');?></button>
-					<span id="command_state" role="status"></span>
-					<span class="command-gap"></span>
-					<div id="command_terminal_bar"></div>
-				</div>
-				<div class="command-console" id="panel_terminal" data-webterminal="command_terminal_bar"></div>
-				<div class="command-console" id="panel_closed" hidden="hidden">
-					<p><?=gtext('This is a very powerful tool. Use at your own risk!');?></p>
-					<p><?=gtext('Drag and drop a script here to upload it.');?></p>
-				</div>
-				<div class="command-panel" id="panel_php" hidden="hidden">
-					<textarea id="txtPHPCommand" class="formpre" name="txtPHPCommand" rows="6" spellcheck="false" aria-label="<?=gtext('PHP Command');?>"><?=htmlspecialchars($php_command);?></textarea>
-					<p><input type="submit" class="formbtn" value="<?=gtext('Execute');?>"></p>
 <?php
-					if($run_php):
-						echo '<pre class="cmdoutput">';
-						require_once 'config.inc';
-						require_once 'functions.inc';
-						require_once 'util.inc';
-						require_once 'rc.inc';
-						require_once 'email.inc';
-						require_once 'tui.inc';
-						require_once 'services.inc';
-						require_once 'zfs.inc';
-//						do not block the other pages while the code runs
-						session::commit();
-						try {
-							echo eval($php_command);
-						} catch (Throwable $t) {
-							echo "\n",'Parser Error:',"\n",$t->getMessage() ?? '';
-						}
-						echo '</pre>';
-					endif;
+		foreach($a_message as $r_message):
+			print_info_box($r_message);
+		endforeach;
 ?>
-				</div>
-			</div>
-		</div>
+		<table class="area_data_settings">
+			<colgroup>
+				<col class="area_data_settings_col_tag">
+				<col class="area_data_settings_col_data">
+			</colgroup>
+			<thead>
+<?php
+				html_titleline2(gettext('Command'));
+?>
+			</thead>
+			<tbody>
+<?php
+				html_inputbox2('txtCommand',gettext('Command'),'','',false,80,false,false,1024,gettext('Enter Command'));
+?>
+				<tr>
+					<td class="celltag"><?=gtext('Control');?></td>
+					<td class="celldata">
+						<input type="hidden" name="txtRecallBuffer" value="<?=!empty($_POST['txtRecallBuffer']) ? $_POST['txtRecallBuffer'] : '';?>">
+						<input type="button" class="formbtn" name="btnRecallPrev" value="&lt;" onclick="btnRecall_onClick( this.form, -1 );">
+						<input type="submit" class="formbtn" value="<?=gtext('Execute');?>">
+						<input type="button" class="formbtn" name="btnRecallNext" value="&gt;" onclick="btnRecall_onClick( this.form,  1 );">
+						<input type="button" class="formbtn" value="<?=gtext('Clear');?>" onclick="return Reset_onClick( this.form );">
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<table class="area_data_settings">
+			<colgroup>
+				<col class="area_data_settings_col_tag">
+				<col class="area_data_settings_col_data">
+			</colgroup>
+			<thead>
+<?php
+				html_titleline2(gettext('Upload Script'));
+?>
+			</thead>
+			<tbody>
+				<tr>
+					<td class="celltag"><?=gtext('Script');?></td>
+					<td class="celldata">
+						<input name="ulfile" type="file" class="formbtn" id="ulfile">
+					</td>
+				</tr>
+				<tr>
+					<td class="celltag"><?=gtext('Control');?></td>
+					<td class="celldata">
+<?php
+						echo html_button('upload',gettext('Upload Script'));
+?>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<table class="area_data_settings">
+			<colgroup>
+				<col class="area_data_settings_col_tag">
+				<col class="area_data_settings_col_data">
+			</colgroup>
+			<thead>
+<?php
+				html_titleline2(gettext('PHP Command'));
+?>
+			</thead>
+			<tbody>
+				<tr>
+					<td class="celltag"><?=gtext('PHP Command');?></td>
+					<td class="celldata"><textarea id="txtPHPCommand" class="cd-textarea-input formpre" name="txtPHPCommand" rows="3" cols="49" wrap="off"><?=htmlspecialchars($_POST['txtPHPCommand'] ?? '');?></textarea></td>
+				</tr>
+				<tr>
+					<td class="celltag"><?=gtext('Control');?></td>
+					<td class="celldata">
+						<input type="submit" class="formbtn" value="<?=gtext('Execute');?>">
+					</td>
+				</tr>
+			</tbody>
+		</table>
+<?php
+		if(isset($_POST['txtCommand']) && preg_match('/\S/',$_POST['txtCommand'])):
+?>
+			<table class="area_data_settings">
+				<colgroup>
+					<col class="area_data_settings_col_tag">
+					<col class="area_data_settings_col_data">
+				</colgroup>
+				<thead>
+<?php
+					html_titleline2(gettext('Command Output'));
+?>
+				</thead>
+				<tbody>
+				</tbody>
+			</table>
+<?php
+			echo '<div class="celldata">','<pre class="cmdoutput">';
+			echo "\$ ",htmlspecialchars($_POST['txtCommand']),"\n";
+			putenv('PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin');
+			cfg_proxy_http_toolbox::putenv_http_proxy();
+			cfg_proxy_ftp_toolbox::putenv_ftp_proxy();
+			putenv('COLUMNS=1024');
+			putenv('SCRIPT_FILENAME=' . strtok($_POST['txtCommand'],' ')); /* PHP scripts */
+			$ph = popen($_POST['txtCommand'],'r');
+			while($line = fgets($ph)):
+				echo htmlspecialchars($line);
+			endwhile;
+			pclose($ph);
+			echo '</pre>','</div>';
+		endif;
+		if(isset($_POST['txtPHPCommand']) && preg_match('/\S/',$_POST['txtPHPCommand'])):
+?>
+			<table class="area_data_settings">
+				<colgroup>
+					<col class="area_data_settings_col_tag">
+					<col class="area_data_settings_col_data">
+				</colgroup>
+				<thead>
+<?php
+					html_titleline2(gettext('PHP Command Output'));
+?>
+				</thead>
+				<tbody>
+				</tbody>
+			</table>
+<?php
+			echo '<div class="celldata">','<pre class="cmdoutput">';
+			require_once 'config.inc';
+			require_once 'functions.inc';
+			require_once 'util.inc';
+			require_once 'rc.inc';
+			require_once 'email.inc';
+			require_once 'tui.inc';
+			require_once 'services.inc';
+			require_once 'zfs.inc';
+			try {
+				echo eval($_POST['txtPHPCommand']);
+			} catch (Throwable $t) {
+				echo "\n",'Parser Error:',"\n",$t->getMessage() ?? '';
+			}
+			echo '</pre>','</div>';
+		endif;
+?>
 	</div>
 	<div class="area_data_pot"></div>
 <?php
 	include 'formend.inc';
 ?>
 </form>
+<script>
+//<![CDATA[
+document.forms[0].txtCommand.focus();
+//]]>
+</script>
 <?php
 include 'fend.inc';
