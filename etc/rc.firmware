@@ -15,6 +15,15 @@
 # - fullupgrade <file> : Do a full release (TGZ/TXZ file) upgrade using the file <file>
 #
 
+# Everything but the help text needs root. Check before the configuration is read.
+case "${1}" in
+	enable|disable|upgrade|fullupgrade)
+		if [ "$(/usr/bin/id -u)" -ne 0 ]; then
+			echo "ERROR: rc.firmware ${1} must be run as root, for example: sudo /etc/rc.firmware ${1} <file>" 1>&2
+			exit 1
+		fi;;
+esac
+
 . /etc/rc.subr
 . /etc/configxml.subr
 
@@ -863,15 +872,35 @@ check_gvinum_upgrade() {
 	return 0
 }
 
+# The WebGUI shows "upgrade in progress" as long as the lock file exists.
+# Remove it when the upgrade fails and leave the reason for the WebGUI.
+FWLOCK="/var/run/firmware.lock"
+FWERROR="/var/run/firmware.error"
+
+report_failure() {
+	_status=$?
+	if [ "${_status}" -ne 0 ]; then
+		echo "${msg:-${topic}}" > ${FWERROR}
+		rm -f ${FWLOCK}
+	fi
+}
+
+watch_failure() {
+	rm -f ${FWERROR}
+	trap report_failure EXIT
+}
+
 case "${1}" in
 	enable)
 		enable_memdisk;;
 	disable) 
 		disable_memdisk;;
 	upgrade)
+		watch_failure
 		check_gvinum_upgrade
 		embedded_upgrade;;
 	fullupgrade)
+		watch_failure
 		check_gvinum_upgrade
 		full_upgrade;;
 	help|-h|--help)
