@@ -1,6 +1,6 @@
 PORTNAME=		locale
 PORTVERSION=	1.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	lang
 COMMENT=	Language packages for XigmaNAS®
 MAINTAINER=	zoon01@xigmanas.com
@@ -43,6 +43,7 @@ do-install:
 	@${CP} -vp -r ${WRKSRC}/ru ${XIGMANAS_ROOTFS}/usr/local/share/locale
 	@${CP} -vp -r ${WRKSRC}/sv ${XIGMANAS_ROOTFS}/usr/local/share/locale
 	@${CP} -vp -r ${WRKSRC}/uk ${XIGMANAS_ROOTFS}/usr/local/share/locale
+	@${CP} -vp -r ${WRKSRC}/uz ${XIGMANAS_ROOTFS}/usr/local/share/locale
 	@${CP} -vp -r ${WRKSRC}/zh_CN ${XIGMANAS_ROOTFS}/usr/local/share/locale
 	@${CP} -vp -r ${WRKSRC}/zh_TW ${XIGMANAS_ROOTFS}/usr/local/share/locale
 # XigmaNAS® end install
