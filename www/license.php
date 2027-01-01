@@ -43,6 +43,7 @@ $contributors = [
 	['Daisuke Aoyama','aoyama@peach.ne.jp','Developer between 2008 and 2017'],
 	['Volker Theile','votdev@gmx.de','Developer between 2006 and 2009'],
 	['José Rivera','joserprg@gmail.com','Active Developer since 2020'],
+	['Rubén Espinoza','rucko24@xigmanas.com','Active Developer since 2026'],
 	['Andreas Schmidhuber','a.schmidhuber@gmail.com','Contributor'],
 	['Tony Cat','tony1@xigmanas.com','User guide and Live support on irc #xigmanas (tony1)'],
 	['Rhett Hillary','siftu@xigmanas.com','User guide and Live support on irc #xigmanas (siftu)'],
@@ -67,7 +68,7 @@ $contributors = [
 $software = [
 	['ataidle',[
 		'Sets the idle timer on ATA (IDE) hard drives (<a href="http://bluestop.org/ataidle/" target="_blank" rel="noreferrer">http://bluestop.org/ataidle</a>).',
-		'Copyright © 2004-2005 Bruce Cran (<a href="mailto:bruce@cran.org.uk">bruce@cran.org.uk</a>). All Rights Reserved.'
+		'Copyright © 2004-2010 Bruce Cran (<a href="mailto:bruce@cran.org.uk">bruce@cran.org.uk</a>). All Rights Reserved.'
 	]],
 	['Apple Bonjour',[
 		'Bonjour, known as zero-configuration networking, using multicast Domain Name System (mDNS) records (<a href="https://developer.apple.com/bonjour" target="_blank" rel="noreferrer">https://developer.apple.com/bonjour</a>).',
@@ -75,11 +76,11 @@ $software = [
 	]],
 	['cdialog',[
 		'Display simple dialog boxes from shell scripts (<a href="https://invisible-island.net/dialog" target="_blank" rel="noreferrer">https://invisible-island.net/dialog</a>).',
-		'Copyright © 2000-2006, 2007 Thomas E. Dickey. All Rights Reserved.'
+		'Copyright © 2000-2026 Thomas E. Dickey. All Rights Reserved.'
 	]],
 	['e2fsprogs',[
 		'e2fsprogs (<a href="http://e2fsprogs.sourceforge.net" target="_blank" rel="noreferrer">http://e2fsprogs.sourceforge.net</a>).',
-		"Copyright © 2007 Theodore Ts'o. All Rights Reserved."
+		"Copyright © 1993-2022 Theodore Ts'o. All Rights Reserved."
 	]],
 	['FreeBSD',[
 		'The FreeBSD Project (<a href="https://www.freebsd.org" target="_blank" rel="noreferrer">https://www.freebsd.org</a>).',
@@ -100,11 +101,11 @@ $software = [
 	['inadyn',[
 		'Simple Dynamic DNS client (<a href="https://github.com/troglobit/inadyn" target="_blank" rel="noreferrer">https://github.com/troglobit/inadyn</a>).',
 		'Inadyn Copyright © 2003-2010 up to v1.96.2 Narcis Ilisei. All Rights Reserved.',
-		'Inadyn Copyright © 2010-2023 from Joachim Nilsson (<a href="mailto:troglobit@gmail.com">troglobit@gmail.com</a>). All Rights Reserved.'
+		'Inadyn Copyright © 2010-2023 from Joachim Wiberg (<a href="mailto:troglobit@gmail.com">troglobit@gmail.com</a>). All Rights Reserved.'
 	]],
 	['iperf3',[
 		'A tool to measure TCP and UDP bandwidth. (<a href="https://software.es.net/iperf/" target="_blank" rel="noreferrer">https://software.es.net/iperf</a>).',
-		'Copyright © 2014-2019 ESnet. All Rights Reserved.'
+		'Copyright © 2014-2025 ESnet. All Rights Reserved.'
 	]],
 	['ipmitool',[
 		'IPMItool provides a simple command-line interface to v1.5 & v2.0 IPMI-enabled devices. (<a href="https://sourceforge.net/projects/ipmitool/" target="_blank" rel="noreferrer">https://sourceforge.net/projects/ipmitool</a>).',
@@ -120,7 +121,7 @@ $software = [
 	]],
 	['jQuery',[
 		'A fast, small, and feature-rich JavaScript library (<a href="https://jquery.com" target="_blank" rel="noreferrer">https://jquery.com</a>).',
-		'Copyright © 2024 jQuery Foundation. All Rights Reserved.'
+		'Copyright © OpenJS Foundation and other contributors. All Rights Reserved.'
 	]],
 	['LCDproc',[
 		'A client/server suite for LCD devices (<a href="http://lcdproc.org" target="_blank" rel="noreferrer">http://lcdproc.org</a>).',
@@ -136,7 +137,7 @@ $software = [
 	]],
 	['mbuffer',[
 		'A tool for buffering data streams, used by ZFS replication (<a href="https://www.maier-komor.de/mbuffer.html" target="_blank" rel="noreferrer">https://www.maier-komor.de/mbuffer.html</a>).',
-		'Copyright © 2001-2026 T. Maier-Komor. All Rights Reserved.'
+		'Copyright © 2000-2026 T. Maier-Komor. All Rights Reserved.'
 	]],
 	['MiniDLNA',[
 		'Media server software, with the aim of being fully compliant with DLNA/UPnP-AV clients. (<a href="https://sourceforge.net/projects/minidlna/" target="_blank" rel="noreferrer">https://sourceforge.net/projects/minidlna</a>).',
@@ -160,7 +161,7 @@ $software = [
 	]],
 	['Open Virtual Machine Tools',[
 		'Open Virtual Machine Tools - Virtualization utilities and drivers (<a href="https://sourceforge.net/projects/open-vm-tools/" target="_blank" rel="noreferrer">https://sourceforge.net/projects/open-vm-tools</a>).',
-		'Copyright © 2007-2017 VMware Inc. All rights reserved.'
+		'Copyright © 2007-2018 VMware Inc. All rights reserved.'
 	]],
 	['OpenSSH',[
 		'OpenSSH (<a href="https://www.openssh.com" target="_blank" rel="noreferrer">https://www.openssh.com</a>).',
@@ -185,7 +186,7 @@ $software = [
 	]],
 	['ProFTPD',[
 		'A highly configurable FTP server (<a href="http://www.proftpd.org" target="_blank" rel="noreferrer">http://www.proftpd.org</a>).',
-		'Copyright © 1999, 2000-2022 The ProFTPD Project. All Rights Reserved.'
+		'Copyright © 1999, 2000-2026 The ProFTPD Project. All Rights Reserved.'
 	]],
 	['Python',[
 		'A programming language (<a href="https://www.python.org" target="_blank" rel="noreferrer">https://www.python.org</a>).',
@@ -197,11 +198,11 @@ $software = [
 	]],
 	['Rsync',[
 		'Utility that provides fast incremental file transfer. (<a href="https://rsync.samba.org/" target="_blank" rel="noreferrer">https://rsync.samba.org/</a>).',
-		'Copyright © 2007 Free Software Foundation. All Rights Reserved.'
+		'Copyright © 1996-2022 Andrew Tridgell, Wayne Davison and others. All Rights Reserved.'
 	]],
 	['Samba',[
 		'Suite providing secure, stable and fast file services for all clients using the SMB/CIFS protocol (<a href="https://www.samba.org/" target="_blank" rel="noreferrer">https://www.samba.org/</a>).',
-		'Copyright © 2007 Free Software Foundation. All Rights Reserved.'
+		'Copyright © Andrew Tridgell and the Samba Team. All Rights Reserved.'
 	]],
 	['sipcalc',[
 		'sipcalc (<a href="https://www.routemeister.net/projects/sipcalc/" target="_blank" rel="noreferrer">https://www.routemeister.net/projects/sipcalc</a>).',
@@ -209,7 +210,7 @@ $software = [
 	]],
 	['smartmontools',[
 		'Utility programs (smartctl, smartd) to control/monitor storage systems (<a href="https://github.com/smartmontools/smartmontools/" target="_blank" rel="noreferrer">https://github.com/smartmontools/smartmontools</a>).',
-		'Copyright © 2002-2009 Bruce Allen, 2004-2025 Christian Franke. All Rights Reserved.',
+		'Copyright © 2002-2011 Bruce Allen, 2004-2025 Christian Franke. All Rights Reserved.',
 	]],
 	['Spinner.js',[
 		'A spinning activity indicator (<a href="https://github.com/fgnass/spin.js" target="_blank" rel="noreferrer">https://github.com/fgnass/spin.js</a>).',
@@ -217,7 +218,7 @@ $software = [
 	]],
 	['sudo',[
 		'A tool to allow a sysadmin to give limited root privileges. (<a href="https://www.sudo.ws" target="_blank" rel="noreferrer">https://www.sudo.ws</a>).',
-		'Copyright © 1994-1996, 1998-2023 Todd C. Miller. All Rights Reserved.'
+		'Copyright © 1994-1996, 1998-2025 Todd C. Miller. All Rights Reserved.'
 	]],
 	['Syncthing',[
 		'Syncthing replaces proprietary sync and cloud services with something open, trustworthy and decentralized. (<a href="https://syncthing.net" target="_blank" rel="noreferrer">https://syncthing.net</a>).',
@@ -238,11 +239,11 @@ $software = [
 	]],
 	['tmux',[
 		'A terminal multiplexer. (<a href="https://github.com/tmux/tmux" target="_blank" rel="noreferrer">https://github.com/tmux/tmux</a>).',
-		'Copyright © 2010 Nicholas Marriott. All Rights Reserved.'
+		'Copyright © 2007-2026 Nicholas Marriott. All Rights Reserved.'
 	]],
 	['Transmission',[
 		'A fast, easy, and free multi-platform BitTorrent client (<a href="https://transmissionbt.com" target="_blank" rel="noreferrer">https://transmissionbt.com</a>).',
-		'Copyright © 2005-2025 Transmission Project. All Rights Reserved.'
+		'Copyright © 2005-2026 Transmission Project. All Rights Reserved.'
 	]],
 	['VirtualBox',[
 		'Open Source Edition (OSE) & (Guest Additions) (<a href="https://www.virtualbox.org" target="_blank" rel="noreferrer">https://www.virtualbox.org</a>).',
@@ -253,7 +254,7 @@ $software = [
 		'Copyright © 2010 VMware, Inc. All Rights Reserved.'
 	]],
 	['WSD',[
-		'Web Service Discovery (<a href="https://github.com/christgau/wsdd" target="_blank" rel="noreferrer">https://github.com/christgau/wsdd</a>))',
+		'Web Service Discovery (<a href="https://github.com/christgau/wsdd" target="_blank" rel="noreferrer">https://github.com/christgau/wsdd</a>)',
 		'Copyright (c) 2017 Steffen Christgau.'
 	]],
 	['XMLStarlet',[
