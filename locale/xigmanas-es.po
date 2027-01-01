@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-12-17 21:08+0000\n"
-"X-Generator: Launchpad (build ad3435025ed572908e02cefacc5d2ebc2ff11132)\n"
+"X-Launchpad-Export-Date: 2027-01-01 20:12+0000\n"
+"X-Generator: Launchpad (build b2cb2934c99fe58e62017e9e65b9bb84cfe1d7d8)\n"
 "Language: es_ES\n"
 "X-Poedit-SourceCharset: utf-8\n"
 
@@ -503,10 +503,6 @@ msgstr "Usuarios activos"
 
 msgid "Active Shares"
 msgstr "Compartidos AD"
-
-#: diag_infos_nfs.php
-msgid "Active NFS Shares"
-msgstr "Compartidos NFS activos"
 
 msgid "Locked Files"
 msgstr "Archivos bloqueados"
@@ -3137,7 +3133,7 @@ msgid "Detected"
 msgstr "Detectado"
 
 msgid "Pools"
-msgstr "Agrupaciones de dispositivos(pools)"
+msgstr "Agrupaciónes de dispositivos(pools)"
 
 msgid "Datasets"
 msgstr "Conjuntos de datos(Datasets)"
@@ -3146,7 +3142,7 @@ msgid "Volumes"
 msgstr "Volúmenes"
 
 msgid "Snapshots"
-msgstr "Instantáneas"
+msgstr "Snapshot - Instantaneas"
 
 msgid "Scheduler"
 msgstr "Planificador"
@@ -3215,7 +3211,7 @@ msgid "Readonly"
 msgstr "Sólo lectura"
 
 msgid "Snapshot Visibility"
-msgstr "Visibilidad de la instantánea"
+msgstr "Visivilidad del Snapshot"
 
 msgid "on"
 msgstr "encendido"
@@ -3276,10 +3272,10 @@ msgid "Options"
 msgstr "Opciones"
 
 msgid "Leave auto snapshot configuration"
-msgstr "Mantener la configuración de las instantáneas automáticas"
+msgstr "Mantener la configuración del Snapshot automatico"
 
 msgid "Leave already configured auto snapshots."
-msgstr "Dejar como están las instantáneas automáticas ya configuradas."
+msgstr "Dejar como está la configuración de Snapshot automaticos"
 
 msgid "Import disks"
 msgstr "Importar discos"
@@ -3296,31 +3292,31 @@ msgstr ""
 "sistema de archivos)."
 
 msgid "Add Dataset"
-msgstr "Añadir dataset"
+msgstr "Añadir conjunto de datos(dataset)"
 
 msgid "Edit Dataset"
-msgstr "Editar dataset"
+msgstr "Editar conjunto de datos(Dataset)"
 
 msgid "Dataset is marked for deletion"
-msgstr "El dataset ha sido marcado para borrado"
+msgstr "El conjunto de datos(Dataset) ha sido marcado para borrado"
 
 msgid "Dataset is locked"
-msgstr "El dataset está bloqueado"
+msgstr "El conjunto de datos(Dataset) está bloqueado"
 
 msgid "Dataset is unlocked"
-msgstr "El dataset está desbloqueado"
+msgstr "El conjunto de datos(Dataset) está desbloqueado"
 
 msgid "Delete Selected Datasets"
 msgstr "Borrar el/los conjunto/s de datos(Datasets) seleccionados"
 
 msgid "Do you want to delete selected datasets?"
-msgstr "¿Desea borrar los datasets seleccionados?"
+msgstr "¿Desea borrar los conjuntos de datos(Dataset) seleccionados?"
 
 msgid "Dataset"
-msgstr "Dataset"
+msgstr "Conjunto de datos(Dataset)"
 
 msgid "No configured pools."
-msgstr "no se encuentran agrupaciones de dispositivos(pools) configuradas."
+msgstr "no se encuentran agrupaciónes de dispositivos(pools) configuradas."
 
 msgid "Please add a pool first."
 msgstr "Debe añadir antes una agrupación de dispositivos(pool)"
@@ -3443,7 +3439,7 @@ msgid "HTTP"
 msgstr "HTTP"
 
 msgid "Enter a name for this dataset"
-msgstr "Nombre del dataset"
+msgstr "Nombre del conjunto de datos(Dataset)"
 
 msgid ""
 "Controls the compression algorithm used for this dataset. 'LZ4' is now the "
@@ -3452,7 +3448,14 @@ msgid ""
 "LZJB is used. You can specify the 'GZIP' level by using the value 'GZIP-N', "
 "where N is an integer from 1 (fastest) to 9 (best compression ratio). "
 "Currently, 'GZIP' is equivalent to 'GZIP-6'."
-msgstr "Controla el algoritmo de compresión utilizado para este dataset. 'LZ4' es el algoritmo de compresión recomendado. Ajustar la compresión en 'On' utiliza el algoritmo de compresión LZ4 si el atributo lz4_compress está activo, de lo contrario usará LZJB. Puede especificar el nivel 'GZIP' utilizando el valor 'GZIP-N', donde N es un entero a partir de 1 (más rápido) a 9 (más comprimido). Por defecto, 'GZIP' es equivalente a 'GZIP-6'."
+msgstr ""
+"Controla el algoritmo de compresión utilizado para este conjunto de "
+"datos(Dataset). 'LZ4' es el algoritmo de compresión recomendado. Ajustar la "
+"compresión en 'On' utiliza el algoritmo de compresión LZ4 si el atributo "
+"lz4_compress está activo, de lo contrario usará LZJB. Puede especificar el "
+"nivel 'GZIP' utilizando el valor 'GZIP-N', donde N es un entero a partir de "
+"1 (más rápido) a 9 (más comprimido). Por defecto, 'GZIP' es equivalente a "
+"'GZIP-6'."
 
 msgid "Controls the dedup method."
 msgstr "Controla el metodo de Deduplicado"
@@ -3462,7 +3465,9 @@ msgstr "AVISO"
 
 msgid ""
 "See ZFS datasets & deduplication wiki article BEFORE using this feature."
-msgstr "Ver artículo de wiki sobre datasets y deduplication ANTES de usar esta característica"
+msgstr ""
+"Ver artículo de wiki sobre conjuntos de datos y deduplication ANTES de usar "
+"esta característica"
 
 msgid "Controls the behavior of synchronous requests."
 msgstr "Controla las peticiones síncronas."
@@ -3513,7 +3518,7 @@ msgstr ""
 "montado."
 
 msgid "Controls whether this dataset can be modified."
-msgstr "Controla si este dataset puede ser modificado."
+msgstr "Controla si este conjunto de datos(Dataset) puede ser modificado."
 
 msgid "Extended attributes"
 msgstr "Atributos extendidos"
@@ -3523,7 +3528,9 @@ msgstr "Habilitar atributos extendidos para este sistema de archivos."
 
 msgid ""
 "If this property is enabled, the snapshots are displayed into .zfs directory."
-msgstr "Si esta propiedad está habilitada, las instantáneas se muestran en el directorio .zfs."
+msgstr ""
+"Si esta propiedad esta habilitada, los snapshot serán mostrados en el "
+"directorio .zfs"
 
 msgid "Reservation"
 msgstr "Reserva"
@@ -3532,7 +3539,10 @@ msgid ""
 "The minimum amount of space guaranteed to a dataset (usually empty). To "
 "specify the size use the following human-readable suffixes (for example, "
 "'k', 'KB', 'M', 'Gb', etc.)."
-msgstr "El espacio mínimo garantizado para un dataset (normalmente vacío). Para especificar el tamaño use alguno de los siguientes sufijos. (Ej: 'k', 'KB', 'M', 'Gb', etc.)."
+msgstr ""
+"El espacio mínimo garantizado para un conjunto de datos(Dataset) "
+"(normalmente vacío). Para especificar el tamaño use alguno de los siguientes "
+"sufijos. (Ej: 'k', 'KB', 'M', 'Gb', etc.)."
 
 msgid ""
 "Limits the amount of space a dataset and its descendants can consume. This "
@@ -3540,7 +3550,13 @@ msgid ""
 "all space consumed by descendants, including file systems and snapshots. To "
 "specify the size use the following human-readable suffixes (for example, "
 "'k', 'KB', 'M', 'Gb', etc.)."
-msgstr "Limita la cantidad de espacio que un dataset y sus descendientes pueden usar. Esta propiedad refuerza el límite en la cantidad de espacio usado. Este límite incluye todo el espacio utilizado por los descendientes, incluyendo el sistema de archivos y las instantáneas. Para especificar el tamaño utilice los sufijos estandarizados (por ejemplo, 'k', 'KB', 'M', 'Gb', etc.)."
+msgstr ""
+"Limita la cantidad de espacio que un conjunto de datos(Dataset) y sus "
+"descendientes pueden usar. Esta propiedad refuerza el límite en la cantidad "
+"de espacio usado. Este límite incluye todo el espacio utilizado por los "
+"descendientes, incluyendo el sistema de archivos y las instantáneas. Para "
+"especificar el tamaño utilice los sufijos estandarizados (por ejemplo, 'k', "
+"'KB', 'M', 'Gb', etc.)."
 
 msgid "Enter a description"
 msgstr "Introduzca una descripción"
@@ -3576,25 +3592,25 @@ msgid "Capacity Alert Thresholds"
 msgstr "Alertas de capacidad"
 
 msgid "Add Snapshot"
-msgstr "Añadir instantánea"
+msgstr "Añadir Snapshot"
 
 msgid "Edit Snapshot"
 msgstr "Editar instantánea"
 
 msgid "Snapshot is marked for deletion"
-msgstr "La instantánea está marcada para borrarse."
+msgstr "El Snapshot ha sido marcado para borrado."
 
 msgid "Snapshot is locked"
-msgstr "La instantánea está bloqueada"
+msgstr "Instantáneas bloqueadas"
 
 msgid "Snapshot is unlocked"
-msgstr "La instantánea está desbloqueada"
+msgstr "Snatshot desbloqueado"
 
 msgid "Delete Selected Snapshots"
-msgstr "Borrar las instantáneas seleccionadas"
+msgstr "Borrar los snapshot seleccionados"
 
 msgid "Do you want to delete selected snapshots?"
-msgstr "¿Quiere borrar las instantáneas seleccionadas?"
+msgstr "¿Quieres borrar las instantaneas seleccionadas?"
 
 msgid "All"
 msgstr "Todos"
@@ -3651,13 +3667,13 @@ msgid "Older than previous year"
 msgstr "Más antiguo que el año anterior"
 
 msgid "Snapshot"
-msgstr "Instantánea"
+msgstr "Snapshot (Instantanea)"
 
 msgid "Clone"
 msgstr "Clonar"
 
 msgid "Auto Snapshot"
-msgstr "Instantánea automática"
+msgstr "Snapshot automatico"
 
 msgid "Filter"
 msgstr "Filtro"
@@ -3672,7 +3688,7 @@ msgid "Create Date"
 msgstr "Fecha de creación"
 
 msgid "pools"
-msgstr "Agrupaciones de dispositivos(Pools)."
+msgstr "Agrupaciónes de dispositivos(Pools)."
 
 #, php-format
 msgid "Please add new %s first."
@@ -3682,7 +3698,7 @@ msgid "Recursive"
 msgstr "Recursivo"
 
 msgid "Create recursive snapshot."
-msgstr "Crear una instantánea recursiva."
+msgstr "Crear una instantanea recursiva."
 
 msgid "infinity"
 msgstr "infinito"
@@ -3711,19 +3727,19 @@ msgid "Life Time"
 msgstr "Duración"
 
 msgid "Edit auto snapshot"
-msgstr "Editar instantánea automática"
+msgstr "Editar snapshot automatico"
 
 msgid "Do you really want to delete this auto snapshot?"
-msgstr "¿Seguro que quiere borrar esta instantánea automática?"
+msgstr "¿Quiere realmente borrar este snapshot automatico?"
 
 msgid "Delete auto snapshot"
-msgstr "Borrar instantánea automática"
+msgstr "Borrar Snapshot automatico"
 
 msgid "Add auto snapshot"
-msgstr "Añadir instantánea automática"
+msgstr "Añadir snapshot automatico"
 
 msgid "Auto Snapshot Settings"
-msgstr "Opciones de instantáneas automáticas"
+msgstr "Opciones Snapshot Automático"
 
 msgid "Schedule time"
 msgstr "Hora programada"
@@ -3758,23 +3774,24 @@ msgid "Rollback"
 msgstr "Deshacer"
 
 msgid "Deletes the recursive snapshot."
-msgstr "Borra la instantánea recursiva."
+msgstr "Borrar el Snapshot recursivo"
 
 msgid "Force Delete"
 msgstr "Forzar eliminar"
 
 msgid ""
 "Destroy any snapshots and bookmarks more recent than the one specified."
-msgstr "Destruir las instantáneas y los marcadores más recientes que la indicada."
+msgstr ""
+"Destruir todos los snapshots y marcar como más reciente el especificado."
 
 msgid "No snapshot information available."
-msgstr "No hay información disponible de las instantáneas."
+msgstr "No hay información disponible de la instantanea"
 
 msgid "ZFS Snapshot Information & Status"
-msgstr "Información y estado de las instantáneas ZFS"
+msgstr "Info y estado de Snapshot ZFS"
 
 msgid "ZFS Snapshot Properties"
-msgstr "Propiedades de las instantáneas ZFS"
+msgstr "Propiedades Snapshot ZFS"
 
 msgid "Add Volume"
 msgstr "Añadir Volumen"
@@ -3907,7 +3924,9 @@ msgstr ""
 "extraíbles o poder realizar el montaje de directorios desde el raiz."
 
 msgid "Sets an alternate mount point for the root dataset. Default is /mnt."
-msgstr "Definir un punto de montaje alternativo para la raiz(root) del dataset. El predeterminado es /mnt."
+msgstr ""
+"Definir un punto de montaje alternativo para la raiz(root) del conjunto de "
+"datos(Dataset). El predeterminado es /mnt."
 
 msgid "Force Use"
 msgstr "Forzar su uso"
@@ -4067,7 +4086,7 @@ msgid "Select Pool Device"
 msgstr "Seleccione un dispositivo en la agrupación de dispositivos(pool)"
 
 msgid "Select Pools"
-msgstr "Seleccione una o varias agrupaciones de dispositivos(pools)"
+msgstr "Seleccione una o varias agrupaciónes de dispositivos(pools)"
 
 msgid "Select Device"
 msgstr "Seleccione el dispositivo"
@@ -4189,15 +4208,6 @@ msgstr "4KB wrapper"
 
 msgid "Create 4KB wrapper (nop device)."
 msgstr "Crear 4KB wrapper (dispositivo .nop)."
-
-msgid "GPT labels"
-msgstr "Etiquetas GPT"
-
-msgid "Use the GPT label (/dev/gpt/label) instead of the partition name."
-msgstr "Usar la etiqueta GPT (/dev/gpt/etiqueta) en lugar del nombre de la partición."
-
-msgid "Device %s has no unique GPT label."
-msgstr "El dispositivo %s no tiene una etiqueta GPT única."
 
 msgid "Create a virtual device containing a single device"
 msgstr "Crea un dispositivo virtual de un único dispositivo"
@@ -10080,7 +10090,7 @@ msgid "Enter filesystem name"
 msgstr "Añade sistema de archivos"
 
 msgid "Controls the type of the ZFS dataset."
-msgstr "Controla el tipo de dataset"
+msgstr "Controla el tipo de conjunto de datos(dataset)"
 
 msgid "Pool Name"
 msgstr "Nombre la piscina"
@@ -10098,7 +10108,9 @@ msgstr ""
 msgid ""
 "Controls the encryption cipher suite (block cipher, key length, and mode) "
 "used for this dataset."
-msgstr "Controla el conjunto de cifrado de la suite (cifrado de bloque, longitud de clave y modo) utilizado para este dataset."
+msgstr ""
+"Controla el conjunto de cifrado de la suite (cifrado de bloque, longitud de "
+"clave y modo) utilizado para este conjunto de datos."
 
 msgid ""
 "Indicates whether the file system should perform a unicode normalization of "
@@ -10357,7 +10369,9 @@ msgid "Compression level 1000 - fastest compression"
 msgstr "Nivel de compresión 1000 - compresión más rápida"
 
 msgid "Controls the number of copies of data stored for this dataset."
-msgstr "Controla la cantidad de copias de los datos almacenadas para este dataset"
+msgstr ""
+"Controla la cantidad de copias de los datos almacenadas para este conjunto "
+"de datos(dataset)"
 
 msgid "1 - one copy"
 msgstr "1 - Una copia"
@@ -10424,7 +10438,9 @@ msgstr ""
 "a las opciones de montaje exec y noexec."
 
 msgid "Controls whether the dataset is managed from a jail."
-msgstr "Controla si un dataset puede ser leido desde una jaula(jail)."
+msgstr ""
+"Controla si un conjunto de datos(dataset) puede ser leido desde una "
+"jaula(jail)."
 
 msgid "Controls the format of the provided encryption key."
 msgstr "Controla el formato de la clave de cifrado proporcionada."
@@ -10437,7 +10453,9 @@ msgstr "Hexadecimal"
 
 msgid ""
 "Provide a hint to ZFS about handling of synchronous requests in this dataset."
-msgstr "Indica al sistema ZFS como tratar las peticiones sincronas de este dataset"
+msgstr ""
+"Indica al sistema ZFS como tratar las peticiones sincronas de este conjunto "
+"de datos(dataset)"
 
 msgid "Latency"
 msgstr "Latencia"
@@ -10488,7 +10506,9 @@ msgid "Neither user data nor metadata will be cached in ARC."
 msgstr "Ni el dato de usuario ni los metadatos serán cacheados en la ARC"
 
 msgid "Limits the amount of space a dataset and its descendents can consume."
-msgstr "Limita el espacio que un dataset y sus descendientes pueden usar."
+msgstr ""
+"Limita el espacio que un conjunto de datos(dataset) y sus descendientes "
+"pueden usar."
 
 msgid ""
 "Specifies a suggested block size for files in the file system. This property "
@@ -10515,7 +10535,7 @@ msgid "Most"
 msgstr "La mayoría"
 
 msgid "Limits the amount of space a dataset can consume."
-msgstr "Limita el espacio que un dataset puede usar."
+msgstr "Limita el espacio que un conjunto de datos(dataset) puede usar."
 
 msgid "Refquota type."
 msgstr "Tipo de quota de referencia"
@@ -10526,7 +10546,9 @@ msgstr "Quota de referencia definido por usuario"
 msgid ""
 "Defines the minimum amount of space guaranteed to a dataset, not including "
 "its descendents."
-msgstr "Define la cantidad mínima de espacio garantizado para un dataset, sin incluir sus descendientes."
+msgstr ""
+"Define la cantidad mínima de espacio garantizado para un conjunto de datos, "
+"sin incluir sus descendientes."
 
 msgid "Refreservation type."
 msgstr "Tipo de reserva de referencia"
@@ -10543,7 +10565,9 @@ msgstr ""
 
 msgid ""
 "The minimum amount of space guaranteed to a dataset and its descendents."
-msgstr "El espacio mínimo garantizado para un dataset, INCLUYENDO sus descendientes."
+msgstr ""
+"El espacio mínimo garantizado para un conjunto de datos(Dataset), INCLUYENDO "
+"sus descendientes."
 
 msgid "Reservation type."
 msgstr "Tipo de reserva"
@@ -10612,7 +10636,7 @@ msgstr ""
 "archivos"
 
 msgid "Snapshot limit"
-msgstr "Límite de instantáneas"
+msgstr "Limite de instantaneas"
 
 msgid "User defined limit"
 msgstr "Limite defino usuario"
@@ -10713,7 +10737,7 @@ msgid "Filesystems"
 msgstr "Sistemas de archivo"
 
 msgid "Dataset Name"
-msgstr "Nombre del dataset"
+msgstr "Nombre del conjunto de datos"
 
 msgid ""
 "File System - can be mounted within the standard system namespace and "
@@ -10738,7 +10762,7 @@ msgid "Bookmark - Creates a bookmark of a given snapshot."
 msgstr "Marcador: crea un marcador de una instantánea dada."
 
 msgid "Dataset Type"
-msgstr "Tipo de dataset"
+msgstr "Tipo de conjunto de datos(dataset)"
 
 msgid "Clones"
 msgstr "Clones"
@@ -10792,13 +10816,13 @@ msgid "Used by Children"
 msgstr "Usado por niños"
 
 msgid "Used by Dataset"
-msgstr "Usado por el dataset"
+msgstr "Usado por el conjunto de datos"
 
 msgid "Used by Refreservation"
 msgstr "Usado por reserva de Refresco"
 
 msgid "Used by Snapshots"
-msgstr "Usado por instantáneas"
+msgstr "Usado por instantaneas"
 
 msgid "Userrefs"
 msgstr "Referencias de usuarios"
@@ -10924,7 +10948,7 @@ msgid "Snapshot Folder Visibility"
 msgstr "Visibilidad de la carpeta de instantáneas"
 
 msgid "Snapshot Limit"
-msgstr "Límite de instantáneas"
+msgstr "Limite de instantaneas"
 
 msgid "Threshold Small Block Size"
 msgstr "Umbral de tamaño de bloque pequeño"
@@ -11014,12 +11038,14 @@ msgid "Must be a number between 90 and 95."
 msgstr "Debe ser un número entre 90 y 95"
 
 msgid "Destroy dataset and its dependents."
-msgstr "Destruir el dataset y sus dependientes."
+msgstr "Destruir el conjunto de datos y sus dependientes."
 
 msgid ""
 "When enabled, destroying a dataset will also destroy all dependents "
 "(datasets, snapshots and clones)."
-msgstr "Cuando está habilitada, la destrucción de un dataset también destruirá todos los dependientes (datasets, instantáneas y clones)."
+msgstr ""
+"Cuando está habilitada, la destrucción de un conjunto de datos también "
+"destruirá todos los dependientes (conjuntos de datos, instantáneas y clones)."
 
 msgid "Lifetime"
 msgstr "Tiempo de vida"
@@ -11088,7 +11114,7 @@ msgid "Select Pool, Filesystem or Volume"
 msgstr "Seleccionar Grupo, Sistema de archivos o Volumen"
 
 msgid "Recursively destroy snapshots of all descendent datasets."
-msgstr "Destruir recursivamente las instantáneas de todos los datasets descendientes."
+msgstr "Destruir los snapshot recursivamente de los dataset."
 
 msgid "Lifetime Value"
 msgstr "Valor del tiempo de vida"
@@ -11145,16 +11171,18 @@ msgid "Destroy"
 msgstr "Destruir"
 
 msgid "Create Snapshot"
-msgstr "Crear instantánea"
+msgstr "Crear captura"
 
 msgid "Destroy Snapshot"
-msgstr "Destruir instantánea"
+msgstr "Destruir Snapshot"
 
 msgid "Scrub Pool"
 msgstr "Scrub Pool"
 
 msgid "Recursively create snapshots of all descendent datasets."
-msgstr "Crear recursivamente instantáneas de todos los datasets descendientes."
+msgstr ""
+"Crear de forma recursiva capturas de todos los conjuntos de datos "
+"descendientes."
 
 msgid "Scrub"
 msgstr "Scrub"
@@ -14427,7 +14455,9 @@ msgstr ""
 msgid ""
 "The custom format of the snapshot for shadow copy service can be specified. "
 "The default format is %s used for ZFS auto snapshot."
-msgstr "Puede indicar un formato propio de instantánea para el servicio de copias ocultas (shadow copy). El formato predeterminado es %s, el que usan las instantáneas automáticas de ZFS."
+msgstr ""
+"El formato de Snapshot de la shadow copy debe ser definido. El formato por "
+"defecto es %s usado por los snapshot automáticos ZFS"
 
 msgid ""
 "Controls how the set of illegal NTFS ASCII character are stored in the "
@@ -14541,7 +14571,8 @@ msgid "Enable shadow copy."
 msgstr "Habilitar shadow copy."
 
 msgid "This will provide shadow copy created by auto snapshot. (ZFS only)."
-msgstr "Ofrece copias ocultas (shadow copies) a partir de las instantáneas automáticas (solo ZFS)."
+msgstr ""
+"Esto permite crear Shadow Copy usando los AutoSnapshot de ZFS (Solo para ZFS)"
 
 msgid "Set read only."
 msgstr "Solo Lectura"
@@ -15778,7 +15809,9 @@ msgstr "Ejecutar"
 msgid ""
 "The minimum amount of space guaranteed to a dataset, not including its "
 "descendents."
-msgstr "El espacio mínimo garantizado para un dataset, SIN INCLUIR sus descendientes."
+msgstr ""
+"El espacio mínimo garantizado para un conjunto de datos(Dataset), SIN "
+"INCLUIR sus descendientes."
 
 msgid "Console Autologin"
 msgstr "Inicio de sesión automático en la consola"
@@ -16278,897 +16311,3 @@ msgstr "Fallo en escribir archivo a disco."
 
 msgid "File upload stopped by extension."
 msgstr "Carga de archivo parada por extensión."
-
-msgid "Replicate Snapshot"
-msgstr "Replicar instantáneas"
-
-msgid "Remote Host"
-msgstr "Equipo remoto"
-
-msgid "Remote User"
-msgstr "Usuario remoto"
-
-msgid "Remote Port"
-msgstr "Puerto remoto"
-
-msgid "Snapshots to keep"
-msgstr "Instantáneas a conservar"
-
-msgid "Daily snapshots to keep"
-msgstr "Instantáneas diarias a conservar"
-
-msgid "Weekly snapshots to keep"
-msgstr "Instantáneas semanales a conservar"
-
-msgid "Monthly snapshots to keep"
-msgstr "Instantáneas mensuales a conservar"
-
-msgid "Speed Limit"
-msgstr "Límite de velocidad"
-
-msgid "Remote Destination"
-msgstr "Destino remoto"
-
-msgid "Remote Host Key"
-msgstr "Clave del equipo remoto"
-
-msgid "Last run"
-msgstr "Última ejecución"
-
-msgid "Run now"
-msgstr "Ejecutar ahora"
-
-msgid "Test connection"
-msgstr "Probar conexión"
-
-msgid "Do you want to run the selected tasks now?"
-msgstr "¿Quiere ejecutar ya las tareas seleccionadas?"
-
-msgid "The replication of %s has been started, reload the page to see how it ends."
-msgstr "La replicación de %s está en marcha. Recargue la página para conocer el resultado."
-
-msgid "The replication of %s is already running."
-msgstr "Ya hay una replicación de %s en curso."
-
-msgid "Dataset of this NAS that receives the copy. The copy is created below it with the name of the source and is kept read-only."
-msgstr "Dataset de este NAS donde se guarda la copia. Esta se crea en su interior, con el nombre del origen, y queda en modo de solo lectura."
-
-msgid "Name or IP address of the destination NAS. Leave empty to replicate on this NAS."
-msgstr "Nombre o dirección IP del NAS de destino. Si lo deja vacío, la copia se hace en este mismo NAS."
-
-msgid "SSH user on the destination NAS. It needs permission to receive ZFS datasets."
-msgstr "Usuario con el que se accede por SSH al NAS de destino. Debe tener permiso para recibir datasets ZFS."
-
-msgid "SSH port of the destination NAS."
-msgstr "Puerto SSH del NAS de destino."
-
-msgid "Number of the newest snapshots of this task to keep on the destination. Older ones are deleted after each successful replication, unless the daily, weekly or monthly rule keeps them. The newest one is always kept. With all four numbers at 0 nothing is deleted."
-msgstr "Cuántas de las instantáneas más recientes de esta tarea quedan en el destino. Tras cada replicación correcta se borran las más antiguas, a menos que la regla diaria, semanal o mensual las retenga. La última nunca se borra. Si los cuatro valores son 0, se conservan todas."
-
-msgid "Keep the last snapshot of each of this many days (UTC) on the destination."
-msgstr "Número de días (UTC) de los que se guarda en el destino la última instantánea de cada uno."
-
-msgid "Keep the last snapshot of each of this many weeks on the destination. A week starts on Monday."
-msgstr "Número de semanas de las que se guarda en el destino la última instantánea de cada una. Las semanas empiezan en lunes."
-
-msgid "Keep the last snapshot of each of this many months on the destination."
-msgstr "Número de meses de los que se guarda en el destino la última instantánea de cada uno."
-
-msgid "Maximum transfer rate in KiB per second, 0 for no limit. It requires mbuffer."
-msgstr "Límite de la velocidad de transferencia, en KiB por segundo. Con 0 no hay límite. Requiere mbuffer."
-
-msgid "Existing dataset on the destination NAS. The copy is created below it with the name of the source."
-msgstr "Dataset que ya existe en el NAS de destino. La copia se crea en su interior con el nombre del origen."
-
-msgid "Public host key of the destination NAS. Leave empty to fetch it when saving, then compare the fingerprint. Clear it if the destination gets a new key."
-msgstr "Clave pública (host key) que identifica al NAS de destino. Si la deja vacía, se obtiene al guardar; compruebe entonces la huella. Si el destino cambia de clave, borre este campo."
-
-msgid "Replicate all descendent datasets."
-msgstr "Incluir en la réplica todos los datasets descendientes."
-
-msgid "Replicate"
-msgstr "Replicar"
-
-msgid "Never"
-msgstr "Nunca"
-
-msgid "Running since"
-msgstr "En ejecución desde"
-
-msgid "Interrupted"
-msgstr "Interrumpida"
-
-msgid "mbuffer is not installed on this system."
-msgstr "mbuffer no está instalado en este sistema."
-
-msgid "Select a destination or enter a remote host."
-msgstr "Seleccione un destino o indique un equipo remoto."
-
-msgid "The destination cannot be the source dataset or one of its descendants."
-msgstr "No puede usar como destino el propio dataset de origen ni ninguno que cuelgue de él."
-
-msgid "A value is required for a remote destination."
-msgstr "Los destinos remotos necesitan este dato."
-
-msgid "The destination NAS did not answer."
-msgstr "El NAS de destino no responde."
-
-msgid "Remote NAS (SSH)"
-msgstr "NAS remoto (SSH)"
-
-msgid "Host Key Fingerprint"
-msgstr "Huella de la clave del equipo"
-
-msgid "Public Key of this NAS"
-msgstr "Clave pública de este NAS"
-
-msgid "Excluded Datasets"
-msgstr "Datasets excluidos"
-
-msgid "Descendent datasets which are not replicated, relative to the source and separated by commas. Only used when Recursive is enabled."
-msgstr "Conjuntos descendientes que se quedan fuera de la réplica, con la ruta relativa al origen y separados por comas. Solo tiene efecto con la opción Recursivo activada."
-
-msgid "The newest snapshots of the dataset which are never destroyed, however old they are. Enter 0 to destroy by lifetime only."
-msgstr "Cantidad de instantáneas recientes que se respetan siempre, tengan la antigüedad que tengan. Con 0, solo cuenta el tiempo de vida."
-
-msgid "NFS is disabled."
-msgstr "NFS está desactivado."
-
-msgid "Rejected Shares"
-msgstr "Compartidos rechazados"
-
-msgid "None."
-msgstr "Ninguno."
-
-msgid "Connections"
-msgstr "Conexiones"
-
-msgid "Connected Clients"
-msgstr "Clientes conectados"
-
-msgid "Server Statistics"
-msgstr "Estadísticas del servidor"
-
-msgid "Enter the path without options. The NFSv4 root (V4:) is set on the NFSv4 Root page."
-msgstr "Escriba solo la ruta, sin opciones. La raíz de NFSv4 (V4:) se define en la página Raíz NFSv4."
-
-msgid "Root of the directory tree for NFSv4 clients. It does not share anything by itself: add this directory and the directories below it on the Export page. If there are several entries, all of them must use the same path."
-msgstr "Directorio del que parte el árbol que ven los clientes NFSv4. Por sí mismo no comparte nada: agregue en la página Exportar este directorio y sus subdirectorios. Si crea varias entradas, todas deben apuntar a la misma ruta."
-
-msgid "NFSv4 clients also need a root directory, which is set on the NFSv4 Root page."
-msgstr "Para los clientes NFSv4 hace falta además un directorio raíz, que se define en la página Raíz NFSv4."
-
-msgid "NFSv4 Root"
-msgstr "Raíz NFSv4"
-
-msgid "mountd is not running."
-msgstr "mountd no está en ejecución."
-
-msgid "Too many wrong passwords. Try again in %d minutes."
-msgstr "Ha fallado la contraseña demasiadas veces. Espere %d minutos antes de volver a probar."
-
-msgid "The current password is not correct."
-msgstr "La contraseña actual no es correcta."
-
-msgid "Confirm your password first."
-msgstr "Antes debe confirmar su contraseña."
-
-msgid "Passkeys cannot be used on this page."
-msgstr "Esta página no admite claves de acceso."
-
-msgid "The maximum number of passkeys has been reached."
-msgstr "Ya no se pueden añadir más claves de acceso."
-
-msgid "The number of failed attempts must be between %d and %d."
-msgstr "Los intentos fallidos deben ser un número entre %d y %d."
-
-msgid "The blocking time must be between %d and %d minutes."
-msgstr "El bloqueo debe durar entre %d y %d minutos."
-
-msgid "The code is not correct. Check that the clock of this system and of your device are right."
-msgstr "El código no es válido. Compruebe que tanto este sistema como su dispositivo estén en hora."
-
-msgid "Too many wrong codes. Start again."
-msgstr "Ha introducido demasiados códigos erróneos. Empiece otra vez."
-
-msgid "Two-factor authentication could not be saved."
-msgstr "No se ha podido guardar la autenticación de dos factores."
-
-msgid "The authenticator app has been disabled. Your passkeys still work."
-msgstr "Se ha deshabilitado la aplicación de autenticación. Sus claves de acceso siguen activas."
-
-msgid "Two-factor authentication has been disabled."
-msgstr "La autenticación de dos factores se ha deshabilitado."
-
-msgid "The passkey could not be added. Please try again."
-msgstr "No se ha podido añadir la clave de acceso. Inténtelo de nuevo."
-
-msgid "The passkey was not accepted."
-msgstr "La clave de acceso no se ha aceptado."
-
-msgid "The passkey could not be saved. It may be registered already, or the maximum number of passkeys has been reached."
-msgstr "No se ha podido guardar la clave de acceso. Quizá ya estaba registrada o no caben más."
-
-msgid "The passkey has been added."
-msgstr "Se ha añadido la clave de acceso."
-
-msgid "The passkey has been removed."
-msgstr "Se ha eliminado la clave de acceso."
-
-msgid "Two-factor authentication"
-msgstr "Autenticación de dos factores"
-
-msgid "The passkey could not be created."
-msgstr "No se ha podido crear la clave de acceso."
-
-msgid "This browser does not support passkeys."
-msgstr "Este navegador no admite claves de acceso."
-
-msgid "This device already has a passkey for this account, possibly synced from another of your devices. You can log in with it, there is no need to add it again."
-msgstr "Este dispositivo ya tiene una clave de acceso para esta cuenta, quizá sincronizada desde otro de sus equipos. Úsela para iniciar sesión; no hace falta volver a añadirla."
-
-msgid "The browser refuses passkeys because it does not trust the certificate of this system."
-msgstr "El navegador no permite usar claves de acceso porque no se fía del certificado de este sistema."
-
-msgid "The time server (NTP) is not enabled. Two-factor codes depend on the correct time, a clock that is wrong will lock users out."
-msgstr "El servidor de hora (NTP) está deshabilitado. Los códigos de dos factores dependen de la hora: con el reloj desajustado, los usuarios no podrán entrar."
-
-msgid "Enable it in %s."
-msgstr "Habilítelo en %s."
-
-msgid "System > General"
-msgstr "Sistema > General"
-
-msgid "Confirm with your password"
-msgstr "Confirmar con su contraseña"
-
-msgid "Confirmed. Changes are possible until %s."
-msgstr "Confirmado. Se pueden hacer cambios hasta las %s."
-
-msgid "Lock"
-msgstr "Bloquear"
-
-msgid "Your password"
-msgstr "Su contraseña"
-
-msgid "The password you use to log in to the WebGUI. Confirm it to change anything below."
-msgstr "Su contraseña de acceso a la WebGUI. Para modificar cualquier dato de más abajo, confírmela primero."
-
-msgid "Confirm"
-msgstr "Confirmar"
-
-msgid "Authenticator app (TOTP)"
-msgstr "Aplicación de autenticación (TOTP)"
-
-msgid "Account"
-msgstr "Cuenta"
-
-msgid "Time of this system"
-msgstr "Hora de este sistema"
-
-msgid "Setting up."
-msgstr "En configuración."
-
-msgid "Enabled."
-msgstr "Habilitada."
-
-msgid "The secret cannot be read on this system. Disable the authenticator app and set it up again."
-msgstr "Este sistema no puede leer el secreto. Deshabilite la aplicación de autenticación y vuelva a configurarla."
-
-msgid "Disabled."
-msgstr "Deshabilitada."
-
-msgid "Recovery codes"
-msgstr "Códigos de recuperación"
-
-msgid "Unused recovery codes: %d."
-msgstr "Códigos de recuperación sin usar: %d."
-
-msgid "Authentication app"
-msgstr "Aplicación de autenticación"
-
-msgid "Scan this image with an authentication app (for example FreeOTP, Aegis, Google Authenticator or Microsoft Authenticator), then enter the code that the app shows."
-msgstr "Escanee la imagen con una aplicación de autenticación (FreeOTP, Aegis, Google Authenticator o Microsoft Authenticator, por ejemplo) y escriba el código que aparezca en ella."
-
-msgid "Setup key"
-msgstr "Clave de configuración"
-
-msgid "If you cannot scan the image, enter this key in the app (type: time based)."
-msgstr "¿No puede escanear la imagen? Escriba esta clave en la aplicación (tipo: basado en tiempo)."
-
-msgid "Code"
-msgstr "Código"
-
-msgid "The 6 digits that the app shows now."
-msgstr "Las 6 cifras que muestra la aplicación en este momento."
-
-msgid "New recovery codes"
-msgstr "Nuevos códigos de recuperación"
-
-msgid "Disable authenticator app"
-msgstr "Deshabilitar la aplicación de autenticación"
-
-msgid "Enable authenticator app"
-msgstr "Habilitar la aplicación de autenticación"
-
-msgid "Passkeys and security keys"
-msgstr "Claves de acceso y llaves de seguridad"
-
-msgid "Passkeys need HTTPS with a certificate the browser trusts and a host name, not an IP address. Open this page as https://host-name/ to add a passkey."
-msgstr "Para usar claves de acceso hay que entrar por HTTPS, con un certificado que el navegador dé por bueno y mediante un nombre de host, no una dirección IP. Para añadir una, abra esta página como https://nombre-de-host/."
-
-msgid "Registered keys"
-msgstr "Claves registradas"
-
-msgid "Added %s"
-msgstr "Añadida el %s"
-
-msgid "for %s"
-msgstr "para %s"
-
-msgid "does not work with the host name of this page"
-msgstr "no sirve con el nombre de host de esta página"
-
-msgid "A name to recognize the key, for example the device. Used when adding a key."
-msgstr "Nombre que le ayude a identificar la clave, como el del dispositivo. Se emplea al añadirla."
-
-msgid "Add passkey"
-msgstr "Añadir clave de acceso"
-
-msgid "Keep these codes in a safe place. Each code can be used once instead of the code of the app, for example when the device is lost. They are shown only now."
-msgstr "Guarde bien estos códigos. Si pierde el dispositivo, por ejemplo, cada uno sustituye una sola vez al código de la aplicación. No volverán a mostrarse."
-
-msgid "I have saved the codes"
-msgstr "Ya he guardado los códigos"
-
-msgid "Randomize"
-msgstr "Generar otra"
-
-msgid "Login limits"
-msgstr "Límites de inicio de sesión"
-
-msgid "Failed attempts"
-msgstr "Intentos fallidos"
-
-msgid "Default: 5 attempts. Failed attempts before an address or an account is blocked (%d to %d). Also counts wrong passwords at the login."
-msgstr "Valor predeterminado: 5. Fallos que se permiten (de %d a %d) antes de bloquear una dirección o una cuenta. Las contraseñas erróneas al iniciar sesión también cuentan."
-
-msgid "Blocking time"
-msgstr "Tiempo de bloqueo"
-
-msgid "Default: 15 minutes. Time an address or an account stays blocked (%d to %d minutes). The block is forgotten when the system restarts."
-msgstr "Valor predeterminado: 15 minutos. Cuánto dura el bloqueo de una dirección o una cuenta (de %d a %d minutos). Al reiniciar el sistema, los bloqueos desaparecen."
-
-msgid "Save limits"
-msgstr "Guardar límites"
-
-msgid "After the password, the login asks for a code from an authentication app on your device, or for a passkey or security key."
-msgstr "Tras la contraseña se le pedirá un código de la aplicación de autenticación de su dispositivo, o bien una clave de acceso o llave de seguridad."
-
-msgid "You can use the app, passkeys, or both. Passkeys work only over HTTPS with a certificate the browser trusts, and with a host name, not with an IP address."
-msgstr "Puede usar la aplicación, claves de acceso o las dos cosas. Las claves de acceso requieren HTTPS con un certificado que el navegador dé por bueno y entrar mediante un nombre de host, no una dirección IP."
-
-msgid "A passkey only works with the host name it was added with. Keep the recovery codes in case the name changes."
-msgstr "Cada clave de acceso queda ligada al nombre de host con el que se añadió. Conserve los códigos de recuperación por si ese nombre cambia."
-
-msgid "The login also accepts a recovery code, which works only once."
-msgstr "También puede entrar con un código de recuperación, válido una sola vez."
-
-msgid "If you lose your phone and your recovery codes, choose \"Reset Two-Factor Authentication\" in the console menu: it turns off two-factor authentication for the account you select and keeps its password. It also works for a portal user."
-msgstr "Si se queda sin el teléfono y sin los códigos de recuperación, elija «Reset Two-Factor Authentication» en el menú de la consola: quita la autenticación de dos factores a la cuenta elegida y conserva su contraseña. También sirve para un usuario del portal."
-
-msgid "Failed attempts are limited: after %d wrong passwords the address is blocked, and after %d wrong codes the account is blocked, for %d minutes."
-msgstr "Hay un límite de fallos: con %d contraseñas erróneas se bloquea la dirección, y con %d códigos erróneos, la cuenta, durante %d minutos."
-
-msgid "The login has expired. Please log in again."
-msgstr "La sesión de inicio ha caducado. Identifíquese de nuevo."
-
-msgid "Too many failed attempts. Try again in %d minutes."
-msgstr "Demasiados intentos fallidos. Espere %d minutos antes de volver a probar."
-
-msgid "Invalid code."
-msgstr "Código no válido."
-
-msgid "Use passkey or security key"
-msgstr "Usar clave de acceso o llave de seguridad"
-
-msgid "The passkey could not be used."
-msgstr "No se ha podido usar la clave de acceso."
-
-msgid "Your passkeys were added with another host name (%s). Open this page with that host name, or use a code."
-msgstr "Sus claves de acceso se crearon con otro nombre de host (%s). Abra la página con ese nombre o utilice un código."
-
-msgid "Passkeys need HTTPS with a certificate the browser trusts and a host name, not an IP address. Open this page with its host name, or use a recovery code."
-msgstr "Las claves de acceso solo funcionan por HTTPS, con un certificado que el navegador dé por bueno y un nombre de host en lugar de una dirección IP. Abra la página con su nombre de host o utilice un código de recuperación."
-
-msgid "Authentication code or recovery code"
-msgstr "Código de autenticación o de recuperación"
-
-msgid "Recovery code"
-msgstr "Código de recuperación"
-
-msgid "Allow users to protect their login with a one-time code (TOTP) from an authenticator app."
-msgstr "Los usuarios podrán proteger su acceso con un código de un solo uso (TOTP) generado por una aplicación de autenticación."
-
-msgid "Adds System > Two-factor authentication. The one-time codes depend on the system time, so keep the time server (NTP) enabled in System > General. When switched off, accounts which only use this method log in with the password alone. Their settings are kept and work again when it is switched on."
-msgstr "Añade el menú Sistema > Autenticación de dos factores. Como los códigos dependen de la hora del sistema, mantenga habilitado el servidor de hora (NTP) en Sistema > General. Si lo desactiva, las cuentas que solo usan este método entrarán únicamente con la contraseña. La configuración no se pierde: vuelve a aplicarse al activarlo."
-
-msgid "WebAuthn"
-msgstr "WebAuthn"
-
-msgid "Allow users to protect their login with a passkey or a security key (WebAuthn)."
-msgstr "Los usuarios podrán proteger su acceso con una clave de acceso o una llave de seguridad (WebAuthn)."
-
-msgid "Adds System > Two-factor authentication. Passkeys need HTTPS with a certificate the browser trusts and a host name, not an IP address. When switched off, accounts which only use this method log in with the password alone. Their settings are kept and work again when it is switched on."
-msgstr "Añade el menú Sistema > Autenticación de dos factores. Las claves de acceso requieren HTTPS con un certificado que el navegador dé por bueno y un nombre de host, no una dirección IP. Si lo desactiva, las cuentas que solo usan este método entrarán únicamente con la contraseña. La configuración no se pierde: vuelve a aplicarse al activarlo."
-
-msgid "Two-factor authentication of some accounts was turned off because its secret cannot be read on this system. Enable it again in System > Two-factor authentication."
-msgstr "Algunas cuentas se han quedado sin autenticación de dos factores porque este sistema no puede leer su secreto. Vuelva a habilitarla en Sistema > Autenticación de dos factores."
-
-msgid "A passphrase needs 8 to 512 characters."
-msgstr "La frase de contraseña necesita entre 8 y 512 caracteres."
-
-msgid "A passphrase must not contain line breaks."
-msgstr "La frase de contraseña no puede contener saltos de línea."
-
-msgid "A hex key needs exactly 64 hexadecimal characters."
-msgstr "Una clave hexadecimal necesita exactamente 64 caracteres hexadecimales."
-
-msgid "Unsupported key format."
-msgstr "Formato de clave no admitido."
-
-msgid "'%s' is not an encrypted dataset."
-msgstr "'%s' no es un dataset cifrado."
-
-msgid "The key of this dataset is managed by '%s'."
-msgstr "La clave de este dataset la gestiona '%s'."
-
-msgid "The dataset is already unlocked."
-msgstr "El dataset ya está desbloqueado."
-
-msgid "The dataset is locked."
-msgstr "El dataset está bloqueado."
-
-msgid "Cannot unmount '%s', it is probably in use. The dataset stays unlocked. %s"
-msgstr "No se puede desmontar '%s'; seguramente algo lo está usando. El dataset queda desbloqueado. %s"
-
-msgid "Enter the key."
-msgstr "Introduzca la clave."
-
-msgid "The key is not correct."
-msgstr "La clave no es correcta."
-
-msgid "Failed to unlock the dataset: %s"
-msgstr "No se ha podido desbloquear el dataset: %s"
-
-msgid "The dataset was unlocked but mounting failed: %s"
-msgstr "El dataset se ha desbloqueado, pero no se ha podido montar: %s"
-
-msgid "The dataset is unlocked and mounted."
-msgstr "El dataset está desbloqueado y montado."
-
-msgid "The dataset is unlocked. It is not mounted because Canmount is disabled."
-msgstr "El dataset está desbloqueado, pero sin montar porque Canmount está deshabilitado."
-
-msgid "The key and its confirmation do not match."
-msgstr "La clave y su confirmación no coinciden."
-
-msgid "The key was changed, but the new key could not be stored for the boot: %s"
-msgstr "La clave se ha cambiado, pero no se ha podido guardar la nueva para el arranque: %s"
-
-msgid "The key was changed. The new key is stored and the dataset will be unlocked at boot."
-msgstr "La clave se ha cambiado. La nueva clave está guardada y el dataset se desbloqueará al arrancar."
-
-msgid "Failed to change the key: %s"
-msgstr "No se ha podido cambiar la clave: %s"
-
-msgid "The key was changed. Keep the new key safe."
-msgstr "La clave se ha cambiado. Guarde la nueva clave en un lugar seguro."
-
-msgid "A key with line breaks cannot be stored."
-msgstr "No se puede guardar una clave con saltos de línea."
-
-msgid "Failed to check the key: %s"
-msgstr "No se ha podido comprobar la clave: %s"
-
-msgid "The key file could not be written."
-msgstr "No se ha podido escribir el fichero de la clave."
-
-msgid "Failed to set the key location: %s"
-msgstr "No se ha podido establecer la ubicación de la clave: %s"
-
-msgid "The key is stored on this system and the dataset will be unlocked at boot."
-msgstr "La clave está guardada en este sistema y el dataset se desbloqueará al arrancar."
-
-msgid "The key of this dataset is not stored."
-msgstr "La clave de este dataset no está guardada."
-
-msgid "Failed to change the key location: %s"
-msgstr "No se ha podido cambiar la ubicación de la clave: %s"
-
-msgid "The stored key was deleted. The dataset will not be unlocked at boot anymore."
-msgstr "La clave guardada se ha borrado. El dataset ya no se desbloqueará al arrancar."
-
-msgid "Failed to lock the dataset: %s"
-msgstr "No se ha podido bloquear el dataset: %s"
-
-msgid "The key is stored in a file on this system, readable only by root. Whoever gets the whole system gets the key too. The data is only protected against the loss of the disks."
-msgstr "La clave queda en un fichero de este sistema que solo root puede leer. Quien se haga con el equipo completo tendrá también la clave: los datos únicamente quedan a salvo si lo que se pierde son los discos."
-
-msgid "The key is stored on this system and the dataset is unlocked at boot."
-msgstr "La clave está guardada en este sistema y el dataset se desbloquea al arrancar."
-
-msgid "Delete the stored key"
-msgstr "Borrar la clave guardada"
-
-msgid "The stored key will be deleted and the dataset will stay locked after a reboot until you unlock it. Continue?"
-msgstr "Se borrará la clave guardada y, al reiniciar, el dataset quedará bloqueado hasta que usted lo desbloquee. ¿Continuar?"
-
-msgid "At boot"
-msgstr "Al arrancar"
-
-msgid "Unlock at boot"
-msgstr "Desbloquear al arrancar"
-
-msgid "Enter the key to store it on this system. The dataset is then unlocked by itself at boot."
-msgstr "Escriba la clave para guardarla en este sistema. Así, el dataset se desbloqueará solo al arrancar."
-
-msgid "Store the key"
-msgstr "Guardar la clave"
-
-msgid "Store the key and unlock at boot"
-msgstr "Guardar la clave y desbloquear al arrancar"
-
-msgid "This page was not opened over HTTPS. The key would travel unencrypted over the network. Use HTTPS (System > General > WebGUI) before you enter a key."
-msgstr "Está accediendo sin HTTPS, así que la clave viajaría sin cifrar por la red. Active HTTPS (Sistema > General > WebGUI) antes de escribir ninguna clave."
-
-msgid "Generate a random hex key"
-msgstr "Generar una clave hexadecimal aleatoria"
-
-msgid "The key is not shown. It is copied to the clipboard."
-msgstr "La clave no se ve en pantalla; se copia al portapapeles."
-
-msgid "A passphrase needs 8 to 512 characters, a hex key exactly 64. The current key is not needed."
-msgstr "La frase de contraseña admite de 8 a 512 caracteres; la clave hexadecimal tiene exactamente 64. No se le pide la clave actual."
-
-msgid "Keep the new key safe: without it the data cannot be recovered. The old key will not work anymore."
-msgstr "Ponga la clave nueva a buen recaudo: sin ella los datos son irrecuperables. La anterior deja de servir."
-
-msgid "New key"
-msgstr "Nueva clave"
-
-msgid "Confirm new key"
-msgstr "Confirmar nueva clave"
-
-msgid "Change key"
-msgstr "Cambiar clave"
-
-msgid "The key will be replaced and the old key will not work anymore. Continue?"
-msgstr "La clave nueva sustituirá a la actual, que dejará de servir. ¿Continuar?"
-
-msgid "Key format"
-msgstr "Formato de la clave"
-
-msgid "Hex key (64 hexadecimal characters)"
-msgstr "Clave hexadecimal (64 caracteres hexadecimales)"
-
-msgid "The pool '%s' cannot create encrypted datasets. Activate the encryption feature in Disks > ZFS > Pools > Tools first."
-msgstr "La agrupación '%s' no puede crear datasets cifrados. Active primero la característica de cifrado en Discos > ZFS > Pools > Herramientas."
-
-msgid "Failed to store the key temporarily."
-msgstr "No se ha podido guardar temporalmente la clave."
-
-msgid "Z Standard"
-msgstr "Z Standard"
-
-msgid "The settings were copied, with the encryption. Enter a new key: keys are never copied."
-msgstr "Se han copiado los ajustes, cifrado incluido. Las claves no se copian nunca: escriba una nueva."
-
-msgid "Encryption can only be chosen when the dataset is created. It cannot be changed afterwards. The pool needs the encryption feature, which can be activated in Disks > ZFS > Pools > Tools."
-msgstr "El cifrado se elige al crear el dataset y ya no se puede cambiar. La agrupación debe tener activada la característica de cifrado; puede activarla en Discos > ZFS > Pools > Herramientas."
-
-msgid "Format of the key. A passphrase needs 8 to 512 characters."
-msgstr "Formato de la clave. La frase de contraseña necesita entre 8 y 512 caracteres."
-
-msgid "8 characters is the minimum. 12 or more, or several unrelated words, are much safer. A random hex key is the safest."
-msgstr "Como mínimo, 8 caracteres. Es mucho más seguro usar 12 o más, o varias palabras sin relación entre sí; lo mejor, una clave hexadecimal aleatoria."
-
-msgid "A hex key has exactly 64 characters, only the digits 0-9 and the letters a-f, for example:"
-msgstr "Una clave hexadecimal tiene exactamente 64 caracteres, solo los dígitos 0-9 y las letras a-f, por ejemplo:"
-
-msgid "Do not use the example. To get a random hex key, run this command in a shell:"
-msgstr "No copie el ejemplo. Para generar una clave hexadecimal aleatoria, ejecute esta orden en una shell:"
-
-msgid "The key is not stored in the configuration. Keep it safe: without it the data cannot be recovered."
-msgstr "La clave no se guarda en la configuración. Póngala a buen recaudo: sin ella los datos son irrecuperables."
-
-msgid "A key was already entered. Leave both fields empty to keep it."
-msgstr "Ya había escrito una clave. Para conservarla, deje vacíos los dos campos."
-
-msgid "Confirm key"
-msgstr "Confirmar clave"
-
-msgid "Unlocked"
-msgstr "Desbloqueado"
-
-msgid "The data can be used."
-msgstr "Los datos se pueden usar."
-
-msgid "The dataset will be unmounted and locked. Continue?"
-msgstr "El dataset se desmontará y bloqueará. ¿Continuar?"
-
-msgid "Lock unmounts the dataset and removes its key from memory. Shares and services cannot use the data until you unlock it again."
-msgstr "Al bloquear se desmonta el dataset y su clave se borra de la memoria. Los recursos compartidos y los servicios no tendrán acceso a los datos hasta que vuelva a desbloquearlo."
-
-msgid "It does not delete anything. If the dataset is in use it is not locked."
-msgstr "No se borra nada. Si el dataset está en uso, no llega a bloquearse."
-
-msgid "The data cannot be used until the dataset is unlocked."
-msgstr "Para usar los datos hay que desbloquear antes el dataset."
-
-msgid "Enter the key"
-msgstr "Introduzca la clave"
-
-msgid "The passphrase or the hex key. It is not stored."
-msgstr "La frase de contraseña o la clave hexadecimal. No se guarda."
-
-msgid "Also unlock this dataset automatically at boot."
-msgstr "Desbloquear también este dataset automáticamente al arrancar."
-
-msgid "Unlock"
-msgstr "Desbloquear"
-
-msgid "Unlock loads the key and mounts the dataset. After a reboot the dataset is locked again, unless it is unlocked at boot."
-msgstr "Al desbloquear se carga la clave y se monta el dataset. Tras un reinicio queda bloqueado otra vez, salvo que se haya configurado para desbloquearse al arrancar."
-
-msgid "The keys match."
-msgstr "Las claves coinciden."
-
-msgid "A hex key needs exactly 64 characters, only 0-9 and a-f."
-msgstr "Una clave hexadecimal necesita exactamente 64 caracteres, solo 0-9 y a-f."
-
-msgid "Too short: a passphrase needs at least 8 characters."
-msgstr "Demasiado corta: la frase de contraseña necesita al menos 8 caracteres."
-
-msgid "Short: 12 or more characters are safer."
-msgstr "Corta: 12 o más caracteres son más seguros."
-
-msgid "Key copied. Paste it into a safe place before you save."
-msgstr "Clave copiada. Antes de guardar, péguela en un sitio seguro."
-
-msgid "The key could not be copied. Copy it from the fields now and keep it in a safe place."
-msgstr "No se ha podido copiar la clave. Cópiela ahora a mano desde los campos y guárdela bien."
-
-msgid "unlocked"
-msgstr "desbloqueado"
-
-msgid "locked"
-msgstr "bloqueado"
-
-msgid "unlocked at boot"
-msgstr "desbloqueado al arrancar"
-
-msgid "Clone configuration"
-msgstr "Clonar la configuración"
-
-msgid "The name is required."
-msgstr "El nombre es obligatorio."
-
-msgid "The public key is not valid. It has 44 characters and ends with an equals sign."
-msgstr "La clave pública no es válida. Tiene 44 caracteres y termina con un signo igual."
-
-msgid "The allowed IPs must be addresses with prefix length, for example 10.99.0.2/32. Several addresses are separated by commas."
-msgstr "Escriba las IP permitidas con su longitud de prefijo, por ejemplo 10.99.0.2/32. Si son varias, sepárelas con comas."
-
-msgid "The endpoint must be a host name or IP address, a colon and a port, for example vpn.example.com:51820."
-msgstr "El punto de conexión debe ser un nombre de host o una dirección IP, dos puntos y un puerto, por ejemplo vpn.example.com:51820."
-
-msgid "The keepalive must be a number of seconds between 0 and 65535."
-msgstr "El keepalive debe ser un número de segundos entre 0 y 65535."
-
-msgid "Another peer already uses this public key."
-msgstr "Otro par ya usa esta clave pública."
-
-msgid "Either enter a pre-shared key or select to create or remove one, not both."
-msgstr "Escriba una clave precompartida o marque la opción de crearla o quitarla, pero no ambas cosas."
-
-msgid "The pre-shared key is not valid. It has 44 characters and ends with an equals sign."
-msgstr "La clave precompartida no es válida. Tiene 44 caracteres y termina con un signo igual."
-
-msgid "The pre-shared key could not be created. Is wg(8) available?"
-msgstr "No se ha podido crear la clave precompartida. ¿Está disponible wg(8)?"
-
-msgid "Peers"
-msgstr "Pares"
-
-msgid "Peer Settings"
-msgstr "Ajustes del par"
-
-msgid "Enable this peer."
-msgstr "Habilitar este par."
-
-msgid "A name to recognize this peer, for example the name of the phone or the laptop."
-msgstr "Un nombre para reconocer este par, por ejemplo el del teléfono o el portátil."
-
-msgid "The public key of the peer. It is shown by the WireGuard client of the peer."
-msgstr "La clave pública del par. La muestra el cliente WireGuard del par."
-
-msgid "Allowed IPs"
-msgstr "IP permitidas"
-
-msgid "The addresses this peer may use inside the tunnel, for example 10.99.0.2/32. Traffic for these addresses is sent to this peer. Several addresses are separated by commas. A default route (0.0.0.0/0) is not added to this NAS."
-msgstr "Direcciones que este par puede usar dentro del túnel, como 10.99.0.2/32. Lo que vaya dirigido a ellas se envía a este par. Separe varias con comas. En este NAS no se añade una ruta por defecto (0.0.0.0/0)."
-
-msgid "Endpoint"
-msgstr "Punto de conexión (endpoint)"
-
-msgid "Address and UDP port of the peer, for example vpn.example.com:51820. Leave this field empty for a peer that connects to this NAS from changing addresses, such as a phone."
-msgstr "Dirección y puerto UDP del par, como vpn.example.com:51820. Déjelo vacío si el par se conecta desde direcciones que cambian, como ocurre con un teléfono."
-
-msgid "Keepalive"
-msgstr "Keepalive"
-
-msgid "Seconds between packets that keep the tunnel open behind a NAT router. 25 is a good value for a peer behind a router. Leave this field empty to turn it off."
-msgstr "Cada cuántos segundos se envía un paquete para mantener abierto el túnel a través de un router con NAT. Para un par que esté detrás de uno, 25 va bien. Vacío lo desactiva."
-
-msgid "Current Pre-shared Key"
-msgstr "Clave precompartida actual"
-
-msgid "Enter Pre-shared Key"
-msgstr "Introducir clave precompartida"
-
-msgid "Paste the key if the peer already has one. It must be the same on both sides. Leave this field empty to keep the current setting."
-msgstr "Si el par ya tiene una clave, péguela aquí; ambos extremos deben usar la misma. Si lo deja vacío, no cambia nada."
-
-msgid "Pre-shared Key"
-msgstr "Clave precompartida"
-
-msgid "Create a new pre-shared key."
-msgstr "Crear una clave precompartida nueva."
-
-msgid "If you create a new key, copy the new value to the peer after you save."
-msgstr "Si genera una clave nueva, recuerde copiarla en el par después de guardar."
-
-msgid "Remove the pre-shared key."
-msgstr "Eliminar la clave precompartida."
-
-msgid "Create a pre-shared key."
-msgstr "Crear una clave precompartida."
-
-msgid "An optional extra secret shared with the peer for more protection. Copy the value to the peer after you save."
-msgstr "Secreto adicional y opcional que comparten ambos extremos para mayor protección. Cópielo en el par después de guardar."
-
-msgid "Add WireGuard Peer"
-msgstr "Añadir par de WireGuard"
-
-msgid "Edit WireGuard Peer"
-msgstr "Editar par de WireGuard"
-
-msgid "WireGuard Peer is marked for deletion"
-msgstr "El par de WireGuard está marcado para borrado"
-
-msgid "WireGuard Peer is protected"
-msgstr "El par de WireGuard está protegido"
-
-msgid "WireGuard Peer is unlocked"
-msgstr "El par de WireGuard está desbloqueado"
-
-msgid "Delete Selected WireGuard Peers"
-msgstr "Borrar los pares de WireGuard seleccionados"
-
-msgid "Do you want to delete selected WireGuard peers?"
-msgstr "¿Desea borrar los pares de WireGuard seleccionados?"
-
-msgid "Disable Selected WireGuard Peers"
-msgstr "Deshabilitar los pares de WireGuard seleccionados"
-
-msgid "Do you want to disable selected WireGuard peers?"
-msgstr "¿Desea deshabilitar los pares de WireGuard seleccionados?"
-
-msgid "Enable Selected WireGuard Peers"
-msgstr "Habilitar los pares de WireGuard seleccionados"
-
-msgid "Do you want to enable selected WireGuard peers?"
-msgstr "¿Desea habilitar los pares de WireGuard seleccionados?"
-
-msgid "Toggle Selected WireGuard Peers"
-msgstr "Cambiar el estado de los pares de WireGuard seleccionados"
-
-msgid "Do you want to toggle selected WireGuard peers?"
-msgstr "¿Desea cambiar el estado de los pares de WireGuard seleccionados?"
-
-msgid "Interface Address"
-msgstr "Dirección de la interfaz"
-
-msgid "UDP Port"
-msgstr "Puerto UDP"
-
-msgid "The interface address must be an IP address with prefix length, for example 10.99.0.1/24. Several addresses are separated by commas."
-msgstr "La dirección de la interfaz debe ser una dirección IP con longitud de prefijo, por ejemplo 10.99.0.1/24. Varias direcciones se separan con comas."
-
-msgid "The private key could not be created. Is wg(8) available?"
-msgstr "No se ha podido crear la clave privada. ¿Está disponible wg(8)?"
-
-msgid "WireGuard is enabled but it is not running. Run \"/etc/rc.d/wireguard start\" from a shell to see the reason."
-msgstr "WireGuard está habilitado, pero no funciona. Para saber por qué, ejecute «/etc/rc.d/wireguard start» en una shell."
-
-msgid "Not created yet."
-msgstr "Aún no se ha creado."
-
-msgid "IP address of this NAS inside the tunnel, with prefix length, for example 10.99.0.1/24. Use a private network that is not used anywhere else. Several addresses are separated by commas."
-msgstr "Dirección IP de este NAS dentro del túnel, con su longitud de prefijo, como 10.99.0.1/24. Elija una red privada que no use en ningún otro sitio. Separe varias direcciones con comas."
-
-msgid "UDP port the NAS listens on. The default is 51820. Open this port in the firewall of your router."
-msgstr "Puerto UDP en el que escucha el NAS; el habitual es el 51820. Ábralo en el cortafuegos del router."
-
-msgid "A key pair is created when you save."
-msgstr "Al guardar se crea un par de claves."
-
-msgid "New Key Pair"
-msgstr "Nuevo par de claves"
-
-msgid "Create a new private key."
-msgstr "Crear una clave privada nueva."
-
-msgid "The peers must be given the new public key. The private key is stored in the configuration and is never shown."
-msgstr "Tendrá que facilitar la nueva clave pública a los pares. La privada se guarda en la configuración y no se muestra nunca."
-
-msgid "Copy To"
-msgstr "Copiar a"
-
-msgid "This NAS"
-msgstr "Este NAS"
-
-msgid "Another NAS (SSH)"
-msgstr "Otro NAS (SSH)"
-
-msgid "Where the copy is kept. The form only shows the settings of the selected destination."
-msgstr "Dónde se guarda la copia. El formulario solo muestra los campos del destino elegido."
-
-msgid "Before Saving"
-msgstr "Antes de guardar"
-
-msgid "On the destination NAS: enable SSH, create the destination dataset and add the public key shown below to the user root in Access > Public Keys."
-msgstr "En el NAS de destino: active SSH, cree el dataset de destino y añada la clave pública de abajo al usuario root en Acceso > Claves Públicas."
-
-msgid "Select a destination."
-msgstr "Seleccione un destino."
-
-msgid "Name or IP address of the destination NAS."
-msgstr "Nombre o dirección IP del NAS de destino."
-
-msgid "ZFS Replication"
-msgstr "Replicación ZFS"
-
-msgid "The copy would be the source dataset itself, select another destination."
-msgstr "La copia sería el propio dataset de origen, seleccione otro destino."
-
-msgid "IP version"
-msgstr "Versión IP"
-
-msgid "Choose whether this rule matches IPv4 packets, IPv6 packets or both."
-msgstr "Elija si la regla se aplica a los paquetes IPv4, a los IPv6 o a ambos."
-
-msgid "Invalid IP version."
-msgstr "Versión IP no válida."
-
-msgid "ICMP only exists for IPv4 and ICMPv6 only for IPv6."
-msgstr "ICMP solo existe en IPv4 e ICMPv6 solo en IPv6."
-
-msgid "Automatic"
-msgstr "Automática"
-
-msgid "Automatic uses the IP version of the target."
-msgstr "Automática usa la versión IP del destino."
-
-msgid "Keyboard Layout"
-msgstr "Distribución del teclado"
-
-msgid "Keyboard layout of the console."
-msgstr "Distribución del teclado de la consola."
-
-msgid "The source and destination addresses do not match the IP version of the rule or each other, the rule would never match."
-msgstr "Las direcciones de origen y destino no coinciden con la versión IP de la regla o entre sí: la regla nunca se aplicaría."
-msgid "IPv6 must be activated when the interface has no IPv4 address."
-msgstr "IPv6 debe estar activado cuando la interfaz no tiene dirección IPv4."
-
