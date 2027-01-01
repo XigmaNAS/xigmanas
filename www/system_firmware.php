@@ -290,6 +290,10 @@ switch($page_mode):
 		if(file_exists($d_firmwarelock_path)):
 			$errormsg = gtext('A firmware upgrade is in progress.');
 			$page_mode = 'info';
+		elseif(file_exists(sprintf('%s/firmware.error',$g['varrun_path']))):
+//			rc.firmware leaves this file when an upgrade fails
+			$errormsg = sprintf(gtext('The last firmware upgrade failed: %s See Diagnostics > Log for details.'),
+				htmlspecialchars(trim(file_get_contents(sprintf('%s/firmware.error',$g['varrun_path'])))));
 		endif;
 		break;
 endswitch;
