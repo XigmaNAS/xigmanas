@@ -57,5 +57,3 @@ while : ; do
 		 	;;
 	esac
 done
-
-fi
