@@ -20,6 +20,31 @@ jobs:
           php-version: '8.4'
           extensions: gettext, sockets
           coverage: none
+      - name: PHP syntax
+        run: |
+          result=0
+          while IFS= read -r file; do
+            case $file in
+              *.php|*.inc) ;;
+              *) head -n 1 "$file" | grep -qaE '^#!.*[/ ]php' || continue ;;
+            esac
+            output=$(php -l "$file" 2>&1) || { echo "::error file=${file#./}::$output"; result=1; }
+          done < <(find . -type f -not -path './.git/*')
+          exit $result
+      # the sh of Linux rejects a block with only comments, FreeBSD and zsh accept it
+      - run: command -v zsh || { sudo apt-get update -qq && sudo apt-get install -y -qq zsh; }
+      - name: Shell syntax
+        run: |
+          result=0
+          while IFS= read -r file; do
+            case $(head -n 1 "$file" | tr -d '\0') in
+              '#!/bin/sh'*) check='zsh --emulate sh -n' ;;
+              '#!'*bash*) check='bash -n' ;;
+              *) continue ;;
+            esac
+            output=$($check "$file" 2>&1) || { echo "::error file=${file#./}::$output"; result=1; }
+          done < <(find . -type f -not -path './.git/*')
+          exit $result
       - run: composer install --no-interaction --no-progress
         working-directory: tests
       - run: composer test
