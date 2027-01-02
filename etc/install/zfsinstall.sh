@@ -289,8 +289,10 @@ mbrpart_init()
 		# Create zfs os partition.
 		gpart add -a 4k ${ZROOT_SIZE} -i 4 -t freebsd-zfs "${DISK}s1" > /dev/null
 
-		# Write bootcode for ZFS on BIOS
-		dd if="/boot/zfsboot" of="/dev/${DISK}s1" count=1 > /dev/null 2>&1
+		# zpool create clears the start of s1a, which is also the start of the slice: keep
+		# the BSD label, it is written back together with the bootcode.
+		dd if="/dev/${DISK}s1" of="/tmp/bsdlabel.${DISK}" skip=1 count=1 > /dev/null 2>&1 ||
+			error_exit "Error: cannot read the BSD label of ${DISK}s1."
 
 		# Generate the bootpool device list.
 		echo "/dev/${DISK}s1a" >> ${bootdevlist}
@@ -498,7 +500,11 @@ zroot_init()
 		if [ "${BOOT_MODE}" = 3 ]; then
 			gpart bootcode -b /boot/mbr ${DISK}
 			echo "Updating MBR boot loader on ${DISK}"
-			dd if="/boot/zfsboot" of="/dev/${DISK}s1a" skip=1 seek=1024 > /dev/null 2>&1
+			# s1a starts where the slice does; with GELI the slice itself is busy and cannot be written
+			dd if="/boot/zfsboot" of="/dev/${DISK}s1a" skip=1 seek=1024 > /dev/null 2>&1 &&
+			dd if="/boot/zfsboot" of="/dev/${DISK}s1a" count=1 > /dev/null 2>&1 &&
+			dd if="/tmp/bsdlabel.${DISK}" of="/dev/${DISK}s1a" seek=1 count=1 > /dev/null 2>&1 ||
+				error_exit "Error: cannot write the ZFS bootcode on ${DISK}, it would not boot."
 		elif [ "${BOOT_MODE}" = 2 ]; then
 			#gpart bootcode -p /boot/boot1.efifat -i 1 ${DISK} # Legacy efi bootcode, keep for reference.
 			if ! newfs_msdos -F 16 -L "EFISYS" /dev/${DISK}p1 > /dev/null 2>&1; then
@@ -1259,15 +1265,19 @@ ERROR: Can not create ZFS ${VERIFY_TOPIC} with '${DATASETNAME}' name.
 
 menu_bootmode()
 {
+	# MBR needs /boot/zfsboot, which FreeBSD 15 removed
+	MBR_HELP=
+	set -- 1 "GPT BIOS System Boot" off 2 "GPT BIOS+UEFI System Boot" on
+	if [ -r /boot/zfsboot ]; then
+		MBR_HELP="\n Option 3:  Support for most older systems."
+		set -- "$@" 3 "MBR BIOS System Boot (Legacy)" off
+	fi
 	cdialog --backtitle "${PRDNAME} ${APPNAME} Installer" --title "Boot mode selection menu" \
 	--radiolist "Select system boot mode, default is BIOS+UEFI for compatibility.
 	\n
 	\n Option 1:  Support for most modern systems.
-	\n Option 2:  Support for either modern and current systems.
-	\n Option 3:  Support for most older systems." 14 68 4 \
-	1 "GPT BIOS System Boot" off \
-	2 "GPT BIOS+UEFI System Boot" on \
-	3 "MBR BIOS System Boot (Legacy)" off \
+	\n Option 2:  Support for either modern and current systems.${MBR_HELP}" 14 68 4 \
+	"$@" \
 	2>${tmpfile}
 	if [ 0 -ne $? ]; then
 		exit 0

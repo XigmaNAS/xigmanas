@@ -211,7 +211,7 @@ function install_harddrive_image(string $harddrive) {
 	endif;
 //	Install system files.
 	write_console("Installing system files on device {$harddrive}{$part}.\n");
-	mwexec("/usr/bin/tar --exclude mnt/ --exclude dev/ --exclude var/ --exclude tmp/ --exclude {$g['cf_path']}/ -c -f - -C / . | tar -xvpf - -C {$mntpath}");
+	mwexec("/usr/bin/tar --exclude proc/ --exclude mnt/ --exclude dev/ --exclude var/ --exclude tmp/ --exclude {$g['cf_path']}/ -c -f - -C / . | tar -xvpf - -C {$mntpath}");
 	if($boot_lowmem === '1' && preg_match('/-liveCD$/i',$platform)):
 //		under lowmem version
 		mwexec("/usr/bin/xz -dcv /mnt/cdrom/mdlocal.xz | dd of={$mntpath}/ftmp/mdlocal bs=1m status=none");
@@ -224,6 +224,7 @@ function install_harddrive_image(string $harddrive) {
 	endif;
 	mwexec("/bin/mkdir -p {$mntpath}/var");
 	mwexec("/bin/mkdir -p {$mntpath}/dev");
+	mwexec("/bin/mkdir -p {$mntpath}/proc");
 	mwexec("/bin/mkdir -p {$mntpath}/mnt");
 	mwexec("/bin/mkdir -p {$mntpath}/tmp");
 	mwexec("/bin/chmod 1777 {$mntpath}/tmp");
@@ -379,7 +380,7 @@ function install_upgrade_full(string $harddrive) {
 	endif;
 //	Install system files
 	write_console("Installing system files on device {$harddrive}{$part}.\n");
-	if(1 == mwexec("/usr/bin/tar --exclude mnt/ --exclude dev/ --exclude var/ --exclude tmp/ --exclude {$g['cf_path']}/ -c -f - -C / . | tar -xvpf - -C {$mntpath}")):
+	if(1 == mwexec("/usr/bin/tar --exclude proc/ --exclude mnt/ --exclude dev/ --exclude var/ --exclude tmp/ --exclude {$g['cf_path']}/ -c -f - -C / . | tar -xvpf - -C {$mntpath}")):
 		write_console("Error: Failed to upgrade {$harddrive}{$part}.\n");
 		return 1;
 	endif;
@@ -395,6 +396,7 @@ function install_upgrade_full(string $harddrive) {
 	endif;
 	mwexec("/bin/mkdir -p {$mntpath}/var");
 	mwexec("/bin/mkdir -p {$mntpath}/dev");
+	mwexec("/bin/mkdir -p {$mntpath}/proc");
 	mwexec("/bin/mkdir -p {$mntpath}/mnt");
 	mwexec("/bin/mkdir -p {$mntpath}/tmp");
 	mwexec("/bin/chmod 1777 {$mntpath}/tmp");
