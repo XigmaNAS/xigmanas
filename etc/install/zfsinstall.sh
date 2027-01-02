@@ -925,7 +925,7 @@ upgrade_sys_files()
 
 	# Install system files and discard unwanted folders.
 	echo "Upgrading system files on ${BOOTENV_ITEM}..."
-	EXCLUDEDIRS="${EXCLUDEBOOT} --exclude=.snap/ --exclude=resources/ --exclude=mnt/ --exclude=dev/ --exclude=var/ --exclude=tmp/ --exclude=cf/ --exclude=version --exclude=platform --exclude=fstab --exclude=cfdevice"
+	EXCLUDEDIRS="${EXCLUDEBOOT} --exclude=.snap/ --exclude=resources/ --exclude=mnt/ --exclude=dev/ --exclude=var/ --exclude=tmp/ --exclude=cf/ --exclude=version --exclude=platform --exclude=fstab --exclude=cfdevice --exclude=etc/hostid"
 	tar ${EXCLUDEDIRS} --keep-newer-files -c -f - -C / . | tar -xpf - -C ${ALTROOT}
 
 	# Copy files from live media source.
