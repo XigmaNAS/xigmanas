@@ -61,6 +61,7 @@ if(isset($uuid) && (($cnid = array_search_ex($uuid,$a_disk,'uuid')) !== false)):
 	$pconfig['model'] = $a_disk[$cnid]['model'];
 	$pconfig['desc'] = $a_disk[$cnid]['desc'];
 	$pconfig['serial'] = $a_disk[$cnid]['serial'];
+	$pconfig['keeppowersettings'] = isset($a_disk[$cnid]['keeppowersettings']);
 	$pconfig['harddiskstandby'] = $a_disk[$cnid]['harddiskstandby'];
 	$pconfig['acoustic'] = $a_disk[$cnid]['acoustic'];
 	$pconfig['apm'] = $a_disk[$cnid]['apm'];
@@ -82,6 +83,7 @@ else:
 	$pconfig['model'] = '';
 	$pconfig['desc'] = '';
 	$pconfig['serial'] = '';
+	$pconfig['keeppowersettings'] = false;
 	$pconfig['harddiskstandby'] = '0';
 	$pconfig['acoustic'] = '0';
 	$pconfig['apm'] = '0';
@@ -136,6 +138,7 @@ if($_POST):
 		$disks['harddiskstandby'] = $_POST['harddiskstandby'];
 		$disks['acoustic'] = $_POST['acoustic'];
 		$disks['apm'] = $_POST['apm'];
+		$disks['keeppowersettings'] = isset($_POST['keeppowersettings']);
 		if($_POST['fstype']):
 			$disks['fstype'] = $_POST['fstype'];
 		endif;
@@ -168,6 +171,12 @@ include 'fbegin.inc';
 function enable_change(enable_change) {
 	document.iform.name.disabled = !enable_change;
 	document.iform.fstype.disabled = !enable_change;
+}
+function keeppowersettings_change() {
+	var action = document.iform.keeppowersettings.checked ? 'hide' : 'show';
+	showElementById('harddiskstandby_tr',action);
+	showElementById('apm_tr',action);
+	showElementById('acoustic_tr',action);
 }
 function smart_enable_change() {
 	switch (document.iform.smart_enable.checked) {
@@ -244,6 +253,7 @@ $document->render();
 					'UDMA6' => 'UDMA-133'
 				];
 				html_combobox2('transfermode',gettext('Transfer mode'),$pconfig['transfermode'],$options,gettext("This allows you to set the transfer mode for ATA/IDE disks. You can set 'Automatic' to enable the automatic mode for all SATA/ATA/IDE disks."),false);
+				html_checkbox2('keeppowersettings',gettext('Power settings'),!empty($pconfig['keeppowersettings']) ? true : false,gettext('Keep the settings of the drive: do not change standby time, power management and acoustic level.'),'',false,false,'keeppowersettings_change()');
 				$options = [
 					0 => gettext('Always On')];
 					foreach([5,10,20,30,60,120,180,240,300,360] as $vsbtime):
@@ -304,6 +314,7 @@ if(isset($uuid) && (false !== $cnid)):
 //<![CDATA[
 enable_change(false);
 smart_enable_change();
+keeppowersettings_change();
 //]]>
 </script>
 <?php

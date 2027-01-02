@@ -29,7 +29,7 @@ load_rc_config "${name}"
 ataidle_delay=${ataidle_delay:-"60"}
 echo -n "Initializing Acoustic/Standby/APM on ATA disks: "
 #	process all configured IDE disks
-/usr/local/bin/xml sel -t -m "//disks/disk[type = 'IDE' or type = 'SCSI']" \
+/usr/local/bin/xml sel -t -m "//disks/disk[(type = 'IDE' or type = 'SCSI') and not(keeppowersettings)]" \
 	-v "concat(name,' ',type,' ',devicespecialfile,' ',transfermode,' ',harddiskstandby,' ',apm,' ',acoustic)" \
 	-i "position() <= last()" -n -b \
 	${configxml_file} | /usr/local/bin/xml unesc | \
