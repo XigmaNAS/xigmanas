@@ -104,7 +104,7 @@ if($_POST):
 					$item = $bootenv['bename'];
 					$cmd = ("/sbin/bectl activate {$item}");
 					unset($output,$retval);mwexec2($cmd,$output,$retval);
-					if($return_val == 0):
+					if($retval == 0):
 						header('Location: system_boot_enviroments.php');
 						exit;
 					else:
@@ -165,7 +165,7 @@ if($_POST):
 					// 'bectl mount beName $(mktemp -d /mnt/be_mount.XXXX)'
 					$cmd = ("/sbin/bectl mount $item");
 					unset($output,$retval);mwexec2($cmd,$output,$retval);
-					if($return_val == 0):
+					if($retval == 0):
 						header('Location: system_boot_enviroments.php');
 						exit;
 					else:
