@@ -58,7 +58,6 @@ abstract class property {
 
 	public function __construct($owner = null) {
 		$this->set_owner($owner);
-		return $this;
 	}
 	abstract public function filter_use_default();
 	public function set_owner($owner = null) {
@@ -631,7 +630,6 @@ class property_auxparam extends property_textarea {
 			set_placeholderv($placeholderv)->
 			set_title($title)->
 			filter_use_default();
-		return $this;
 	}
 }
 class property_ipaddress extends property_text {
@@ -641,7 +639,6 @@ class property_ipaddress extends property_text {
 			set_maxlength(45)->
 			set_placeholder(gettext('IP Address'))->
 			set_size(60);
-		return $this;
 	}
 	public function filter_use_default() {
 		$filter_name = 'ui';
@@ -659,7 +656,6 @@ class property_ipv4 extends property_text {
 			set_maxlength(15)->
 			set_placeholder(gettext('IPv4 Address'))->
 			set_size(20);
-		return $this;
 	}
 	public function filter_use_default() {
 		$filter_name = 'ui';
@@ -677,7 +673,6 @@ class property_ipv6 extends property_text {
 			set_maxlength(45)->
 			set_placeholder(gettext('IPv6 Address'))->
 			set_size(60);
-		return $this;
 	}
 	public function filter_use_default() {
 		$filter_name = 'ui';
@@ -695,7 +690,6 @@ class property_cidr extends property_text_callback {
 			set_maxlength(49)->
 			set_placeholder(gettext('Network Address'))->
 			set_size(60);
-		return $this;
 	}
 	public function validate($cidr) {
 		if(is_string($cidr)):
@@ -720,7 +714,6 @@ class property_cidr_ipv4 extends property_text_callback {
 			set_maxlength(18)->
 			set_placeholder(gettext('Network Address'))->
 			set_size(60);
-		return $this;
 	}
 	public function validate($cidr) {
 		if(is_string($cidr)):
@@ -741,7 +734,6 @@ class property_cidr_ipv6 extends property_text_callback {
 			set_maxlength(49)->
 			set_placeholder(gettext('Network Address'))->
 			set_size(60);
-		return $this;
 	}
 	public function validate($cidr) {
 		if(is_string($cidr)):
@@ -931,7 +923,6 @@ class property_enable extends property_bool {
 			set_defaultvalue(true)->
 			filter_use_default()->
 			set_message_error(sprintf('%s: %s',$this->get_title(),gettext('The value is invalid.')));
-		return $this;
 	}
 }
 class property_protected extends property_bool {
@@ -947,7 +938,6 @@ class property_protected extends property_bool {
 			set_defaultvalue(false)->
 			filter_use_default()->
 			set_message_error(sprintf('%s: %s',$this->get_title(),gettext('The value is invalid.')));
-		return $this;
 	}
 }
 abstract class co_property_container {

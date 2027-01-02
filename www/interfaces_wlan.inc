@@ -80,7 +80,7 @@ function wireless_config_post() {
 				$reqdfieldsn = array_merge($reqdfieldsn, [gtext('PSK')]);
 				break;
 
-			default;
+			default:
 				break;
 		}
 
