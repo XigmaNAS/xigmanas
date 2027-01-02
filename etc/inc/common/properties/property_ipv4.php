@@ -45,7 +45,6 @@ class property_ipv4 extends property_text {
 			set_maxlength(15)->
 			set_placeholder($placeholder)->
 			set_size(20);
-		return $this;
 	}
 	public function filter_use_default() {
 		$filter_name = 'ui';

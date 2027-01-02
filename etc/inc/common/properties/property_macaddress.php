@@ -45,7 +45,6 @@ class property_macaddress extends property_text {
 			set_maxlength(17)->
 			set_placeholder($placeholder)->
 			set_size(20);
-		return $this;
 	}
 	public function filter_use_default() {
 		$filter_name = 'ui';

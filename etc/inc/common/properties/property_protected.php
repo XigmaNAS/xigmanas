@@ -52,6 +52,5 @@ class property_protected extends property_bool {
 			set_description($description)->
 			set_defaultvalue(false)->
 			filter_use_default();
-		return $this;
 	}
 }

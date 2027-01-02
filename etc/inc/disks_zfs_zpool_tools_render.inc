@@ -750,7 +750,6 @@ class co_zpool_flag_base {
 	public $a_pool_keys = [];
 	public function __construct() {
 		$this->init_pool_keys();
-		return true;
 	}
 	public function init_pool_keys() {
 		$this->a_pool_keys = [];

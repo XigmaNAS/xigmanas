@@ -35,7 +35,7 @@
 require_once 'auth.inc';
 require_once 'guiconfig.inc';
 
-function zfs_get_be_list(string $entity_name = NULL) {
+function zfs_get_be_list(?string $entity_name = NULL) {
 	$zroot = exec("/sbin/mount | awk -F '/' '/ \/ / {print $1}'");
 	$zroot_dataset= "ROOT";
 	if(isset($entity_name)):
@@ -47,7 +47,7 @@ function zfs_get_be_list(string $entity_name = NULL) {
 	mwexec2($cmd,$output);
 	return implode(PHP_EOL,$output);
 }
-function zfs_get_be_all(string $entity_name = NULL) {
+function zfs_get_be_all(?string $entity_name = NULL) {
 	if(isset($entity_name)):
 		$cmd = "/sbin/bectl list -a 2>&1";
 	else:

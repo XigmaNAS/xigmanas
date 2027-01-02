@@ -45,7 +45,6 @@ class property_ipaddress extends property_text {
 			set_maxlength(45)->
 			set_placeholder($placeholder)->
 			set_size(60);
-		return $this;
 	}
 	public function filter_use_default() {
 		$filter_name = 'ui';
