@@ -39,7 +39,7 @@ function zfs_get_be_list(string $entity_name = NULL) {
 	$zroot = exec("/sbin/mount | awk -F '/' '/ \/ / {print $1}'");
 	$zroot_dataset= "ROOT";
 	if(isset($entity_name)):
-		$cmd = sprintf("/sbin/zfs list {$zroot}/{$zroot_dataset}/{$entity_name} 2>&1",escapeshellarg($entity_name));
+		$cmd = sprintf('/sbin/zfs list %s 2>&1',escapeshellarg("{$zroot}/{$zroot_dataset}/{$entity_name}"));
 	else:
 		$cmd = '/sbin/bectl list 2>&1';
 	endif;
