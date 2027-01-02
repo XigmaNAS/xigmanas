@@ -7,14 +7,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xigmanas\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2025-11-11 18:59+0000\n"
+"POT-Creation-Date: 2027-01-02 19:45+0000\n"
 "PO-Revision-Date: 2018-10-20 16:11+0000\n"
 "Last-Translator: Juzailie Moidi <redjzuzzj@gmail.com>\n"
 "Language-Team: Malay <ms@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2027-01-01 20:13+0000\n"
+"X-Launchpad-Export-Date: 2027-01-02 20:13+0000\n"
 "X-Generator: Launchpad (build b2cb2934c99fe58e62017e9e65b9bb84cfe1d7d8)\n"
 
 msgid "Active Directory"
@@ -232,9 +232,6 @@ msgstr ""
 msgid "Hint"
 msgstr ""
 
-msgid "MS Active Directory"
-msgstr ""
-
 msgid "Disks"
 msgstr ""
 
@@ -265,13 +262,13 @@ msgstr ""
 msgid "MS Domain"
 msgstr ""
 
-msgid "Reload page"
-msgstr ""
-
 msgid "SMB"
 msgstr ""
 
 msgid "testparm"
+msgstr ""
+
+msgid "NFS"
 msgstr ""
 
 msgid "FTP"
@@ -290,6 +287,12 @@ msgid "IPMI Stats"
 msgstr ""
 
 msgid "UPS"
+msgstr ""
+
+msgid "Reload page"
+msgstr ""
+
+msgid "MS Active Directory"
 msgstr ""
 
 msgid "MS Active Directory Information & Status"
@@ -431,6 +434,33 @@ msgstr ""
 msgid "Mount Points"
 msgstr ""
 
+msgid "No information available."
+msgstr ""
+
+msgid "NFS is disabled."
+msgstr ""
+
+msgid "mountd is not running."
+msgstr ""
+
+msgid "None."
+msgstr ""
+
+msgid "Connections"
+msgstr ""
+
+msgid "Active NFS Shares"
+msgstr ""
+
+msgid "Rejected Shares"
+msgstr ""
+
+msgid "Connected Clients"
+msgstr ""
+
+msgid "Server Statistics"
+msgstr ""
+
 msgid "Disk Partition Information"
 msgstr ""
 
@@ -477,9 +507,6 @@ msgid "No RSYNC Client configured."
 msgstr ""
 
 msgid "SMB is disabled."
-msgstr ""
-
-msgid "No information available."
 msgstr ""
 
 msgid "Active Users"
@@ -1432,7 +1459,7 @@ msgstr ""
 msgid "Who"
 msgstr ""
 
-msgid "iTunes/DAAP"
+msgid "ZFS Replication"
 msgstr ""
 
 msgid "Log file is empty."
@@ -1474,6 +1501,12 @@ msgstr ""
 msgid "Count"
 msgstr ""
 
+msgid "The target is not a valid IP address or host name."
+msgstr ""
+
+msgid "The target address does not match the selected IP version."
+msgstr ""
+
 msgid "Ping"
 msgstr ""
 
@@ -1484,6 +1517,15 @@ msgid "Ping Host"
 msgstr ""
 
 msgid "Enter hostname or IP address."
+msgstr ""
+
+msgid "IP version"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic uses the IP version of the target."
 msgstr ""
 
 msgid "Select which interface to use."
@@ -1499,6 +1541,15 @@ msgid "Ping Output"
 msgstr ""
 
 msgid "Output"
+msgstr ""
+
+msgid "Host name"
+msgstr ""
+
+msgid "Not a valid IP address or host name"
+msgstr ""
+
+msgid "Does not match the IP version"
 msgstr ""
 
 msgid "Routing Tables"
@@ -2042,6 +2093,14 @@ msgstr ""
 msgid ""
 "This allows you to set the transfer mode for ATA/IDE disks. You can set "
 "'Automatic' to enable the automatic mode for all SATA/ATA/IDE disks."
+msgstr ""
+
+msgid "Power settings"
+msgstr ""
+
+msgid ""
+"Keep the settings of the drive: do not change standby time, power management "
+"and acoustic level."
 msgstr ""
 
 msgid "Minutes"
@@ -2763,6 +2822,12 @@ msgstr ""
 msgid "Unix Command"
 msgstr ""
 
+msgid ""
+"This release has no gvinum support, the data of these volumes is not "
+"accessible. Boot the previous version to recover the data before deleting "
+"them."
+msgstr ""
+
 msgid "Do you want to create a RAID-5 from selected disks?"
 msgstr ""
 
@@ -2986,10 +3051,141 @@ msgstr ""
 msgid "Dataset"
 msgstr ""
 
+msgid "unlocked"
+msgstr ""
+
+msgid "locked"
+msgstr ""
+
+msgid "unlocked at boot"
+msgstr ""
+
+msgid "Clone configuration"
+msgstr ""
+
+msgid ""
+"The key is stored in a file on this system, readable only by root. Whoever "
+"gets the whole system gets the key too. The data is only protected against "
+"the loss of the disks."
+msgstr ""
+
+msgid "The key is stored on this system and the dataset is unlocked at boot."
+msgstr ""
+
+msgid "Delete the stored key"
+msgstr ""
+
+msgid ""
+"The stored key will be deleted and the dataset will stay locked after a "
+"reboot until you unlock it. Continue?"
+msgstr ""
+
+msgid "At boot"
+msgstr ""
+
+msgid "Unlock at boot"
+msgstr ""
+
+msgid ""
+"Enter the key to store it on this system. The dataset is then unlocked by "
+"itself at boot."
+msgstr ""
+
+msgid "Store the key"
+msgstr ""
+
+msgid "Store the key and unlock at boot"
+msgstr ""
+
+msgid "WARNING"
+msgstr ""
+
+msgid ""
+"This page was not opened over HTTPS. The key would travel unencrypted over "
+"the network. Use HTTPS (System > General > WebGUI) before you enter a key."
+msgstr ""
+
+msgid "Generate a random hex key"
+msgstr ""
+
+msgid "The key is not shown. It is copied to the clipboard."
+msgstr ""
+
+msgid ""
+"A passphrase needs 8 to 512 characters, a hex key exactly 64. The current "
+"key is not needed."
+msgstr ""
+
+msgid ""
+"Keep the new key safe: without it the data cannot be recovered. The old key "
+"will not work anymore."
+msgstr ""
+
+msgid "New key"
+msgstr ""
+
+msgid "Confirm new key"
+msgstr ""
+
+msgid "Change key"
+msgstr ""
+
+msgid ""
+"The key will be replaced and the old key will not work anymore. Continue?"
+msgstr ""
+
 msgid "No configured pools."
 msgstr ""
 
 msgid "Please add a pool first."
+msgstr ""
+
+msgid "No encryption"
+msgstr ""
+
+msgid "Use default encryption cipher suite"
+msgstr ""
+
+msgid "Use aes-128-ccm encryption cipher suite"
+msgstr ""
+
+msgid "Use aes-192-ccm encryption cipher suite"
+msgstr ""
+
+msgid "Use aes-256-ccm encryption cipher suite"
+msgstr ""
+
+msgid "Use aes-128-gcm encryption cipher suite"
+msgstr ""
+
+msgid "Use aes-192-gcm encryption cipher suite"
+msgstr ""
+
+msgid "Use aes-256-gcm encryption cipher suite"
+msgstr ""
+
+msgid "Key format"
+msgstr ""
+
+msgid "Raw Key"
+msgstr ""
+
+msgid "Hex Key"
+msgstr ""
+
+msgid "Hex key (64 hexadecimal characters)"
+msgstr ""
+
+msgid "Prompt"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "HTTPS"
+msgstr ""
+
+msgid "HTTP"
 msgstr ""
 
 msgid "Pool name cannot be modified."
@@ -3008,6 +3204,18 @@ msgstr ""
 
 #, php-format
 msgid "%s is already configured as a filesystem."
+msgstr ""
+
+#, php-format
+msgid ""
+"The pool '%s' cannot create encrypted datasets. Activate the encryption "
+"feature in Disks > ZFS > Pools > Tools first."
+msgstr ""
+
+msgid "The key and its confirmation do not match."
+msgstr ""
+
+msgid "Failed to store the key temporarily."
 msgstr ""
 
 msgid "On"
@@ -3064,46 +3272,9 @@ msgstr ""
 msgid "Mixed"
 msgstr ""
 
-msgid "No encryption"
-msgstr ""
-
-msgid "Use default encryption cipher suite"
-msgstr ""
-
-msgid "Use aes-128-ccm encryption cipher suite"
-msgstr ""
-
-msgid "Use aes-192-ccm encryption cipher suite"
-msgstr ""
-
-msgid "Use aes-256-ccm encryption cipher suite"
-msgstr ""
-
-msgid "Use aes-128-gcm encryption cipher suite"
-msgstr ""
-
-msgid "Use aes-192-gcm encryption cipher suite"
-msgstr ""
-
-msgid "Use aes-256-gcm encryption cipher suite"
-msgstr ""
-
-msgid "Raw Key"
-msgstr ""
-
-msgid "Hex Key"
-msgstr ""
-
-msgid "Prompt"
-msgstr ""
-
-msgid "File"
-msgstr ""
-
-msgid "HTTPS"
-msgstr ""
-
-msgid "HTTP"
+msgid ""
+"The settings were copied, with the encryption. Enter a new key: keys are "
+"never copied."
 msgstr ""
 
 msgid "Enter a name for this dataset"
@@ -3119,9 +3290,6 @@ msgid ""
 msgstr ""
 
 msgid "Controls the dedup method."
-msgstr ""
-
-msgid "WARNING"
 msgstr ""
 
 msgid ""
@@ -3200,6 +3368,108 @@ msgstr ""
 msgid "Enter a description"
 msgstr ""
 
+msgid ""
+"Encryption can only be chosen when the dataset is created. It cannot be "
+"changed afterwards. The pool needs the encryption feature, which can be "
+"activated in Disks > ZFS > Pools > Tools."
+msgstr ""
+
+msgid "Format of the key. A passphrase needs 8 to 512 characters."
+msgstr ""
+
+msgid ""
+"8 characters is the minimum. 12 or more, or several unrelated words, are "
+"much safer. A random hex key is the safest."
+msgstr ""
+
+msgid ""
+"A hex key has exactly 64 characters, only the digits 0-9 and the letters a-"
+"f, for example:"
+msgstr ""
+
+msgid ""
+"Do not use the example. To get a random hex key, run this command in a shell:"
+msgstr ""
+
+msgid ""
+"The key is not stored in the configuration. Keep it safe: without it the "
+"data cannot be recovered."
+msgstr ""
+
+msgid "A key was already entered. Leave both fields empty to keep it."
+msgstr ""
+
+msgid "Confirm key"
+msgstr ""
+
+#, php-format
+msgid "The key of this dataset is managed by '%s'."
+msgstr ""
+
+msgid "Unlocked"
+msgstr ""
+
+msgid "The data can be used."
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "The dataset will be unmounted and locked. Continue?"
+msgstr ""
+
+msgid ""
+"Lock unmounts the dataset and removes its key from memory. Shares and "
+"services cannot use the data until you unlock it again."
+msgstr ""
+
+msgid ""
+"It does not delete anything. If the dataset is in use it is not locked."
+msgstr ""
+
+msgid "Locked"
+msgstr ""
+
+msgid "The data cannot be used until the dataset is unlocked."
+msgstr ""
+
+msgid "Enter the key"
+msgstr ""
+
+msgid "The passphrase or the hex key. It is not stored."
+msgstr ""
+
+msgid "Also unlock this dataset automatically at boot."
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid ""
+"Unlock loads the key and mounts the dataset. After a reboot the dataset is "
+"locked again, unless it is unlocked at boot."
+msgstr ""
+
+msgid "The keys match."
+msgstr ""
+
+msgid "A hex key needs exactly 64 characters, only 0-9 and a-f."
+msgstr ""
+
+msgid "Too short: a passphrase needs at least 8 characters."
+msgstr ""
+
+msgid "Short: 12 or more characters are safer."
+msgstr ""
+
+msgid "Key copied. Paste it into a safe place before you save."
+msgstr ""
+
+msgid ""
+"The key could not be copied. Copy it from the fields now and keep it in a "
+"safe place."
+msgstr ""
+
 msgid "Clone Configuration"
 msgstr ""
 
@@ -3219,6 +3489,58 @@ msgid "ZFS Filesystem Properties"
 msgstr ""
 
 msgid "Properties"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "mbuffer is not installed on this system."
+msgstr ""
+
+msgid "Select a destination."
+msgstr ""
+
+msgid ""
+"The destination cannot be the source dataset or one of its descendants."
+msgstr ""
+
+msgid ""
+"The copy would be the source dataset itself, select another destination."
+msgstr ""
+
+msgid "A value is required for a remote destination."
+msgstr ""
+
+msgid "The destination NAS did not answer."
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Remote NAS (SSH)"
+msgstr ""
+
+msgid "Before Saving"
+msgstr ""
+
+msgid ""
+"On the destination NAS: enable SSH, create the destination dataset and add "
+"the public key shown below to the user root in Access > Public Keys."
+msgstr ""
+
+msgid "Public Key of this NAS"
+msgstr ""
+
+msgid "Host Key Fingerprint"
+msgstr ""
+
+msgid "Copy Location"
+msgstr ""
+
+msgid "Retention on the Destination"
+msgstr ""
+
+msgid "Schedule"
 msgstr ""
 
 msgid "ZFS Settings"
@@ -3686,9 +4008,6 @@ msgstr ""
 msgid "Select Cache Device"
 msgstr ""
 
-msgid "Source"
-msgstr ""
-
 msgid "Select Data Device"
 msgstr ""
 
@@ -3804,10 +4123,20 @@ msgstr ""
 msgid "At least one disk must be selected."
 msgstr ""
 
+#, php-format
+msgid "Device %s has no unique GPT label."
+msgstr ""
+
 msgid "4KB wrapper"
 msgstr ""
 
 msgid "Create 4KB wrapper (nop device)."
+msgstr ""
+
+msgid "GPT labels"
+msgstr ""
+
+msgid "Use the GPT label (/dev/gpt/label) instead of the partition name."
 msgstr ""
 
 msgid "Create a virtual device containing a single device"
@@ -4061,6 +4390,9 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
+msgid "Two-factor authentication"
+msgstr ""
+
 msgid "Firmware Update"
 msgstr ""
 
@@ -4119,9 +4451,6 @@ msgid "WSD"
 msgstr ""
 
 msgid "TFTP"
-msgstr ""
-
-msgid "NFS"
 msgstr ""
 
 msgid "AFP"
@@ -4554,9 +4883,6 @@ msgstr ""
 msgid "Roundrobin"
 msgstr ""
 
-msgid "None"
-msgstr ""
-
 msgid "Protocol"
 msgstr ""
 
@@ -4648,6 +4974,9 @@ msgid "An interface with the specified description already exists."
 msgstr ""
 
 msgid "A valid IP address must be specified."
+msgstr ""
+
+msgid "IPv6 must be activated when the interface has no IPv4 address."
 msgstr ""
 
 msgid "IPv6 address"
@@ -4829,13 +5158,60 @@ msgstr ""
 msgid "Some of the software used for %s are under the following licenses:"
 msgstr ""
 
+msgid "Passkeys cannot be used on this page."
+msgstr ""
+
+msgid "The login has expired. Please log in again."
+msgstr ""
+
+#, php-format
+msgid "Too many failed attempts. Try again in %d minutes."
+msgstr ""
+
 msgid "Invalid login credentials."
 msgstr ""
 
-msgid "Username"
+msgid "The passkey was not accepted."
+msgstr ""
+
+msgid "Invalid code."
+msgstr ""
+
+msgid "Use passkey or security key"
+msgstr ""
+
+msgid "The passkey could not be used."
+msgstr ""
+
+msgid "This browser does not support passkeys."
+msgstr ""
+
+msgid ""
+"The browser refuses passkeys because it does not trust the certificate of "
+"this system."
+msgstr ""
+
+#, php-format
+msgid ""
+"Your passkeys were added with another host name (%s). Open this page with "
+"that host name, or use a code."
+msgstr ""
+
+msgid ""
+"Passkeys need HTTPS with a certificate the browser trusts and a host name, "
+"not an IP address. Open this page with its host name, or use a recovery code."
+msgstr ""
+
+msgid "Authentication code or recovery code"
+msgstr ""
+
+msgid "Recovery code"
 msgstr ""
 
 msgid "Login"
+msgstr ""
+
+msgid "Username"
 msgstr ""
 
 msgid "Information & Manuals"
@@ -5065,98 +5441,6 @@ msgid "CAM Target Layer"
 msgstr ""
 
 msgid "Additional Information"
-msgstr ""
-
-msgid "Database Directory"
-msgstr ""
-
-msgid "Content"
-msgstr ""
-
-msgid "Rescan interval"
-msgstr ""
-
-#, php-format
-msgid "Port %ld is already used by another service."
-msgstr ""
-
-msgid "Digital Audio Access Protocol"
-msgstr ""
-
-msgid ""
-"This is both the name of the server as advertised via "
-"Zeroconf/Bonjour/Rendezvous, and the name of the database exported via DAAP."
-msgstr ""
-
-msgid "Port to listen on. Default iTunes port is 3689."
-msgstr ""
-
-msgid "Location where the content database file will be stored."
-msgstr ""
-
-msgid "Location of the files to share."
-msgstr ""
-
-msgid "Compilations Directories"
-msgstr ""
-
-msgid ""
-"Tracks whose path contains one or more of these comma separated strings will "
-"be treated as a compilation."
-msgstr ""
-
-msgid "Group Compilations"
-msgstr ""
-
-msgid "Whether compilations should be shown together under Various Artists."
-msgstr ""
-
-msgid "Rescan Interval"
-msgstr ""
-
-msgid ""
-"Scan file system every N seconds to see if any files have been added or "
-"removed. Set to 0 to disable background scanning. If background rescanning "
-"is disabled, a scan can still be forced from the status page of the "
-"administrative web interface."
-msgstr ""
-
-msgid "Always Scan"
-msgstr ""
-
-msgid ""
-"Whether scans should be skipped if there are no users connected. This allows "
-"the drive to spin down when no users are connected."
-msgstr ""
-
-msgid "Skip First Scan"
-msgstr ""
-
-msgid "Whether to skip initial boot-up scan."
-msgstr ""
-
-msgid "Scan Mode"
-msgstr ""
-
-msgid "Normal"
-msgstr ""
-
-msgid "Aggressive"
-msgstr ""
-
-msgid "Painfully aggressive"
-msgstr ""
-
-msgid "Administrative WebGUI"
-msgstr ""
-
-msgid "Password for the administrative pages."
-msgstr ""
-
-msgid "Default user name is 'admin'."
-msgstr ""
-
-msgid "Save & Restart"
 msgstr ""
 
 msgid "Emergency Level"
@@ -5447,6 +5731,9 @@ msgid "Allow TLS connections only."
 msgstr ""
 
 msgid "Syslog Level"
+msgstr ""
+
+msgid "Save & Restart"
 msgstr ""
 
 msgid "Ban List"
@@ -6370,6 +6657,9 @@ msgid ""
 "documentation"
 msgstr ""
 
+msgid "Administrative WebGUI"
+msgstr ""
+
 msgid "phpMyAdmin"
 msgstr ""
 
@@ -6852,7 +7142,7 @@ msgstr ""
 
 msgid ""
 "Contact information, e.g. name or email of the person responsible for this "
-"system: 'admin@email.address'."
+"system."
 msgstr ""
 
 msgid "In most cases, 'public' is used here."
@@ -6894,6 +7184,9 @@ msgstr ""
 
 #, php-format
 msgid "The associated MIB files can be found at %s."
+msgstr ""
+
+msgid "Database Directory"
 msgstr ""
 
 #, php-format
@@ -7055,6 +7348,10 @@ msgid ""
 msgstr ""
 
 msgid "Document Root"
+msgstr ""
+
+#, php-format
+msgid "Port %ld is already used by another service."
 msgstr ""
 
 msgid "Webserver document root is missing."
@@ -7437,7 +7734,7 @@ msgstr ""
 msgid "Subnet Mask"
 msgstr ""
 
-msgid "IPv6 Prefix"
+msgid "IPv6 Link-Local Address"
 msgstr ""
 
 msgid "IPv6 Gateway"
@@ -7527,6 +7824,14 @@ msgstr ""
 msgid ""
 "Space delimited set of IP or CIDR notation that permitted to access the "
 "WebGUI. (empty is the same network of LAN interface)"
+msgstr ""
+
+#, php-format
+msgid "Listen on %s"
+msgstr ""
+
+msgid ""
+"The WebGUI is also reachable on this interface. LAN is always included."
 msgstr ""
 
 msgid "Enable this option to allow any IP address to access the WebGUI."
@@ -7662,6 +7967,12 @@ msgstr ""
 msgid "Console Settings"
 msgstr ""
 
+msgid "Keyboard Layout"
+msgstr ""
+
+msgid "Keyboard layout of the console."
+msgstr ""
+
 msgid "Turn the monitor to standby after N seconds."
 msgstr ""
 
@@ -7714,9 +8025,6 @@ msgstr ""
 msgid "Reminder Settings"
 msgstr ""
 
-msgid "Locked"
-msgstr ""
-
 msgid "Delete Selected Boot Environments"
 msgstr ""
 
@@ -7762,6 +8070,9 @@ msgstr ""
 
 #, php-format
 msgid "For additional information about boot environments and %s,"
+msgstr ""
+
+msgid "The active boot environment cannot be deleted or unmounted."
 msgstr ""
 
 msgid "Failed to activate Boot Environment."
@@ -7904,6 +8215,9 @@ msgid "Set"
 msgstr ""
 
 msgid "Highlight View"
+msgstr ""
+
+msgid "Content"
 msgstr ""
 
 msgid "From Email Address"
@@ -8129,6 +8443,17 @@ msgstr ""
 msgid "The unique rule number is already used."
 msgstr ""
 
+msgid "Invalid IP version."
+msgstr ""
+
+msgid "ICMP only exists for IPv4 and ICMPv6 only for IPv6."
+msgstr ""
+
+msgid ""
+"The source and destination addresses do not match the IP version of the rule "
+"or each other, the rule would never match."
+msgstr ""
+
 msgid "Rule"
 msgstr ""
 
@@ -8155,6 +8480,12 @@ msgstr ""
 msgid "Choose which IP protocol this rule should match."
 msgstr ""
 
+msgid "Any"
+msgstr ""
+
+msgid "Choose whether this rule matches IPv4 packets, IPv6 packets or both."
+msgstr ""
+
 msgid "To match any IP address leave this field empty."
 msgstr ""
 
@@ -8162,9 +8493,6 @@ msgid "Source port"
 msgstr ""
 
 msgid "Destination port"
-msgstr ""
-
-msgid "Any"
 msgstr ""
 
 msgid "Log packets that are handled by this rule to syslog."
@@ -8190,6 +8518,11 @@ msgstr ""
 msgid "A firmware upgrade is in progress."
 msgstr ""
 
+#, php-format
+msgid ""
+"The last firmware upgrade failed: %s See Diagnostics > Log for details."
+msgstr ""
+
 msgid "Failed to access in-memory file system."
 msgstr ""
 
@@ -8197,6 +8530,12 @@ msgid "Invalid firmware file."
 msgstr ""
 
 msgid "The file you try to flash is not for this platform"
+msgstr ""
+
+msgid ""
+"Upgrade refused. A gvinum RAID volume is configured and the new version "
+"cannot access it. Copy its data to another storage, delete the volume in "
+"Disks > Software RAID > RAID 0/1/5 and try again."
 msgstr ""
 
 msgid "Firmware upload failed (out of memory?)"
@@ -8648,6 +8987,12 @@ msgstr ""
 msgid "The configuration has been restored. The server is now rebooting."
 msgstr ""
 
+msgid ""
+"Two-factor authentication of some accounts was turned off because its secret "
+"cannot be read on this system. Enable it again in System > Two-factor "
+"authentication."
+msgstr ""
+
 msgid "The configuration could not be restored. No file was uploaded!"
 msgstr ""
 
@@ -8706,6 +9051,254 @@ msgid "Data Type"
 msgstr ""
 
 msgid "Value"
+msgstr ""
+
+#, php-format
+msgid "Too many wrong passwords. Try again in %d minutes."
+msgstr ""
+
+msgid "The current password is not correct."
+msgstr ""
+
+msgid "Confirm your password first."
+msgstr ""
+
+msgid "The maximum number of passkeys has been reached."
+msgstr ""
+
+#, php-format
+msgid "The number of failed attempts must be between %d and %d."
+msgstr ""
+
+#, php-format
+msgid "The blocking time must be between %d and %d minutes."
+msgstr ""
+
+msgid ""
+"The code is not correct. Check that the clock of this system and of your "
+"device are right."
+msgstr ""
+
+msgid "Too many wrong codes. Start again."
+msgstr ""
+
+msgid "Two-factor authentication could not be saved."
+msgstr ""
+
+msgid "The authenticator app has been disabled. Your passkeys still work."
+msgstr ""
+
+msgid "Two-factor authentication has been disabled."
+msgstr ""
+
+msgid "The passkey could not be added. Please try again."
+msgstr ""
+
+msgid ""
+"The passkey could not be saved. It may be registered already, or the maximum "
+"number of passkeys has been reached."
+msgstr ""
+
+msgid "The passkey has been added."
+msgstr ""
+
+msgid "The passkey has been removed."
+msgstr ""
+
+msgid "The passkey could not be created."
+msgstr ""
+
+msgid ""
+"This device already has a passkey for this account, possibly synced from "
+"another of your devices. You can log in with it, there is no need to add it "
+"again."
+msgstr ""
+
+msgid ""
+"The time server (NTP) is not enabled. Two-factor codes depend on the correct "
+"time, a clock that is wrong will lock users out."
+msgstr ""
+
+#, php-format
+msgid "Enable it in %s."
+msgstr ""
+
+msgid "System > General"
+msgstr ""
+
+msgid "Confirm with your password"
+msgstr ""
+
+#, php-format
+msgid "Confirmed. Changes are possible until %s."
+msgstr ""
+
+msgid "Your password"
+msgstr ""
+
+msgid ""
+"The password you use to log in to the WebGUI. Confirm it to change anything "
+"below."
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Authenticator app (TOTP)"
+msgstr ""
+
+msgid "Account"
+msgstr ""
+
+msgid "Time of this system"
+msgstr ""
+
+msgid "Setting up."
+msgstr ""
+
+msgid "Enabled."
+msgstr ""
+
+msgid ""
+"The secret cannot be read on this system. Disable the authenticator app and "
+"set it up again."
+msgstr ""
+
+msgid "Disabled."
+msgstr ""
+
+msgid "Recovery codes"
+msgstr ""
+
+#, php-format
+msgid "Unused recovery codes: %d."
+msgstr ""
+
+msgid "Authentication app"
+msgstr ""
+
+msgid ""
+"Scan this image with an authentication app (for example FreeOTP, Aegis, "
+"Google Authenticator or Microsoft Authenticator), then enter the code that "
+"the app shows."
+msgstr ""
+
+msgid "Setup key"
+msgstr ""
+
+msgid ""
+"If you cannot scan the image, enter this key in the app (type: time based)."
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "The 6 digits that the app shows now."
+msgstr ""
+
+msgid "New recovery codes"
+msgstr ""
+
+msgid "Disable authenticator app"
+msgstr ""
+
+msgid "Enable authenticator app"
+msgstr ""
+
+msgid "Passkeys and security keys"
+msgstr ""
+
+msgid ""
+"Passkeys need HTTPS with a certificate the browser trusts and a host name, "
+"not an IP address. Open this page as https://host-name/ to add a passkey."
+msgstr ""
+
+msgid "Registered keys"
+msgstr ""
+
+#, php-format
+msgid "Added %s"
+msgstr ""
+
+#, php-format
+msgid "for %s"
+msgstr ""
+
+msgid "does not work with the host name of this page"
+msgstr ""
+
+msgid ""
+"A name to recognize the key, for example the device. Used when adding a key."
+msgstr ""
+
+msgid "Add passkey"
+msgstr ""
+
+msgid ""
+"Keep these codes in a safe place. Each code can be used once instead of the "
+"code of the app, for example when the device is lost. They are shown only "
+"now."
+msgstr ""
+
+msgid "I have saved the codes"
+msgstr ""
+
+msgid "Randomize"
+msgstr ""
+
+msgid "Login limits"
+msgstr ""
+
+msgid "Failed attempts"
+msgstr ""
+
+#, php-format
+msgid ""
+"Default: 5 attempts. Failed attempts before an address or an account is "
+"blocked (%d to %d). Also counts wrong passwords at the login."
+msgstr ""
+
+msgid "Blocking time"
+msgstr ""
+
+#, php-format
+msgid ""
+"Default: 15 minutes. Time an address or an account stays blocked (%d to %d "
+"minutes). The block is forgotten when the system restarts."
+msgstr ""
+
+msgid "Save limits"
+msgstr ""
+
+msgid ""
+"After the password, the login asks for a code from an authentication app on "
+"your device, or for a passkey or security key."
+msgstr ""
+
+msgid ""
+"You can use the app, passkeys, or both. Passkeys work only over HTTPS with a "
+"certificate the browser trusts, and with a host name, not with an IP address."
+msgstr ""
+
+msgid ""
+"A passkey only works with the host name it was added with. Keep the recovery "
+"codes in case the name changes."
+msgstr ""
+
+msgid "The login also accepts a recovery code, which works only once."
+msgstr ""
+
+msgid ""
+"If you lose your phone and your recovery codes, choose \"Reset Two-Factor "
+"Authentication\" in the console menu: it turns off two-factor authentication "
+"for the account you select and keeps its password. It also works for a "
+"portal user."
+msgstr ""
+
+#, php-format
+msgid ""
+"Failed attempts are limited: after %d wrong passwords the address is "
+"blocked, and after %d wrong codes the account is blocked, for %d minutes."
 msgstr ""
 
 msgid "Navigation Menu"
@@ -8908,355 +9501,3647 @@ msgstr ""
 msgid "Boot argument (e.g. %s)."
 msgstr ""
 
-msgid "Search Directory"
-msgstr ""
-
-msgid "Search Filter"
-msgstr ""
-
-msgid "Search subfolder"
-msgstr ""
-
-msgid "Close"
-msgstr ""
-
-#, php-format
-msgid "Search Result for %1$s"
-msgstr ""
-
-msgid "Item(s)"
-msgstr ""
-
-msgid "No results available."
-msgstr ""
-
-msgid "HOME"
-msgstr ""
-
 msgid "Directory"
-msgstr ""
-
-msgid "Executable File"
-msgstr ""
-
-msgid "Link"
-msgstr ""
-
-msgid "Text File"
-msgstr ""
-
-msgid "PHP Script"
-msgstr ""
-
-msgid "SQL File"
-msgstr ""
-
-msgid "PERL Script"
-msgstr ""
-
-msgid "HTML Page"
-msgstr ""
-
-msgid "XML File"
-msgstr ""
-
-msgid "Javascript File"
-msgstr ""
-
-msgid "CSS File"
-msgstr ""
-
-msgid "CGI Script"
-msgstr ""
-
-msgid "Python Script"
-msgstr ""
-
-msgid "Shell Script"
-msgstr ""
-
-msgid "C File"
-msgstr ""
-
-msgid "C++ Source File"
-msgstr ""
-
-msgid "C++ Header File"
-msgstr ""
-
-msgid "Java Source File"
-msgstr ""
-
-msgid "Java Class File"
-msgstr ""
-
-msgid "Pascal File"
-msgstr ""
-
-msgid "GIF Image"
-msgstr ""
-
-msgid "JPG Image"
-msgstr ""
-
-msgid "BMP Image"
-msgstr ""
-
-msgid "PNG Image"
-msgstr ""
-
-msgid "TIF Image"
-msgstr ""
-
-msgid "Photoshop File"
-msgstr ""
-
-msgid "ZIP Archive"
-msgstr ""
-
-msgid "TAR Archive"
-msgstr ""
-
-msgid "GZIP Archive"
-msgstr ""
-
-msgid "BZIP2 Archive"
-msgstr ""
-
-msgid "RAR Archive"
-msgstr ""
-
-msgid "MP3 Audio File"
-msgstr ""
-
-msgid "FLAC Audio File"
-msgstr ""
-
-msgid "WAV Audio File"
-msgstr ""
-
-msgid "MIDI File"
-msgstr ""
-
-msgid "RealAudio File"
-msgstr ""
-
-msgid "DTS Audio File"
-msgstr ""
-
-msgid "AC3 Audio File"
-msgstr ""
-
-msgid "OGG Audio File"
-msgstr ""
-
-msgid "MP3 Playlist"
-msgstr ""
-
-msgid "AVI File"
-msgstr ""
-
-msgid "MPEG File"
-msgstr ""
-
-msgid "MOV File"
-msgstr ""
-
-msgid "MKV File"
-msgstr ""
-
-msgid "VOB File"
-msgstr ""
-
-msgid "Flash File"
-msgstr ""
-
-msgid "MP4 File"
-msgstr ""
-
-msgid "TS File"
-msgstr ""
-
-msgid "Word Document"
-msgstr ""
-
-msgid "Excel Sheet"
-msgstr ""
-
-msgid "Powerpoint Presentation"
-msgstr ""
-
-msgid "PDF File"
-msgstr ""
-
-msgid "You haven't selected any item(s)."
-msgstr ""
-
-msgid "You are not allowed to use this function."
-msgstr ""
-
-msgid "This file doesn't exist."
-msgstr ""
-
-msgid "You are not allowed to access this file."
-msgstr ""
-
-msgid "Permission-change failed."
-msgstr ""
-
-msgid "Getting permissions failed."
-msgstr ""
-
-msgid "Change permissions"
-msgstr ""
-
-msgid "Public"
-msgstr ""
-
-msgid "Copy item(s)"
-msgstr ""
-
-msgid "Move item(s)"
-msgstr ""
-
-#, php-format
-msgid "Copy from /%s to /%s "
-msgstr ""
-
-#, php-format
-msgid "Move from /%s to /%s "
-msgstr ""
-
-msgid "Copy"
-msgstr ""
-
-msgid "Move"
-msgstr ""
-
-msgid "The target directory doesn't exist."
-msgstr ""
-
-msgid "You are not allowed to access the target directory."
-msgstr ""
-
-msgid "The target directory may not be above the home directory."
-msgstr ""
-
-msgid "You must supply a name."
-msgstr ""
-
-msgid "This item doesn't exist."
-msgstr ""
-
-msgid "You are not allowed to access this item."
-msgstr ""
-
-msgid "The target item already exists."
-msgstr ""
-
-msgid "Copying failed."
-msgstr ""
-
-msgid "Moving failed."
-msgstr ""
-
-msgid "Deleting failed."
-msgstr ""
-
-msgid "ERROR(S)"
-msgstr ""
-
-msgid "Go Back"
-msgstr ""
-
-msgid "File saving failed."
-msgstr ""
-
-msgid "This item already exists."
-msgstr ""
-
-msgid "File opening failed."
-msgstr ""
-
-msgid "Edit file"
-msgstr ""
-
-msgid "Wrap text:"
-msgstr ""
-
-msgid "Reset"
-msgstr ""
-
-msgid "Unable to open source directory."
-msgstr ""
-
-msgid "Unable to open directory."
-msgstr ""
-
-msgid "Unable to read directory."
-msgstr ""
-
-msgid "Directory creation failed."
-msgstr ""
-
-msgid "File creation failed."
-msgstr ""
-
-msgid "Are you sure you want to delete selected item(s)?"
-msgstr ""
-
-msgid "CHANGE PERMISSIONS"
-msgstr ""
-
-msgid "You are not allowed to access this directory."
-msgstr ""
-
-msgid "UP"
-msgstr ""
-
-msgid "RELOAD"
-msgstr ""
-
-msgid "SEARCH"
-msgstr ""
-
-msgid "Create"
 msgstr ""
 
 msgid "Modified"
 msgstr ""
 
-msgid "Permissions"
+msgid "Parent Directory"
 msgstr ""
 
-msgid "Actions"
+msgid "The following errors were detected"
 msgstr ""
 
-msgid "COPY"
+msgid ""
+"If this message persists take a look at the system log for more information."
 msgstr ""
 
-msgid "MOVE"
+msgid "Choose..."
 msgstr ""
 
-msgid "DELETE"
+msgid "Running"
 msgstr ""
 
-msgid "EDIT"
+msgid "Inactive"
 msgstr ""
 
-msgid "UNZIP"
+msgid "Online"
 msgstr ""
 
-msgid "DOWNLOAD"
+msgid "Offline"
 msgstr ""
 
-msgid "Extracting"
+msgid "No records found."
 msgstr ""
 
-msgid "Unzip"
+msgid "Selected..."
 msgstr ""
 
-msgid "Failed to extract archive."
+msgid "Apply Changes"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "Reorder"
+msgstr ""
+
+msgid "Rescan"
+msgstr ""
+
+msgid "Restart"
+msgstr ""
+
+msgid ""
+"Enter the path without options. The NFSv4 root (V4:) is set on the NFSv4 "
+"Root page."
+msgstr ""
+
+msgid "Map users or map root to the specified user."
+msgstr ""
+
+msgid "mapall - Specifies a mapping for all client UIDs (including root)"
+msgstr ""
+
+msgid ""
+"maproot - The credential of the specified user is used for remote access by "
+"root."
+msgstr ""
+
+msgid ""
+"Remote accesses by root will result in using a credential of 65534:65533. "
+"All other users will be mapped to their remote credential."
+msgstr ""
+
+msgid "Enter the network that is authorised to access the NFS share."
+msgstr ""
+
+msgid "192.168.0.0/24"
+msgstr ""
+
+msgid "Export all the directories in the specified path."
+msgstr ""
+
+msgid "To use subdirectories, you must mount each directory."
+msgstr ""
+
+msgid "Export as WebNFS."
+msgstr ""
+
+msgid "Note that only one file system can be WebNFS exported on a server."
+msgstr ""
+
+msgid "Inhibit some of the syslog diagnostics for bad lines in /etc/exports."
+msgstr ""
+
+msgid "Export the file system in read-only mode."
+msgstr ""
+
+msgid ""
+"Specify a list of acceptable security flavors to be used for remote access. "
+"The\tdefault\tsecurity flavor\tis sys."
+msgstr ""
+
+msgid "sys - Use AUTH_SYS authentication."
+msgstr ""
+
+msgid ""
+"krb5 - Use Kerberos V5 protocol to authenticate users before granting access "
+"to the shared filesystem."
+msgstr ""
+
+msgid "krb5i - Use Kerberos V5 authentication with data integrity checksums."
+msgstr ""
+
+msgid ""
+"krb5p - Use Kerberos V5 authentication with data integrity checksums and "
+"data encryption."
+msgstr ""
+
+msgid "Add NFS Export"
+msgstr ""
+
+msgid "Edit NFS Export"
+msgstr ""
+
+msgid "NFS Export is marked for deletion"
+msgstr ""
+
+msgid "NFS Export is locked"
+msgstr ""
+
+msgid "NFS Export is unlocked"
+msgstr ""
+
+msgid "Delete Selected NFS Exports"
+msgstr ""
+
+msgid "Disable Selected NFS Exports"
+msgstr ""
+
+msgid "Enable Selected NFS Exports"
+msgstr ""
+
+msgid "Toggle Selected NFS Exports"
+msgstr ""
+
+msgid "Do you want to delete selected NFS exports?"
+msgstr ""
+
+msgid "Do you want to disable selected NFS exports?"
+msgstr ""
+
+msgid "Do you want to enable selected NFS exports?"
+msgstr ""
+
+msgid "Do you want to toggle selected NFS exports?"
+msgstr ""
+
+msgid "NFSv4 Root"
+msgstr ""
+
+msgid "Mapping"
+msgstr ""
+
+msgid "Map All To User"
+msgstr ""
+
+msgid "Map Root To User"
+msgstr ""
+
+msgid "Export Subfolders"
+msgstr ""
+
+msgid "WebNFS"
+msgstr ""
+
+msgid "Be Quiet"
+msgstr ""
+
+msgid "Read Only"
+msgstr ""
+
+msgid "Security Flavor"
+msgstr ""
+
+msgid ""
+"Root of the directory tree for NFSv4 clients. It does not share anything by "
+"itself: add this directory and the directories below it on the Export page. "
+"If there are several entries, all of them must use the same path."
+msgstr ""
+
+msgid "Add NFS Root"
+msgstr ""
+
+msgid "Edit NFS Root"
+msgstr ""
+
+msgid "NFS Root is marked for deletion"
+msgstr ""
+
+msgid "NFS Root is locked"
+msgstr ""
+
+msgid "NFS Root is unlocked"
+msgstr ""
+
+msgid "Delete Selected NFS Root Directories"
+msgstr ""
+
+msgid "Disable Selected NFS Root Directories"
+msgstr ""
+
+msgid "Enable Selected NFS Root Directories"
+msgstr ""
+
+msgid "Toggle Selected NFS Root Directories"
+msgstr ""
+
+msgid "Do you want to delete selected NFS root directories?"
+msgstr ""
+
+msgid "Do you want to disable selected NFS root directories?"
+msgstr ""
+
+msgid "Do you want to enable selected NFS root directories?"
+msgstr ""
+
+msgid "Do you want to toggle selected NFS root directories?"
+msgstr ""
+
+msgid "NFSv4"
+msgstr ""
+
+msgid "NFSv4 Only"
+msgstr ""
+
+msgid "Servers"
+msgstr ""
+
+msgid "Enable NFSv4 server."
+msgstr ""
+
+msgid ""
+"NFSv4 clients also need a root directory, which is set on the NFSv4 Root "
+"page."
+msgstr ""
+
+msgid "Enable support for NFSv4 only."
+msgstr ""
+
+msgid ""
+"Specifies how many servers to create. There should be enough to handle the "
+"maximum level of concurrency from its clients, typically four to six."
+msgstr ""
+
+msgid "These parameters are appended to the exports file."
+msgstr ""
+
+msgid "Add Media Folder"
+msgstr ""
+
+msgid "Edit Media Folder"
+msgstr ""
+
+msgid "Media Folder is marked for deletion"
+msgstr ""
+
+msgid "Media Folder is locked"
+msgstr ""
+
+msgid "Media Folder is unlocked"
+msgstr ""
+
+msgid "Delete Selected Media Folders"
+msgstr ""
+
+msgid "Disable Selected Media Folders"
+msgstr ""
+
+msgid "Enable Selected Media Folders"
+msgstr ""
+
+msgid "Toggle Selected Media Folders"
+msgstr ""
+
+msgid "Do you want to delete selected media folders?"
+msgstr ""
+
+msgid "Do you want to disable selected media folders?"
+msgstr ""
+
+msgid "Do you want to enable selected media folders?"
+msgstr ""
+
+msgid "Do you want to toggle selected media folders?"
+msgstr ""
+
+msgid "Media Folders"
+msgstr ""
+
+msgid "Media Folder"
+msgstr ""
+
+msgid "Path to be included."
+msgstr ""
+
+msgid "Restrict folder to a specific media type."
+msgstr ""
+
+msgid "Scan folder for all media types."
+msgstr ""
+
+msgid "Scan folder for audio files."
+msgstr ""
+
+msgid "Scan folder for video files."
+msgstr ""
+
+msgid "Scan folder for image files."
+msgstr ""
+
+msgid "Scan folder for video and image files."
+msgstr ""
+
+msgid "Media Type"
+msgstr ""
+
+msgid "Log Level"
+msgstr ""
+
+msgid "Inotify"
+msgstr ""
+
+msgid "Broadcast Interval"
+msgstr ""
+
+msgid "Strict DLNA"
+msgstr ""
+
+msgid "TiVo Support"
+msgstr ""
+
+msgid "Wide Links"
+msgstr ""
+
+msgid "Container"
+msgstr ""
+
+msgid "Sort Criteria"
+msgstr ""
+
+msgid "Disable Subtitles"
+msgstr ""
+
+msgid "Media Server Name."
+msgstr ""
+
+msgid "Verbosity of information that is logged."
+msgstr ""
+
+msgid "Fatal"
+msgstr ""
+
+msgid "Debug"
+msgstr ""
+
+msgid "Enable inotify."
+msgstr ""
+
+msgid "Use inotify monitoring to automatically discover new media files."
+msgstr ""
+
+msgid ""
+"Broadcasts its availability every configured seconds on the network, the "
+"default is 300 seconds."
+msgstr ""
+
+msgid "300"
+msgstr ""
+
+msgid ""
+"Port to listen on. Port number must be between 1024 and 65535. Default port "
+"is 8200."
+msgstr ""
+
+msgid "8200"
+msgstr ""
+
+msgid "Enable to strictly adhere to DLNA standards."
+msgstr ""
+
+msgid ""
+"This will allow server-side downscaling of very large JPEG images, it can "
+"impact JPEG serving performance on some DLNA devices."
+msgstr ""
+
+msgid "Enable TiVo support."
+msgstr ""
+
+msgid ""
+"This will support streaming .jpg and .mp3 files to a TiVo supporting HMO."
+msgstr ""
+
+msgid "Location of the media content database."
+msgstr ""
+
+msgid "Allow symlinks that point outside defined media folders."
+msgstr ""
+
+msgid "These parameters will be added to minidlna.conf"
+msgstr ""
+
+msgid "Select a container as the root of the tree exposed to clients."
+msgstr ""
+
+msgid "Use the standard container (this is the default)"
+msgstr ""
+
+msgid "Use the \"Browse Directory\" container"
+msgstr ""
+
+msgid "Use the \"Music\" container"
+msgstr ""
+
+msgid "Use the \"Video\" container"
+msgstr ""
+
+msgid "Use the \"Pictures\" container"
+msgstr ""
+
+msgid "Overwrite the sort criteria passed by the client."
+msgstr ""
+
+msgid "+upnp:class,+upnp:originalTrackNumber,+dc:title"
+msgstr ""
+
+msgid "Disable subtitle support on unknown clients."
+msgstr ""
+
+msgid "Add iSCSI Initiator"
+msgstr ""
+
+msgid "Edit iSCSI Initiator"
+msgstr ""
+
+msgid "iSCSI Initiator is marked for deletion"
+msgstr ""
+
+msgid "iSCSI Initiator is locked"
+msgstr ""
+
+msgid "iSCSI Initiator is unlocked"
+msgstr ""
+
+msgid "Delete Selected iSCSI Initiators"
+msgstr ""
+
+msgid "Disable Selected iSCSI Initiators"
+msgstr ""
+
+msgid "Enable Selected iSCSI Initiators"
+msgstr ""
+
+msgid "Toggle Selected iSCSI Initiators"
+msgstr ""
+
+msgid "Do you want to delete selected iSCSI initiators?"
+msgstr ""
+
+msgid "Do you want to disable selected iSCSI initiators?"
+msgstr ""
+
+msgid "Do you want to enable selected iSCSI initiators?"
+msgstr ""
+
+msgid "Do you want to toggle selected iSCSI initiators?"
+msgstr ""
+
+msgid "Target Address"
+msgstr ""
+
+msgid "Initiator Name"
+msgstr ""
+
+msgid "CHAP Name"
+msgstr ""
+
+msgid "CHAP Secret"
+msgstr ""
+
+msgid "Mutual CHAP Name"
+msgstr ""
+
+msgid "Mutual CHAP Secret"
+msgstr ""
+
+msgid "Header Digest"
+msgstr ""
+
+msgid "Data Digest"
+msgstr ""
+
+msgid "Offload Driver"
+msgstr ""
+
+msgid "Session State"
+msgstr ""
+
+msgid "Session Type"
+msgstr ""
+
+msgid "This is a nickname and is for information only."
+msgstr ""
+
+msgid "The name of the target."
+msgstr ""
+
+msgid "The IP address or the DNS name of the iSCSI target."
+msgstr ""
+
+msgid ""
+"The name of the initiator. By default, the name is concatenation of "
+"\"iqn.1994-09.org.freebsd:\" with the hostname."
+msgstr ""
+
+msgid ""
+"These parameters will be added to the configuration of this initiator."
+msgstr ""
+
+msgid ""
+"Sets the authentication type. Type can be either \"None\", or \"CHAP\". "
+"Default is \"None\". When set to CHAP, both chapIName and chapSecret must be "
+"defined."
+msgstr ""
+
+msgid "Login for CHAP authentication."
+msgstr ""
+
+msgid "Secret for CHAP authentication."
+msgstr ""
+
+msgid "Target login for Mutual CHAP authentication."
+msgstr ""
+
+msgid "Target secret for Mutual CHAP authentication."
+msgstr ""
+
+msgid ""
+"Sets the header digest; a checksum calculated over the header of iSCSI PDUs, "
+"and verified on receive. Digest can be either \"None\", or \"CRC32C\". "
+"Default is \"None\"."
+msgstr ""
+
+msgid "CRC32C"
+msgstr ""
+
+msgid ""
+"Sets the data digest; a checksum calculated over the Data Section of iSCSI "
+"PDUs, and verified on receive. Digest can be either \"None\", or \"CRC32C\". "
+"Default is \"None\"."
+msgstr ""
+
+msgid ""
+"Name of selected protocol. It can be either \"iSER\", for iSCSI over RDMA, "
+"or \"iSCSI\". Default is \"iSCSI\"."
+msgstr ""
+
+msgid "iSCSI"
+msgstr ""
+
+msgid "iSER - iSCSI over RDMA"
+msgstr ""
+
+msgid "Define iSCSI hardware offload driver. The default is \"None\"."
+msgstr ""
+
+msgid "Driver Name"
+msgstr ""
+
+msgid ""
+"Enable or disable the session. State can be either \"On\" or \"Off\". "
+"Default is \"On\"."
+msgstr ""
+
+msgid ""
+"Sets the session type. Type can be either \"Discovery\", or \"Normal\". "
+"Default is \"Normal\". For normal sessions, the TargetName must be defined. "
+"Discovery sessions ignore the TargetName and will result in the initiator "
+"connecting to all the targets returned by SendTargets iSCSI discovery with "
+"the defined TargetAddress."
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Discovery"
+msgstr ""
+
+msgid "Add Auth Group"
+msgstr ""
+
+msgid "Edit Auth Group"
+msgstr ""
+
+msgid "Auth Group is marked for deletion"
+msgstr ""
+
+msgid "Auth Group is locked"
+msgstr ""
+
+msgid "Auth Group is unlocked"
+msgstr ""
+
+msgid "Delete Selected Auth Groups"
+msgstr ""
+
+msgid "Disable Selected Auth Groups"
+msgstr ""
+
+msgid "Enable Selected Auth Groups"
+msgstr ""
+
+msgid "Toggle Selected Auth Groups"
+msgstr ""
+
+msgid "Do you want to delete selected auth groups?"
+msgstr ""
+
+msgid "Do you want to disable selected auth groups?"
+msgstr ""
+
+msgid "Do you want to enable selected auth groups?"
+msgstr ""
+
+msgid "Do you want to toggle selected auth groups?"
+msgstr ""
+
+msgid "Name of the Auth Group."
+msgstr ""
+
+msgid "Auth Group Name"
+msgstr ""
+
+msgid "Sets the authentication type."
+msgstr ""
+
+msgid "Undefined"
+msgstr ""
+
+msgid "CHAP-Mutual"
+msgstr ""
+
+msgid "These parameters will be added to this auth-group."
+msgstr ""
+
+msgid "No CHAP users found."
+msgstr ""
+
+msgid "Mutual-CHAP"
+msgstr ""
+
+msgid "No Mutual-CHAP users found."
+msgstr ""
+
+msgid "No initiator names found."
+msgstr ""
+
+msgid "Initiator Portal"
+msgstr ""
+
+msgid "No initiator portals found."
+msgstr ""
+
+msgid "Auth Type"
+msgstr ""
+
+msgid "Global Settings"
+msgstr ""
+
+msgid "Initiator Names"
+msgstr ""
+
+msgid "Initiator Portals"
+msgstr ""
+
+msgid "LUN Name"
+msgstr ""
+
+msgid "Backend"
+msgstr ""
+
+msgid "CTL LUN"
+msgstr ""
+
+msgid "Device ID"
+msgstr ""
+
+msgid "Device Type"
+msgstr ""
+
+msgid "Passthrough Address"
+msgstr ""
+
+msgid "LUN Vendor"
+msgstr ""
+
+msgid "LUN Product"
+msgstr ""
+
+msgid "LUN Revision"
+msgstr ""
+
+msgid "LUN SCSI Name"
+msgstr ""
+
+msgid "LUN EUI-64\tidentifier"
+msgstr ""
+
+msgid "LUN NAA Identifier"
+msgstr ""
+
+msgid "LUN UUID"
+msgstr ""
+
+msgid "HA Role"
+msgstr ""
+
+msgid "Insecure TPC"
+msgstr ""
+
+msgid "Read Cache"
+msgstr ""
+
+msgid "Reordering"
+msgstr ""
+
+msgid "Serialize Sequence"
+msgstr ""
+
+msgid "Physical Block Size"
+msgstr ""
+
+msgid "Physical Block Offset"
+msgstr ""
+
+msgid "UNMAP Block Size"
+msgstr ""
+
+msgid "UNMAP Block Offset"
+msgstr ""
+
+msgid "RPM"
+msgstr ""
+
+msgid "Form Factor"
+msgstr ""
+
+msgid "Provisioning Type"
+msgstr ""
+
+msgid "UNMAP"
+msgstr ""
+
+msgid "UNMAP Maximum LBA"
+msgstr ""
+
+msgid "UNMAP Maximum Descriptors"
+msgstr ""
+
+msgid "Write Same Maximum LBA"
+msgstr ""
+
+msgid "Avail Threshold"
+msgstr ""
+
+msgid "Used Threshold"
+msgstr ""
+
+msgid "Pool Avail Threshold"
+msgstr ""
+
+msgid "Pool Used Threshold"
+msgstr ""
+
+msgid "Threads"
+msgstr ""
+
+msgid "Additional Options for Block Backend"
+msgstr ""
+
+msgid "Additional Options for RAM Disk Backend"
+msgstr ""
+
+msgid "Add LUN"
+msgstr ""
+
+msgid "Edit LUN"
+msgstr ""
+
+msgid "LUN is marked for deletion"
+msgstr ""
+
+msgid "LUN is locked"
+msgstr ""
+
+msgid "LUN is unlocked"
+msgstr ""
+
+msgid "Delete Selected LUNs"
+msgstr ""
+
+msgid "Disable Selected LUNs"
+msgstr ""
+
+msgid "Enable Selected LUNs"
+msgstr ""
+
+msgid "Toggle Selected LUNs"
+msgstr ""
+
+msgid "Do you want to delete selected LUNs?"
+msgstr ""
+
+msgid "Do you want to disable selected LUNs?"
+msgstr ""
+
+msgid "Do you want to enable selected LUNs?"
+msgstr ""
+
+msgid "Do you want to toggle selected LUNs?"
+msgstr ""
+
+msgid "Name of the LUN."
+msgstr ""
+
+msgid "The CTL backend to use for a given LUN."
+msgstr ""
+
+msgid "Block"
+msgstr ""
+
+msgid "RAM Disk"
+msgstr ""
+
+msgid "The blocksize visible to the initiator."
+msgstr ""
+
+msgid "512 Bytes"
+msgstr ""
+
+msgid "2 KiB"
+msgstr ""
+
+msgid "4 KiB"
+msgstr ""
+
+msgid "8 KiB"
+msgstr ""
+
+msgid "16 KiB"
+msgstr ""
+
+msgid "32 KiB"
+msgstr ""
+
+msgid "64 KiB"
+msgstr ""
+
+msgid "Global numeric identifier to use for a given LUN inside CTL."
+msgstr ""
+
+msgid "The SCSI Device Identification string presented to the initiator."
+msgstr ""
+
+msgid "Specify the SCSI device type to use when creating the LUN."
+msgstr ""
+
+msgid "Direct"
+msgstr ""
+
+msgid "CD"
+msgstr ""
+
+msgid "CD-ROM"
+msgstr ""
+
+msgid "DVD-ROM"
+msgstr ""
+
+msgid "Enter passthrough device address bus:path:lun"
+msgstr ""
+
+msgid ""
+"The path to the file, device node, or zfs volume used to back the LUN."
+msgstr ""
+
+msgid "The SCSI serial number presented to the initiator."
+msgstr ""
+
+msgid "The size of the LUN."
+msgstr ""
+
+msgid "Specifies LUN vendor string up to 8 chars."
+msgstr ""
+
+msgid "Specifies LUN product string up to 16 chars."
+msgstr ""
+
+msgid "Specifies LUN revision string up to 4 chars."
+msgstr ""
+
+msgid "Specifies LUN SCSI name string."
+msgstr ""
+
+msgid "SCSI Name"
+msgstr ""
+
+msgid "Specifies LUN EUI-64 identifier."
+msgstr ""
+
+msgid "EUI-64"
+msgstr ""
+
+msgid "The value is invalid, 16 ASCII-hexadecimal characters expected."
+msgstr ""
+
+msgid "Specifies LUN NAA identifier."
+msgstr ""
+
+msgid "NAA Identifier"
+msgstr ""
+
+msgid "The value is invalid, 16 or 32 ASCII-hexadecimal characters expected."
+msgstr ""
+
+msgid "Specifies LUN locally assigned RFC 4122 UUID."
+msgstr ""
+
+msgid "UUID"
+msgstr ""
+
+msgid ""
+"Setting to \"primary\" or \"secondary\" overrides default role of the node "
+"in HA cluster."
+msgstr ""
+
+msgid ""
+"Setting to \"on\" allows EXTENDED COPY command sent to this LUN access other "
+"LUNs on this host, not accessible otherwise. This allows to offload copying "
+"between different iSCSI targets residing on the same host in trusted "
+"environments."
+msgstr ""
+
+msgid ""
+"Set to \"off\", disables read caching for the LUN, if supported by the "
+"backend."
+msgstr ""
+
+msgid ""
+"Set to \"on\", blocks all media write operations to the LUN reporting it as "
+"write protected."
+msgstr ""
+
+msgid "Set to \"on\" makes LUN removable."
+msgstr ""
+
+msgid ""
+"Set to \"unrestricted\", allows target to process commands with SIMPLE task "
+"attribute in arbitrary order."
+msgstr ""
+
+msgid "Unrestricted"
+msgstr ""
+
+msgid "Allow consecutive read/writes to be issued in parallel"
+msgstr ""
+
+msgid "Serialize consecutive reads/writes"
+msgstr ""
+
+msgid "Serialize consecutive reads"
+msgstr ""
+
+msgid "Specify physical block size of the device."
+msgstr ""
+
+msgid "Specify physical block offset of the device."
+msgstr ""
+
+msgid "Specify UNMAP block size of the device."
+msgstr ""
+
+msgid "Specify UNMAP block offset of the device."
+msgstr ""
+
+msgid "Specifies medium rotation rate of the device."
+msgstr ""
+
+msgid "Specifies nominal form factor of the device."
+msgstr ""
+
+msgid "Not Reported"
+msgstr ""
+
+msgid "5.25\""
+msgstr ""
+
+msgid "3.5\""
+msgstr ""
+
+msgid "2.5\""
+msgstr ""
+
+msgid "1.8\""
+msgstr ""
+
+msgid "less then 1.8\"."
+msgstr ""
+
+msgid ""
+"When UNMAP support is enabled, this option specifies provisioning type."
+msgstr ""
+
+msgid "Resource Provisioning"
+msgstr ""
+
+msgid "Thin Provisioning"
+msgstr ""
+
+msgid ""
+"Setting to \"on\" or \"off\" controls UNMAP support for the logical unit. "
+"Default value is \"on\" if supported by the backend."
+msgstr ""
+
+msgid ""
+"Specify maximum allowed number of LBAs per UNMAP command to report in Block "
+"Limits VPD page."
+msgstr ""
+
+msgid ""
+"Specify maximum allowed number of block descriptors per UNMAP command to "
+"report in Block Limits VPD page."
+msgstr ""
+
+msgid ""
+"Specify maximum allowed number of LBAs per WRITE SAME command to report in "
+"Block Limits VPD page."
+msgstr ""
+
+msgid "Set per-LUN/per-pool thin provisioning soft threshold."
+msgstr ""
+
+msgid ""
+"Set to \"off\", disables write caching for the LUN, if supported by the "
+"backend."
+msgstr ""
+
+msgid "Specifies file or device name to use for backing store."
+msgstr ""
+
+msgid "Specifies number of backend threads to use for this LUN."
+msgstr ""
+
+msgid ""
+"Specifies capacity of backing store (maximum RAM for data). The default "
+"value is zero, that disables backing store completely, making all writes go "
+"to nowhere, while all reads return zeroes."
+msgstr ""
+
+msgid "These parameters will be added to this lun."
+msgstr ""
+
+msgid "Listen"
+msgstr ""
+
+msgid "No listeners found."
+msgstr ""
+
+msgid "Option"
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "Name of the Portal Group."
+msgstr ""
+
+msgid "Portal Group Name"
+msgstr ""
+
+msgid "These parameters will be added to this portal-group."
+msgstr ""
+
+msgid ""
+"Assign a previously defined authentication group to the portal group, to be "
+"used for target discovery."
+msgstr ""
+
+msgid "Deny discovery"
+msgstr ""
+
+msgid "Permit discovery without authentication"
+msgstr ""
+
+msgid "Determines which targets are returned during discovery."
+msgstr ""
+
+msgid "Discovery will return all targets assigned to this portal group."
+msgstr ""
+
+msgid ""
+"Discovery will not return targets that cannot be accessed by the initiator "
+"because of their initiator-portal."
+msgstr ""
+
+msgid "The check will include both initiator-portal and initiator-name."
+msgstr ""
+
+msgid ""
+"The check will include initiator-portal, initiator-name, and authentication "
+"credentials. The target is returned if it does not require CHAP "
+"authentication, or if the CHAP user and secret used during discovery match "
+"those used by the target."
+msgstr ""
+
+msgid ""
+"Specifies that this portal-group is listened by some other host. This host "
+"will announce it on discovery stage, but won't listen."
+msgstr ""
+
+msgid ""
+"Define iSCSI hardware offload driver to use for this portal-group. The "
+"default is \"none\"."
+msgstr ""
+
+msgid ""
+"IPv4 or IPv6 address to redirect initiators to. When configured, all "
+"initiators attempting to connect to portal belonging to this portal-group "
+"will get redirected using \"Target moved temporarily\" login response."
+msgstr ""
+
+msgid ""
+"Unique 16-bit tag value of this portal-group. If not specified, the value is "
+"generated automatically."
+msgstr ""
+
+msgid "Discovery Filter"
+msgstr ""
+
+msgid "Offload"
+msgstr ""
+
+msgid "Redirect"
+msgstr ""
+
+msgid "Foreign"
+msgstr ""
+
+msgid "Add Portal Group"
+msgstr ""
+
+msgid "Edit Portal Group"
+msgstr ""
+
+msgid "Portal Group is marked for deletion"
+msgstr ""
+
+msgid "Portal Group is locked"
+msgstr ""
+
+msgid "Portal Group is unlocked"
+msgstr ""
+
+msgid "Delete Selected Portal Groups"
+msgstr ""
+
+msgid "Disable Selected Portal Groups"
+msgstr ""
+
+msgid "Enable Selected Portal Groups"
+msgstr ""
+
+msgid "Toggle Selected Portal Groups"
+msgstr ""
+
+msgid "Do you want to delete selected portal groups?"
+msgstr ""
+
+msgid "Do you want to disable selected portal groups?"
+msgstr ""
+
+msgid "Do you want to enable selected portal groups?"
+msgstr ""
+
+msgid "Do you want to toggle selected portal groups?"
+msgstr ""
+
+msgid "Add CHAP User"
+msgstr ""
+
+msgid "Edit CHAP User"
+msgstr ""
+
+msgid "CHAP User is marked for deletion"
+msgstr ""
+
+msgid "CHAP User is locked"
+msgstr ""
+
+msgid "CHAP User is unlocked"
+msgstr ""
+
+msgid "Delete Selected CHAP Users"
+msgstr ""
+
+msgid "Disable Selected CHAP Users"
+msgstr ""
+
+msgid "Enable Selected CHAP Users"
+msgstr ""
+
+msgid "Toggle Selected CHAP Users"
+msgstr ""
+
+msgid "Do you want to delete selected CHAP users?"
+msgstr ""
+
+msgid "Do you want to disable selected CHAP users?"
+msgstr ""
+
+msgid "Do you want to enable selected CHAP users?"
+msgstr ""
+
+msgid "Do you want to toggle selected CHAP users?"
+msgstr ""
+
+msgid "Enter user name."
+msgstr ""
+
+msgid "Enter secret."
+msgstr ""
+
+msgid ""
+"Link chap configuration to auth-groups. Note that an auth-group may contain "
+"either chap or chap-mutual entries, but not both."
+msgstr ""
+
+msgid "No auth groups found."
+msgstr ""
+
+msgid "Mutual User"
+msgstr ""
+
+msgid "Mutual Secret"
+msgstr ""
+
+msgid ""
+"Link mutual-chap configuration to auth-groups. Note that an auth-group may "
+"contain either chap or chap-mutual entries, but not both."
+msgstr ""
+
+msgid "Enter mutual user name."
+msgstr ""
+
+msgid "Add Mutual CHAP User"
+msgstr ""
+
+msgid "Edit Mutual CHAP User"
+msgstr ""
+
+msgid "Mutual CHAP User is marked for deletion"
+msgstr ""
+
+msgid "Mutual CHAP User is locked"
+msgstr ""
+
+msgid "Mutual CHAP User is unlocked"
+msgstr ""
+
+msgid "Delete Selected Mutual CHAP Users"
+msgstr ""
+
+msgid "Disable Selected Mutual CHAP Users"
+msgstr ""
+
+msgid "Enable Selected Mutual CHAP Users"
+msgstr ""
+
+msgid "Toggle Selected Mutual CHAP Users"
+msgstr ""
+
+msgid "Do you want to delete selected Mutual CHAP users?"
+msgstr ""
+
+msgid "Do you want to disable selected Mutual CHAP users?"
+msgstr ""
+
+msgid "Do you want to enable selected Mutual CHAP users?"
+msgstr ""
+
+msgid "Do you want to toggle selected Mutual CHAP users?"
+msgstr ""
+
+msgid "Enter an iSCSI initiator name."
+msgstr ""
+
+msgid ""
+"Link initiator-name to auth-groups. An Initiator with this name will be "
+"allowed to connect to the selected auth-groups."
+msgstr ""
+
+msgid "Add Initiator Name"
+msgstr ""
+
+msgid "Edit Initiator Name"
+msgstr ""
+
+msgid "Initiator Name is marked for deletion"
+msgstr ""
+
+msgid "Initiator Name is locked"
+msgstr ""
+
+msgid "Initiator Name is unlocked"
+msgstr ""
+
+msgid "Delete Selected Initiator Names"
+msgstr ""
+
+msgid "Disable Selected Initiator Names"
+msgstr ""
+
+msgid "Enable Selected Initiator Names"
+msgstr ""
+
+msgid "Toggle Selected Initiator Names"
+msgstr ""
+
+msgid "Do you want to delete selected initiator names?"
+msgstr ""
+
+msgid "Do you want to disable selected initiator names?"
+msgstr ""
+
+msgid "Do you want to enable selected initiator names?"
+msgstr ""
+
+msgid "Do you want to toggle selected initiator names?"
+msgstr ""
+
+msgid "An IPv4 or IPv6 address of an iSCSI initiator portal."
+msgstr ""
+
+msgid "Enter IP address prefix length."
+msgstr ""
+
+msgid ""
+"Link initiator-portal to auth-groups. An Initiator matching this address "
+"will be allowed to connect to the selected auth-groups."
+msgstr ""
+
+msgid "Add Initiator Portal"
+msgstr ""
+
+msgid "Edit Initiator Portal"
+msgstr ""
+
+msgid "Initiator Portal is marked for deletion"
+msgstr ""
+
+msgid "Initiator Portal is locked"
+msgstr ""
+
+msgid "Initiator Portal is unlocked"
+msgstr ""
+
+msgid "Delete Selected Initiator Portals"
+msgstr ""
+
+msgid "Disable Selected Initiator Portals"
+msgstr ""
+
+msgid "Enable Selected Initiator Portals"
+msgstr ""
+
+msgid "Toggle Selected Initiator Portals"
+msgstr ""
+
+msgid "Do you want to delete selected initiator portals?"
+msgstr ""
+
+msgid "Do you want to disable selected initiator portals?"
+msgstr ""
+
+msgid "Do you want to enable selected initiator portals?"
+msgstr ""
+
+msgid "Do you want to toggle selected initiator portals?"
+msgstr ""
+
+msgid "IP Address Prefix"
+msgstr ""
+
+msgid "Add iSNS Server"
+msgstr ""
+
+msgid "Edit iSNS Server"
+msgstr ""
+
+msgid "iSNS Server is marked for deletion"
+msgstr ""
+
+msgid "iSNS Server is locked"
+msgstr ""
+
+msgid "iSNS Server is unlocked"
+msgstr ""
+
+msgid "Delete Selected iSNS Servers"
+msgstr ""
+
+msgid "Disable Selected iSNS Servers"
+msgstr ""
+
+msgid "Enable Selected iSNS Servers"
+msgstr ""
+
+msgid "Toggle Selected iSNS Servers"
+msgstr ""
+
+msgid "Do you want to delete selected iSNS servers?"
+msgstr ""
+
+msgid "Do you want to disable selected iSNS servers?"
+msgstr ""
+
+msgid "Do you want to enable selected iSNS servers?"
+msgstr ""
+
+msgid "Do you want to toggle selected iSNS servers?"
+msgstr ""
+
+msgid "iSNS Servers"
+msgstr ""
+
+msgid "IPv4 or IPv6 address of an iSNS server to register on."
+msgstr ""
+
+msgid "Port number of the iSNS server."
+msgstr ""
+
+msgid "An IPv4 or IPv6 address to listen on for incoming connections."
+msgstr ""
+
+msgid "The port to listen on."
+msgstr ""
+
+msgid ""
+"Link listener to portal groups. Selected portal groups will listen on this "
+"address for incoming connections."
+msgstr ""
+
+msgid "No portal groups found."
+msgstr ""
+
+msgid "Add Listen Record"
+msgstr ""
+
+msgid "Edit Listen Record"
+msgstr ""
+
+msgid "Listen record is marked for deletion"
+msgstr ""
+
+msgid "Listen record is locked"
+msgstr ""
+
+msgid "Listen record is unlocked"
+msgstr ""
+
+msgid "Delete Selected Listen Records"
+msgstr ""
+
+msgid "Disable Selected Listen Records"
+msgstr ""
+
+msgid "Enable Selected Listen Records"
+msgstr ""
+
+msgid "Toggle Selected Listen Records"
+msgstr ""
+
+msgid "Do you want to delete selected listen records?"
+msgstr ""
+
+msgid "Do you want to disable selected listen records?"
+msgstr ""
+
+msgid "Do you want to enable selected listen records?"
+msgstr ""
+
+msgid "Do you want to toggle selected listen records?"
+msgstr ""
+
+msgid ""
+"An IPv4 or IPv6 address to listen on for incoming connections using iSER "
+"(iSCSI over RDMA) protocol."
+msgstr ""
+
+msgid ""
+"A port to listen on for incoming connections using iSER (iSCSI over RDMA) "
+"protocol."
+msgstr ""
+
+msgid "Listen (iSER)"
+msgstr ""
+
+msgid "LUN number"
+msgstr ""
+
+msgid "No LUNs found."
+msgstr ""
+
+msgid "Select targets."
+msgstr ""
+
+msgid "No targets found."
+msgstr ""
+
+msgid "Add LUN Record"
+msgstr ""
+
+msgid "Edit LUN Record"
+msgstr ""
+
+msgid "LUN record is marked for deletion"
+msgstr ""
+
+msgid "LUN record is locked"
+msgstr ""
+
+msgid "LUN record is unlocked"
+msgstr ""
+
+msgid "Delete Selected LUN Records"
+msgstr ""
+
+msgid "Disable Selected LUN Records"
+msgstr ""
+
+msgid "Enable Selected LUN Records"
+msgstr ""
+
+msgid "Toggle Selected LUN Records"
+msgstr ""
+
+msgid "Do you want to delete selected LUN records?"
+msgstr ""
+
+msgid "Do you want to disable selected LUN records?"
+msgstr ""
+
+msgid "Do you want to enable selected LUN records?"
+msgstr ""
+
+msgid "Do you want to toggle selected LUN records?"
+msgstr ""
+
+msgid "LUN Number"
+msgstr ""
+
+msgid "Add Option Record"
+msgstr ""
+
+msgid "Edit Option Record"
+msgstr ""
+
+msgid "Option record is marked for deletion"
+msgstr ""
+
+msgid "Option record is locked"
+msgstr ""
+
+msgid "Option record is unlocked"
+msgstr ""
+
+msgid "Delete Selected Option Records"
+msgstr ""
+
+msgid "Disable Selected Option Records"
+msgstr ""
+
+msgid "Enable Selected Option Records"
+msgstr ""
+
+msgid "Toggle Selected Option Records"
+msgstr ""
+
+msgid "Do you want to delete selected option records?"
+msgstr ""
+
+msgid "Do you want to disable selected option records?"
+msgstr ""
+
+msgid "Do you want to enable selected option records?"
+msgstr ""
+
+msgid "Do you want to toggle selected option records?"
+msgstr ""
+
+msgid "Option Name"
+msgstr ""
+
+msgid "Option Value"
+msgstr ""
+
+msgid "Name of the option."
+msgstr ""
+
+msgid "Value of the option."
+msgstr ""
+
+msgid "Link this option to selected portal-groups."
+msgstr ""
+
+msgid "Port Name"
+msgstr ""
+
+msgid "Name of the port."
+msgstr ""
+
+msgid "Add Port Record"
+msgstr ""
+
+msgid "Edit Port Record"
+msgstr ""
+
+msgid "Port record is marked for deletion"
+msgstr ""
+
+msgid "Port record is locked"
+msgstr ""
+
+msgid "Port record is unlocked"
+msgstr ""
+
+msgid "Delete Selected Port Records"
+msgstr ""
+
+msgid "Disable Selected Port Records"
+msgstr ""
+
+msgid "Enable Selected Port Records"
+msgstr ""
+
+msgid "Toggle Selected Port Records"
+msgstr ""
+
+msgid "Do you want to delete selected port records?"
+msgstr ""
+
+msgid "Do you want to disable selected port records?"
+msgstr ""
+
+msgid "Do you want to enable selected port records?"
+msgstr ""
+
+msgid "Do you want to toggle selected port records?"
+msgstr ""
+
+msgid "Name of the target."
+msgstr ""
+
+msgid "These parameters will be added to this target."
+msgstr ""
+
+msgid "Assign a human-readable description to the target."
+msgstr ""
+
+msgid "Alias"
+msgstr ""
+
+msgid "Assign a previously defined authentication group to the target."
+msgstr ""
+
+msgid "Permit access without authentication"
+msgstr ""
+
+msgid "Assign a previously defined portal group to the target."
+msgstr ""
+
+msgid ""
+"IPv4 or IPv6 address to redirect initiators to. When configured, all "
+"initiators attempting to connect to this target will get redirected using "
+"\"Target moved temporarily\" login response."
+msgstr ""
+
+msgid "No ports found."
+msgstr ""
+
+msgid "Add Target"
+msgstr ""
+
+msgid "Edit Target"
+msgstr ""
+
+msgid "Target is marked for deletion"
+msgstr ""
+
+msgid "Target is locked"
+msgstr ""
+
+msgid "Target is unlocked"
+msgstr ""
+
+msgid "Delete Selected Targets"
+msgstr ""
+
+msgid "Disable Selected Targets"
+msgstr ""
+
+msgid "Enable Selected Targets"
+msgstr ""
+
+msgid "Toggle Selected Targets"
+msgstr ""
+
+msgid "Do you want to delete selected targets?"
+msgstr ""
+
+msgid "Do you want to disable selected targets?"
+msgstr ""
+
+msgid "Do you want to enable selected targets?"
+msgstr ""
+
+msgid "Do you want to toggle selected targets?"
+msgstr ""
+
+msgid "Max Processes"
+msgstr ""
+
+msgid "iSNS Period"
+msgstr ""
+
+msgid "iSNS Timeout"
+msgstr ""
+
+msgid "The debug verbosity level. The default is 0."
+msgstr ""
+
+msgid ""
+"The limit for concurrently running child processes handling incoming "
+"connections. The default is 30. A setting of 0 disables the limit."
+msgstr ""
+
+msgid ""
+"The timeout for login sessions, after which the connection will be forcibly "
+"terminated. The default is 60. A setting of 0 disables the timeout."
+msgstr ""
+
+msgid ""
+"iSNS registration period. Registered Network Entity not updated during this "
+"period will be unregistered. The default is 900."
+msgstr ""
+
+msgid "Timeout for iSNS requests. The default is 5."
+msgstr ""
+
+msgid "These parameters will be added to the global section of ctl.conf"
+msgstr ""
+
+msgid ""
+"Select \"Custom Provider\" for customizing the DDNS update server details "
+"settings."
+msgstr ""
+
+msgid "Select from predefined providers."
+msgstr ""
+
+msgid "Enter an identifier for this custom DDNS configuration."
+msgstr ""
+
+msgid ""
+"To support multiple users of the same DDNS provider, an identifier must be "
+"defined. The identifier can be any free form alphanumeric string as long as "
+"the combination is unique."
+msgstr ""
+
+msgid "The list of hostnames. Use a comma to separate multiple names."
+msgstr ""
+
+msgid "Hostnames"
+msgstr ""
+
+msgid "The username, if applicable. This might be referred to as hash."
+msgstr ""
+
+msgid "The password, if applicable."
+msgstr ""
+
+msgid ""
+"Enable domain name wildcarding of the domain name, for DDNS providers that "
+"support this."
+msgstr ""
+
+msgid ""
+"Use HTTPS, both when checking for IP changes and updating the DNS record. "
+"Default is to use HTTPS."
+msgstr ""
+
+msgid "Server to use for periodic IP address changes"
+msgstr ""
+
+msgid "api.ipify.org"
+msgstr ""
+
+msgid "Optional server path for check IP server"
+msgstr ""
+
+msgid "/"
+msgstr ""
+
+msgid ""
+"This setting usually follows the ssl setting, but can be used to disable "
+"HTTPS for the IP address check."
+msgstr ""
+
+msgid ""
+"Shell command, or script, for IP address update checking. The command must "
+"output a text with the IP address to its standard output."
+msgstr ""
+
+msgid ""
+"Same as the global setting, but only for this provider. If omitted it "
+"defaults to the global setting, which if unset uses the default user agent "
+"string."
+msgstr ""
+
+msgid "User agent string"
+msgstr ""
+
+msgid "DDNS server name, not the full URL."
+msgstr ""
+
+msgid "update.example.com"
+msgstr ""
+
+msgid ""
+"DDNS server path. By default the hostname is appended to the path, unless "
+"append-myip is set."
+msgstr ""
+
+msgid "/update?domain="
+msgstr ""
+
+msgid "Append the current IP to the DDNS server update path."
+msgstr ""
+
+msgid ""
+"If this setting is not enabled, the hostname is appended. Unless the ddns-"
+"path is given with format specifiers, in which case this setting is unused."
+msgstr ""
+
+msgid "These parameters will be added to this provider configuration"
+msgstr ""
+
+msgid "Add Provider"
+msgstr ""
+
+msgid "Edit Provider"
+msgstr ""
+
+msgid "Provider is marked for deletion"
+msgstr ""
+
+msgid "Provider is locked"
+msgstr ""
+
+msgid "Provider is unlocked"
+msgstr ""
+
+msgid "Delete Selected Providers"
+msgstr ""
+
+msgid "Disable Selected Providers"
+msgstr ""
+
+msgid "Enable Selected Providers"
+msgstr ""
+
+msgid "Toggle Selected Providers"
+msgstr ""
+
+msgid "Do you want to delete selected providers?"
+msgstr ""
+
+msgid "Do you want to disable selected providers?"
+msgstr ""
+
+msgid "Do you want to enable selected providers?"
+msgstr ""
+
+msgid "Do you want to toggle selected providers?"
+msgstr ""
+
+msgid "Missing Provider"
+msgstr ""
+
+msgid "Orphaned Provider"
+msgstr ""
+
+msgid "Undefined Type"
+msgstr ""
+
+msgid "Unknown Provider"
+msgstr ""
+
+msgid "Standard Provider"
+msgstr ""
+
+msgid "Custom Provider"
+msgstr ""
+
+msgid "Record Type"
+msgstr ""
+
+msgid "Provider"
+msgstr ""
+
+msgid "Provider Name"
+msgstr ""
+
+msgid "Host Names"
+msgstr ""
+
+msgid "Wildcard Domain"
+msgstr ""
+
+msgid "Use HTTPS"
+msgstr ""
+
+msgid "Check IP Server"
+msgstr ""
+
+msgid "Check IP Path"
+msgstr ""
+
+msgid "Check IP using HTTPS"
+msgstr ""
+
+msgid "Check IP Command"
+msgstr ""
+
+msgid "User Agent"
+msgstr ""
+
+msgid "DDNS-Server"
+msgstr ""
+
+msgid "DDNS-Path"
+msgstr ""
+
+msgid "Append my IP"
+msgstr ""
+
+msgid "Providers"
+msgstr ""
+
+msgid ""
+"IP address validation can be disabled by setting this option to false."
+msgstr ""
+
+msgid ""
+"By default inadyn verifies both IPv4 and IPv6 addresses, making sure the "
+"address is a valid Internet address. Invalid addresses are, e.g., link "
+"local, loopback, multicast and known experimental addresses. For more "
+"information, see RFC3330."
+msgstr ""
+
+msgid ""
+"Use this option to fake an address update with a \"random\" address in the "
+"203.0.113.0/24 range before updating with the actual IP address."
+msgstr ""
+
+msgid ""
+"This option controls if IPv6 addresses should be allowed or discarded."
+msgstr ""
+
+msgid ""
+"Use this network interface as source of IP address changes instead of "
+"querying an external server."
+msgstr ""
+
+msgid ""
+"Set the number of DNS updates. The default is 0, which means infinity."
+msgstr ""
+
+msgid ""
+"How often the IP is checked, in seconds. Default: approx. 1 minute. Max: 10 "
+"days."
+msgstr ""
+
+msgid ""
+"How often the IP should be updated even if it is not changed. The time "
+"should be given in seconds. Default is equal to 30 days."
+msgstr ""
+
+msgid ""
+"Enable this option to abort an DDNS update if the HTTPS certificate "
+"validation fails."
+msgstr ""
+
+msgid ""
+"Enable this option only on systems without hardware real-time clock and "
+"default bootup time far in the past."
+msgstr ""
+
+msgid ""
+"This setting overrides the built-in paths and fallback locations and "
+"provides a way to specify the path to a trusted set of CA certificates, in "
+"PEM format, bundled into one file."
+msgstr ""
+
+msgid ""
+"Specify the User-Agent string to send to the DDNS provider on checkip and "
+"update requests."
+msgstr ""
+
+msgid ""
+"Set directory for persistent cache files, The cache files are used to keep "
+"track of which addresses have been successfully sent to their respective "
+"DDNS provider and when."
+msgstr ""
+
+msgid "Initial startup delay. Default is no delay."
+msgstr ""
+
+msgid "no delay"
+msgstr ""
+
+msgid "Set log level"
+msgstr ""
+
+msgid "Errors"
+msgstr ""
+
+msgid "Notice"
+msgstr ""
+
+msgid "These parameters are appended to the inadyn.conf file."
+msgstr ""
+
+msgid "Verify Address"
+msgstr ""
+
+msgid "Fake Address"
+msgstr ""
+
+msgid "Allow IPv6"
+msgstr ""
+
+msgid "Network Interface"
+msgstr ""
+
+msgid "Iterations"
+msgstr ""
+
+msgid "Check Interval"
+msgstr ""
+
+msgid "Force Update Interval"
+msgstr ""
+
+msgid "Secure SSL"
+msgstr ""
+
+msgid "Broken RTC"
+msgstr ""
+
+msgid "CA Trusted Certificates"
+msgstr ""
+
+msgid "Cache Directory"
+msgstr ""
+
+msgid "Startup Delay"
+msgstr ""
+
+msgid ""
+"Enter the path of the home directory for databases and configuration files."
+msgstr ""
+
+msgid "The server will be started with the minimum required parameters."
+msgstr ""
+
+msgid "In this directory, the configuration file 'my.cnf' will be created."
+msgstr ""
+
+msgid "Please read the documentation"
+msgstr ""
+
+msgid "These parameters will be added to my.cnf"
+msgstr ""
+
+msgid ""
+"The cookie-based auth_type uses AES algorithm to encrypt the password. Enter "
+"a random passphrase of your choice. It will be used internally by the AES "
+"algorithm - you won't be prompted for this passphrase. The secret should be "
+"at least 32 or more characters long"
+msgstr ""
+
+msgid "Model Name"
+msgstr ""
+
+msgid "Model Extra"
+msgstr ""
+
+msgid "Driver List"
+msgstr ""
+
+msgid "UPS Driver List"
+msgstr ""
+
+msgid "Enable AFP"
+msgstr ""
+
+msgid "Create Mask"
+msgstr ""
+
+msgid "Force Group"
+msgstr ""
+
+msgid "Force User"
+msgstr ""
+
+msgid "Shadow Copy Format"
+msgstr ""
+
+msgid "VFS fruit:encoding"
+msgstr ""
+
+msgid "VFS fruit:locking"
+msgstr ""
+
+msgid "VFS fruit:metadata"
+msgstr ""
+
+msgid "VFS fruit:resource"
+msgstr ""
+
+msgid "VFS fruit:time machine"
+msgstr ""
+
+msgid "ZFS ACL"
+msgstr ""
+
+msgid "Inherit ACL"
+msgstr ""
+
+msgid "Alternate Data Streams"
+msgstr ""
+
+msgid "NTFS ACLs"
+msgstr ""
+
+msgid "Shadow Copy"
+msgstr ""
+
+msgid "Browseable"
+msgstr ""
+
+msgid "Guest Only"
+msgstr ""
+
+msgid "Inherit Permissions"
+msgstr ""
+
+msgid "Recycle Bin"
+msgstr ""
+
+msgid "Hide Dot Files"
+msgstr ""
+
+msgid "Add Samba Share"
+msgstr ""
+
+msgid "Edit Samba Share"
+msgstr ""
+
+msgid "Samba Share is marked for deletion"
+msgstr ""
+
+msgid "Samba Share is locked"
+msgstr ""
+
+msgid "Samba Share is unlocked"
+msgstr ""
+
+msgid "Delete Selected Samba Shares"
+msgstr ""
+
+msgid "Disable Selected Samba Shares"
+msgstr ""
+
+msgid "Enable Selected Samba Shares"
+msgstr ""
+
+msgid "Toggle Selected Samba Shares"
+msgstr ""
+
+msgid "Do you want to delete selected Samba shares?"
+msgstr ""
+
+msgid "Do you want to disable selected Samba shares?"
+msgstr ""
+
+msgid "Do you want to enable selected Samba shares?"
+msgstr ""
+
+msgid "Do you want to toggle selected Samba shares?"
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "no"
+msgstr ""
+
+#, php-format
+msgid "These parameters are added to the [Share] section of %s."
+msgstr ""
+
+msgid "Use this option to override the file creation mask (0666 by default)."
+msgstr ""
+
+msgid ""
+"Use this option to override the directory creation mask (0777 by default)."
+msgstr ""
+
+msgid ""
+"This specifies a UNIX group name that will be assigned as the default "
+"primary group for all users connecting to this service. This is useful for "
+"sharing files by ensuring that all access to files on service will use the "
+"named group for their permissions checking."
+msgstr ""
+
+msgid ""
+"This specifies a UNIX user name that will be assigned as the default user "
+"for all users connecting to this service. This is useful for sharing files. "
+"You should also use it carefully as using it incorrectly can cause security "
+"problems."
+msgstr ""
+
+#, php-format
+msgid ""
+"The custom format of the snapshot for shadow copy service can be specified. "
+"The default format is %s used for ZFS auto snapshot."
+msgstr ""
+
+msgid ""
+"Controls how the set of illegal NTFS ASCII character are stored in the "
+"filesystem, commonly used by OS X clients."
+msgstr ""
+
+msgid "Native - store characters with their native ASCII value."
+msgstr ""
+
+msgid ""
+"Private (default) - store characters as encoded by the OS X client: mapped "
+"to the Unicode private range."
+msgstr ""
+
+msgid "Netatalk - use cross protocol locking with Netatalk."
+msgstr ""
+
+msgid "None (default) - no cross protocol locking."
+msgstr ""
+
+msgid "Controls where the OS X metadata stream is stored."
+msgstr ""
+
+msgid "Netatalk (default) - use Netatalk compatible xattr."
+msgstr ""
+
+msgid "Stream - pass the stream on to the next module in the VFS stack."
+msgstr ""
+
+msgid "Controls where the OS X resource fork is stored."
+msgstr ""
+
+msgid ""
+"File (default) - use a ._ AppleDouble file compatible with OS X and Netatalk."
+msgstr ""
+
+msgid "Extended Attributes - use a xattr."
+msgstr ""
+
+msgid ""
+"Stream (experimental) - pass the stream on to the next module in the VFS "
+"stack."
+msgstr ""
+
+msgid ""
+"Controls if Time Machine support via the FULLSYNC volume capability is "
+"advertised to clients."
+msgstr ""
+
+msgid "Yes - Enables Time Machine support for this share."
+msgstr ""
+
+msgid "No (default) - Disables advertising Time Machine support."
+msgstr ""
+
+msgid "Enable ZFS ACL."
+msgstr ""
+
+msgid "This will provide ZFS ACL support. (ZFS only)."
+msgstr ""
+
+msgid "Enable ACL inheritance."
+msgstr ""
+
+msgid "Store alternate data streams in Extended Attributes."
+msgstr ""
+
+msgid "Store NTFS ACLs in Extended Attributes."
+msgstr ""
+
+msgid "This will provide NTFS ACLs without ZFS ACL support such as UFS."
+msgstr ""
+
+msgid ""
+"This option is a comma, space, or tab delimited set of hosts which are "
+"permitted to access this share. You can specify the hosts by name or IP "
+"number. Leave this field empty to use default settings."
+msgstr ""
+
+msgid ""
+"This option is a comma, space, or tab delimited set of host which are NOT "
+"permitted to access this share. Where the lists conflict, the allow list "
+"takes precedence. In the event that it is necessary to deny all by default, "
+"use the keyword ALL (or the netmask 0.0.0.0/0) and then explicitly specify "
+"to the hosts allow parameter those hosts that should be permitted access. "
+"Leave this field empty to use default settings."
+msgstr ""
+
+msgid "Enable shadow copy."
+msgstr ""
+
+msgid "This will provide shadow copy created by auto snapshot. (ZFS only)."
+msgstr ""
+
+msgid "Set read only."
+msgstr ""
+
+msgid ""
+"If this parameter is set, then users may not create or modify files in the "
+"share."
+msgstr ""
+
+msgid "Set browseable."
+msgstr ""
+
+msgid ""
+"This controls whether this share is seen in the list of available shares in "
+"a net view and in the browse list."
+msgstr ""
+
+msgid "Permit guest connections only."
+msgstr ""
+
+msgid "Enable permission inheritance."
+msgstr ""
+
+msgid ""
+"The permissions on new files and directories are normally governed by create "
+"mask and directory mask but the inherit permissions parameter overrides "
+"this. This can be particularly useful on systems with many users to allow a "
+"single share to be used flexibly by each user."
+msgstr ""
+
+msgid "Enable recycle bin."
+msgstr ""
+
+msgid "This will create a recycle bin on the share."
+msgstr ""
+
+msgid ""
+"This parameter controls whether files starting with a dot appear as hidden "
+"files."
+msgstr ""
+
+msgid "Enter the name of the share"
+msgstr ""
+
+msgid "Must not be empty."
+msgstr ""
+
+msgid "Enter comment for the share"
+msgstr ""
+
+msgid "Enter the location of the share"
+msgstr ""
+
+msgid "Workgroup"
+msgstr ""
+
+msgid "DOS Charset"
+msgstr ""
+
+msgid "Unix Charset"
+msgstr ""
+
+msgid "Local Master Browser"
+msgstr ""
+
+msgid "Time Server"
+msgstr ""
+
+msgid "Trusted Domains"
+msgstr ""
+
+msgid "Guest Account"
+msgstr ""
+
+msgid "Map to Guest"
+msgstr ""
+
+msgid "Send Buffer"
+msgstr ""
+
+msgid "Receive Buffer"
+msgstr ""
+
+msgid "Large Read/Write"
+msgstr ""
+
+msgid "EA Support"
+msgstr ""
+
+msgid "Store DOS Attributes"
+msgstr ""
+
+msgid "Mapping DOS Attributes"
+msgstr ""
+
+msgid "Asynchronous I/O"
+msgstr ""
+
+msgid "AIO Read Size"
+msgstr ""
+
+msgid "AIO Write Size"
+msgstr ""
+
+msgid "Server Max. Protocol"
+msgstr ""
+
+msgid "Server Min. Protocol"
+msgstr ""
+
+msgid "Client Max. Protocol"
+msgstr ""
+
+msgid "Client Min. Protocol"
+msgstr ""
+
+msgid "Server Signing"
+msgstr ""
+
+msgid "Server SMB Encryption"
+msgstr ""
+
+msgid "Client SMB Encryption"
+msgstr ""
+
+msgid ""
+"This option affects how clients respond to Samba and is one of the most "
+"important settings in the smb.conf file."
+msgstr ""
+
+msgid "Local User"
+msgstr ""
+
+msgid "SMB3"
+msgstr ""
+
+msgid "SMB3 (Windows 10)"
+msgstr ""
+
+msgid "SMB3 (Windows 8.1)"
+msgstr ""
+
+msgid "SMB3 (Windows 8)"
+msgstr ""
+
+msgid "SMB2"
+msgstr ""
+
+msgid "NT1 (CIFS)"
+msgstr ""
+
+msgid ""
+"Normally this option should not be set as the automatic negotiation phase in "
+"the SMB protocol takes care of choosing the appropriate protocol."
+msgstr ""
+
+msgid ""
+"This parameter sets the highest protocol level that will be supported by the "
+"server."
+msgstr ""
+
+msgid ""
+"This setting controls the minimum protocol version that the server will "
+"allow the client to use."
+msgstr ""
+
+msgid ""
+"This parameter sets the highest protocol level that will be supported by the "
+"client."
+msgstr ""
+
+msgid ""
+"This setting controls the minimum protocol version that the client will "
+"attempt to use."
+msgstr ""
+
+msgid ""
+"This controls whether the client is allowed or required to use SMB1 and SMB2 "
+"signing."
+msgstr ""
+
+msgid "Mandatory"
+msgstr ""
+
+msgid ""
+"This parameter controls whether a remote client is allowed or required to "
+"use SMB encryption. (Effects for SMB3 and newer)."
+msgstr ""
+
+msgid "Desired"
+msgstr ""
+
+msgid "Required "
+msgstr ""
+
+msgid ""
+"This parameter controls whether a client should try or is required to use "
+"SMB encryption. (Effects for SMB3 and newer)."
+msgstr ""
+
+msgid "The NetBIOS name of this Samba server."
+msgstr ""
+
+msgid ""
+"The workgroup in which the server will appear when queried by Windows or SMB "
+"clients. (maximum 15 characters)."
+msgstr ""
+
+msgid "WORKGROUP"
+msgstr ""
+
+msgid "LAN Only"
+msgstr ""
+
+msgid "OPT Only"
+msgstr ""
+
+msgid "CARP only"
+msgstr ""
+
+msgid "Server description. This can usually be left blank."
+msgstr ""
+
+msgid ""
+"DOS SMB clients assume the server has the same charset as they do. This "
+"option specifies which charset Samba should talk to DOS clients."
+msgstr ""
+
+msgid "CP437 (Latin US)"
+msgstr ""
+
+msgid "CP850 (Latin 1)"
+msgstr ""
+
+msgid "CP852 (Latin 2)"
+msgstr ""
+
+msgid "CP866 (Cyrillic CIS 1)"
+msgstr ""
+
+msgid "CP932 (Japanese Shift-JIS)"
+msgstr ""
+
+msgid "CP936 (Simplified Chinese GBK)"
+msgstr ""
+
+msgid "CP949 (Korean)"
+msgstr ""
+
+msgid "CP950 (Traditional Chinese Big5)"
+msgstr ""
+
+msgid "CP1251 (Cyrillic)"
+msgstr ""
+
+msgid "CP1252 (Latin 1)"
+msgstr ""
+
+msgid "ASCII"
+msgstr ""
+
+msgid "Specifies the charset the unix machine Samba runs on uses."
+msgstr ""
+
+msgid ""
+"The value of the parameter allows the debug level (logging level) to be "
+"specified."
+msgstr ""
+
+msgid "Minimum"
+msgstr ""
+
+msgid "Full"
+msgstr ""
+
+msgid "Allow the server to try and become a local master browser."
+msgstr ""
+
+msgid "The server advertises itself as a time server to Windows clients."
+msgstr ""
+
+msgid "Allow trusted domains."
+msgstr ""
+
+msgid "If allowed, a user of the trusted domains can access the share."
+msgstr ""
+
+msgid ""
+"Use this option to override the username (\"ftp\" by default) which will be "
+"used for access to services which are specified as guest. Whatever "
+"privileges this user has will be available to any client connecting to the "
+"guest service. This user must exist in the password file, but does not "
+"require a valid login."
+msgstr ""
+
+msgid "Never - (Default)"
+msgstr ""
+
+msgid "Bad User - (Non Existing Users)"
+msgstr ""
+
+#, php-format
+msgid "Size of send buffer (%d by default)."
+msgstr ""
+
+#, php-format
+msgid "Size of receive buffer (%d by default)."
+msgstr ""
+
+msgid "Enable large read/write."
+msgstr ""
+
+msgid ""
+"Use the new 64k streaming read and write variant SMB requests introduced "
+"with Windows 2000."
+msgstr ""
+
+msgid "Enable extended attribute support."
+msgstr ""
+
+msgid ""
+"Allow clients to attempt to store OS/2 style extended attributes on a share."
+msgstr ""
+
+msgid "Enable store DOS attributes."
+msgstr ""
+
+msgid ""
+"If this parameter is set, Samba attempts to first read DOS attributes "
+"(SYSTEM, HIDDEN, ARCHIVE or READ-ONLY) from a filesystem extended attribute, "
+"before mapping DOS attributes to UNIX permission bits. When set, DOS "
+"attributes will be stored onto an extended attribute in the UNIX filesystem, "
+"associated with the file or directory."
+msgstr ""
+
+msgid "Enable mapping DOS attributes."
+msgstr ""
+
+msgid ""
+"Convert DOS attributes to UNIX execution bits when Store DOS attributes is "
+"disabled."
+msgstr ""
+
+msgid "Enable Asynchronous I/O."
+msgstr ""
+
+#, php-format
+msgid ""
+"Samba will read from file asynchronously when size of request is bigger than "
+"this value. (%d by default)."
+msgstr ""
+
+#, php-format
+msgid ""
+"Samba will write to file asynchronously when size of request is bigger than "
+"this value. (%d by default)."
+msgstr ""
+
+msgid "Port of the SSH service. Leave blank to use the default port."
+msgstr ""
+
+msgid "Enter a custom port number if you do not want to use default port 22."
+msgstr ""
+
+msgid "22"
+msgstr ""
+
+msgid ""
+"Invalid port number. The port number must be a value between 1 and 65535."
+msgstr ""
+
+msgid "Allow password authentication."
+msgstr ""
+
+msgid "Allow keyboard-interactive authentication."
+msgstr ""
+
+msgid "Allow public key authentication."
+msgstr ""
+
+msgid "Allow GSSAPI authentication."
+msgstr ""
+
+msgid "Allow root to login via ssh."
+msgstr ""
+
+msgid "Allow TCP forwarding."
+msgstr ""
+
+msgid "Enable compression after the user has authenticated successfully."
+msgstr ""
+
+msgid " No private key"
+msgstr ""
+
+msgid ""
+"Configures an external subsystem (e.g. file transfer daemon). Arguments "
+"should be a subsystem name and a command (with optional arguments) to "
+"execute upon subsystem request. Leave this field empty to use the default "
+"settings."
+msgstr ""
+
+msgid "Subsystem"
+msgstr ""
+
+msgid "Using defaults"
+msgstr ""
+
+msgid ""
+"Gives the verbosity level that is used when logging messages from sshd. "
+"Logging with a DEBUG level violates the privacy of users and is not "
+"recommended."
+msgstr ""
+
+msgid "QUIET - disable logging"
+msgstr ""
+
+msgid "FATAL - log fatal errors only"
+msgstr ""
+
+msgid "ERROR - log errors"
+msgstr ""
+
+msgid "INFO - log status messages"
+msgstr ""
+
+msgid "VERBOSE - log detailed information"
+msgstr ""
+
+msgid "DEBUG - log debugging information"
+msgstr ""
+
+msgid "DEBUG1 - same as DEBUG"
+msgstr ""
+
+msgid "DEBUG2 - log detailed debugging information"
+msgstr ""
+
+msgid "DEBUG3 - log all debugging information"
+msgstr ""
+
+msgid "These parameters are appended to /etc/ssh/sshd_config."
+msgstr ""
+
+msgid "Password Authentication"
+msgstr ""
+
+msgid "Keyboard-Interactive Authentication"
+msgstr ""
+
+msgid "Public Key Authentication"
+msgstr ""
+
+msgid "GSSAPI Authentication"
+msgstr ""
+
+msgid "Root Login"
+msgstr ""
+
+msgid "TCP Forwarding"
+msgstr ""
+
+msgid "Allow new files to be created."
+msgstr ""
+
+msgid "By default, only already existing files can be uploaded."
+msgstr ""
+
+msgid ""
+"The directory containing the files you want to publish. The remote host does "
+"not need to pass along the directory as part of the transfer."
+msgstr ""
+
+msgid "Enter a directory"
+msgstr ""
+
+msgid "Enter extra options"
+msgstr ""
+
+msgid ""
+"Specifies the maximum permitted block size. The permitted range for this "
+"parameter is from 512 to 65464."
+msgstr ""
+
+msgid "16384"
+msgstr ""
+
+msgid "Port of the TFTP service. Leave blank to use the default port."
+msgstr ""
+
+msgid "Enter a custom port number if you do not want to use default port 69."
+msgstr ""
+
+msgid "69"
+msgstr ""
+
+msgid ""
+"Determine the default timeout, in microseconds, before the first packet is "
+"retransmitted. The default is 1000000 (1 second)."
+msgstr ""
+
+msgid "1000000"
+msgstr ""
+
+msgid "Timeout must be a number between 10000 and 255000000."
+msgstr ""
+
+msgid ""
+"Sets the umask for newly created files. The default is 000 (anyone can read "
+"or write)."
+msgstr ""
+
+msgid "000"
+msgstr ""
+
+msgid "Specifies the username under which the TFTP service should run."
+msgstr ""
+
+msgid "Allow New Files"
+msgstr ""
+
+msgid "Max. Block Size"
+msgstr ""
+
+msgid "Umask"
+msgstr ""
+
+#, php-format
+msgid "Port to listen for incoming peer connections. The default port is %d."
+msgstr ""
+
+msgid "Storage location of configuration information."
+msgstr ""
+
+msgid "Storage location of partially downloaded files."
+msgstr ""
+
+msgid "Storage location of downloaded files."
+msgstr ""
+
+msgid "Folder to monitor for new .torrent files."
+msgstr ""
+
+msgid "Enable port forwarding via NAT-PMP or UPnP."
+msgstr ""
+
+msgid "Enable peer exchange (PEX)."
+msgstr ""
+
+msgid "Enable distributed hash table."
+msgstr ""
+
+msgid "Enable local peer discovery."
+msgstr ""
+
+msgid "Enable uTP for peer connections."
+msgstr ""
+
+msgid ""
+"The maximum upload bandwith in KB/s. Leave this field empty to allow "
+"unlimited upload bandwidth."
+msgstr ""
+
+msgid "KB/s"
+msgstr ""
+
+msgid "Unlimited"
+msgstr ""
+
+msgid ""
+"The maximum download bandwith in KB/s. Leave this field empty to allow "
+"unlimited download bandwidth."
+msgstr ""
+
+#, php-format
+msgid ""
+"Use this option to override the default permission modes for newly created "
+"files. (%s by default)."
+msgstr ""
+
+msgid "Fast"
+msgstr ""
+
+#, php-format
+msgid ""
+"Select preallocation mode for files. The default preallocation mode is "
+"\"%s\"."
+msgstr ""
+
+msgid "Prefer unencrypted connections"
+msgstr ""
+
+msgid "Prefer encrypted connections"
+msgstr ""
+
+msgid "Require encrypted connections"
+msgstr ""
+
+#, php-format
+msgid ""
+"The peer connection encryption mode. The default encryption mode is \"%s\""
+msgstr ""
+
+#, php-format
+msgid ""
+"Set verbosity of transmission messages. The default message level is \"%s\""
+msgstr ""
+
+msgid "Extra options to pass over RPC using transmission-remote."
+msgstr ""
+
+msgid "Extra options for transmission-remote"
+msgstr ""
+
+#, php-format
+msgid "Web interface port. The default port is %d."
+msgstr ""
+
+msgid "Require authentication."
+msgstr ""
+
+msgid "Username to log into the transmission web interface."
+msgstr ""
+
+msgid "Password for the transmission web interface."
+msgstr ""
+
+msgid "Enable DNS rebind protection"
+msgstr ""
+
+msgid "Disable DNS rebind protection"
+msgstr ""
+
+msgid "List of allowed domain names."
+msgstr ""
+
+msgid "Start/resume previously stopped torrents after service has started."
+msgstr ""
+
+msgid "Stop torrents before stopping service."
+msgstr ""
+
+msgid "Peer Port"
+msgstr ""
+
+msgid "Configuration Folder"
+msgstr ""
+
+msgid "Incomplete Folder"
+msgstr ""
+
+msgid "Download Folder"
+msgstr ""
+
+msgid "Watch Folder"
+msgstr ""
+
+msgid "Port Forwarding"
+msgstr ""
+
+msgid "Peer Exchange"
+msgstr ""
+
+msgid "Distributed Hash Table"
+msgstr ""
+
+msgid "Local Peer Discovery"
+msgstr ""
+
+msgid "uTP"
+msgstr ""
+
+msgid "User Mask"
+msgstr ""
+
+msgid "Preallocation"
+msgstr ""
+
+msgid "Message Level"
+msgstr ""
+
+msgid "DNS Rebind Protection"
+msgstr ""
+
+msgid "Domain Names"
+msgstr ""
+
+msgid "Start Torrents"
+msgstr ""
+
+msgid "Stop Torrents"
+msgstr ""
+
+msgid "Location where work files will be stored."
+msgstr ""
+
+msgid "Create work directory if it doesn't exist."
+msgstr ""
+
+msgid "Work Directory"
+msgstr ""
+
+msgid "Create Work Directory"
+msgstr ""
+
+msgid "WebDAV Name"
+msgstr ""
+
+msgid "Folder Pattern"
+msgstr ""
+
+msgid "Read-Only"
+msgstr ""
+
+msgid "Use Sqlite"
+msgstr ""
+
+msgid "Add WebDAV Record"
+msgstr ""
+
+msgid "Edit WebDAV Record"
+msgstr ""
+
+msgid "WebDAV record is marked for deletion"
+msgstr ""
+
+msgid "WebDAV record is locked"
+msgstr ""
+
+msgid "WebDAV record is unlocked"
+msgstr ""
+
+msgid "Delete Selected WebDAV Records"
+msgstr ""
+
+msgid "Disable Selected WebDAV Records"
+msgstr ""
+
+msgid "Enable Selected WebDAV Records"
+msgstr ""
+
+msgid "Toggle Selected WebDAV Records"
+msgstr ""
+
+msgid "Do you want to delete selected WebDAV records?"
+msgstr ""
+
+msgid "Do you want to disable selected WebDAV records?"
+msgstr ""
+
+msgid "Do you want to enable selected WebDAV records?"
+msgstr ""
+
+msgid "Do you want to toggle selected WebDAV records?"
+msgstr ""
+
+msgid "Name of the WebDAV Record."
+msgstr ""
+
+msgid ""
+"The WebDAV configuration is applied to all folders matching this pattern."
+msgstr ""
+
+msgid "Read-Only Access."
+msgstr ""
+
+msgid "Use Sqlite for lockings and properties."
+msgstr ""
+
+msgid "These parameters will be added to this WebDAV configuration."
+msgstr ""
+
+msgid "IP Address Family"
+msgstr ""
+
+msgid "NETBIOS Hostname"
+msgstr ""
+
+msgid "Preserve Case"
+msgstr ""
+
+msgid "Server Mode"
+msgstr ""
+
+msgid "Workgroup Name"
+msgstr ""
+
+msgid "Web Service Discovery"
+msgstr ""
+
+msgid "IPv4 only"
+msgstr ""
+
+msgid "IPv6 only"
+msgstr ""
+
+msgid "Set domain name"
+msgstr ""
+
+msgid "Autodetect"
+msgstr ""
+
+msgid ""
+"These options are appended to the command line parameters of the wsdd script."
+msgstr ""
+
+msgid "Override (NETBIOS) hostname to be used."
+msgstr ""
+
+msgid "Preserve case of the provided/detected hostname."
+msgstr ""
+
+msgid "Select between domain mode and workgroup mode."
+msgstr ""
+
+msgid "Set workgroup name"
+msgstr ""
+
+msgid "The name of the VLAN interface"
+msgstr ""
+
+msgid "vlan0"
+msgstr ""
+
+msgid "802.1Q VLAN tag (between 1 and 4094)."
+msgstr ""
+
+msgid "102"
+msgstr ""
+
+msgid ""
+"Priority code point (PCP) is an 3-bit field which refers to the IEEE 802.1p "
+"class of service and maps to the frame priority level."
+msgstr ""
+
+msgid "Best effort (default)"
+msgstr ""
+
+msgid "Background (lowest)"
+msgstr ""
+
+msgid "Excellent effort"
+msgstr ""
+
+msgid "Critical applications"
+msgstr ""
+
+msgid "Video < 100ms latency"
+msgstr ""
+
+msgid "Video < 10ms latency"
+msgstr ""
+
+msgid "Internetwork control"
+msgstr ""
+
+msgid "Network control (highest)"
+msgstr ""
+
+msgid "Set the VLAN encapsulation protocol."
+msgstr ""
+
+msgid "802.1Q (default)"
+msgstr ""
+
+msgid "802.1ad (QinQ)"
+msgstr ""
+
+msgid "Add VLAN"
+msgstr ""
+
+msgid "Edit VLAN"
+msgstr ""
+
+msgid "VLAN is marked for deletion"
+msgstr ""
+
+msgid "VLAN is locked"
+msgstr ""
+
+msgid "VLAN is unlocked"
+msgstr ""
+
+msgid "Delete Selected VLANs"
+msgstr ""
+
+msgid "Disable Selected VLANs"
+msgstr ""
+
+msgid "Enable Selected VLANs"
+msgstr ""
+
+msgid "Toggle Selected VLANs"
+msgstr ""
+
+msgid "Do you want to delete selected VLANs?"
+msgstr ""
+
+msgid "Do you want to disable selected VLANs?"
+msgstr ""
+
+msgid "Do you want to enable selected VLANs?"
+msgstr ""
+
+msgid "Do you want to toggle selected VLANs?"
+msgstr ""
+
+msgid "VLAN Interface"
+msgstr ""
+
+msgid "VLAN Tag"
+msgstr ""
+
+msgid "PCP"
+msgstr ""
+
+msgid "Encapsulation Protocol"
+msgstr ""
+
+msgid "Network Address"
+msgstr ""
+
+msgid "The value is invalid."
+msgstr ""
+
+msgid "Enable Setting"
+msgstr ""
+
+msgid "IPv4 Address"
+msgstr ""
+
+msgid "The UUID of the record."
+msgstr ""
+
+msgid "Enter Universally Unique Identifier"
+msgstr ""
+
+msgid "Universally Unique Identifier"
+msgstr ""
+
+msgid "Enter additional parameters"
+msgstr ""
+
+msgid "No additional parameters"
+msgstr ""
+
+msgid "Enter a description for your reference."
+msgstr ""
+
+msgid "Protect"
+msgstr ""
+
+msgid "Protect Setting"
+msgstr ""
+
+msgid "Delete Selected Records"
+msgstr ""
+
+msgid "Do you want to delete selected records?"
+msgstr ""
+
+msgid "Disable Selected Records"
+msgstr ""
+
+msgid "Do you want to disable selected records?"
+msgstr ""
+
+msgid "Enable Selected Records"
+msgstr ""
+
+msgid "Do you want to enable selected records?"
+msgstr ""
+
+msgid "Lock Selected Records"
+msgstr ""
+
+msgid "Do you want to lock selected records?"
+msgstr ""
+
+msgid "Toggle Selected Records"
+msgstr ""
+
+msgid "Do you want to toggle selected records?"
+msgstr ""
+
+msgid "Unlock Selected Records"
+msgstr ""
+
+msgid "Do you want to unlock selected records?"
+msgstr ""
+
+msgid "Add Record"
+msgstr ""
+
+msgid "Record is marked for deletion"
+msgstr ""
+
+msgid "Record Information"
+msgstr ""
+
+msgid "Record is protected"
+msgstr ""
+
+msgid "Record Maintenance"
+msgstr ""
+
+msgid "Edit Record"
+msgstr ""
+
+msgid "Record is unlocked"
+msgstr ""
+
+msgid "The identifier reported as unknown by smartctl, including brackets."
+msgstr ""
+
+msgid "Enter Identifier"
+msgstr ""
+
+msgid "Enter smartctl pass-through type."
+msgstr ""
+
+msgid "Dataset Name"
+msgstr ""
+
+msgid ""
+"File System - can be mounted within the standard system namespace and "
+"behaves like other file systems."
+msgstr ""
+
+msgid "Volume - A logical volume. Can be exported as a raw or block device."
+msgstr ""
+
+msgid ""
+"Snapshot - A read-only version of a file system or volume at a given point "
+"in time."
+msgstr ""
+
+msgid "Bookmark - Creates a bookmark of a given snapshot."
+msgstr ""
+
+msgid "Dataset Type"
+msgstr ""
+
+msgid "Pool Name"
+msgstr ""
+
+msgid "Clones"
+msgstr ""
+
+msgid "Compression Ratio"
+msgstr ""
+
+msgid "Defer Destroy"
+msgstr ""
+
+msgid "Encryption Root"
+msgstr ""
+
+msgid "Filesystem Count"
+msgstr ""
+
+msgid "GUID"
+msgstr ""
+
+msgid "Key Status"
+msgstr ""
+
+msgid "Logical Referenced"
+msgstr ""
+
+msgid "Logical Used"
+msgstr ""
+
+msgid "Mounted"
+msgstr ""
+
+msgid "Obj Set ID"
+msgstr ""
+
+msgid "Receive Resume Token"
+msgstr ""
+
+msgid "Redact Snaps"
+msgstr ""
+
+msgid "Refcompressratio"
+msgstr ""
+
+msgid "Referenced"
+msgstr ""
+
+msgid "Snapshot Count"
+msgstr ""
+
+msgid "Used by Children"
+msgstr ""
+
+msgid "Used by Dataset"
+msgstr ""
+
+msgid "Used by Refreservation"
+msgstr ""
+
+msgid "Used by Snapshots"
+msgstr ""
+
+msgid "Userrefs"
+msgstr ""
+
+msgid "Written"
+msgstr ""
+
+msgid "Normalization"
+msgstr ""
+
+msgid "UTF-8 File Names"
+msgstr ""
+
+msgid "ACL Type"
+msgstr ""
+
+msgid "Access Time"
+msgstr ""
+
+msgid "Can Mount"
+msgstr ""
+
+msgid "Checksum"
+msgstr ""
+
+msgid "GZIP Compression Level"
+msgstr ""
+
+msgid "Zstandard Compression Level"
+msgstr ""
+
+msgid "Fast Zstandard Compression Level"
+msgstr ""
+
+msgid "Copies"
+msgstr ""
+
+msgid "Dedup Method"
+msgstr ""
+
+msgid "Dnode Size"
+msgstr ""
+
+msgid "Execute Processes"
+msgstr ""
+
+msgid "Filesystem Limit"
+msgstr ""
+
+msgid "Jailed"
+msgstr ""
+
+msgid "Key Format"
+msgstr ""
+
+msgid "Key Location"
+msgstr ""
+
+msgid "Logbias"
+msgstr ""
+
+msgid "Mountpoint Type"
+msgstr ""
+
+msgid "Non-blocking Mandatory Locks"
+msgstr ""
+
+msgid "Overlay Mount"
+msgstr ""
+
+msgid "PBKDF2 Iterations"
+msgstr ""
+
+msgid "Primary Cache"
+msgstr ""
+
+msgid "Record Size"
+msgstr ""
+
+msgid "Redundant Metadata"
+msgstr ""
+
+msgid "Refquota"
+msgstr ""
+
+msgid "Refquota Type"
+msgstr ""
+
+msgid "Refreservation"
+msgstr ""
+
+msgid "Refreservation Type"
+msgstr ""
+
+msgid "Relatime"
+msgstr ""
+
+msgid "Reservation Type"
+msgstr ""
+
+msgid "Secondary Cache"
+msgstr ""
+
+msgid "Setuid"
+msgstr ""
+
+msgid "Share NFS Options"
+msgstr ""
+
+msgid "Share NFS Type"
+msgstr ""
+
+msgid "Share SMB Options"
+msgstr ""
+
+msgid "Share SMB Type"
+msgstr ""
+
+msgid "Snapshot Device Visibility"
+msgstr ""
+
+msgid "Snapshot Folder Visibility"
+msgstr ""
+
+msgid "Snapshot Limit"
+msgstr ""
+
+msgid "Threshold Small Block Size"
+msgstr ""
+
+msgid "Synchronous Requests Behaviour"
+msgstr ""
+
+msgid "Volume Mode"
+msgstr ""
+
+msgid "Volume Size"
+msgstr ""
+
+msgid "Virus Scan"
+msgstr ""
+
+msgid "Add Filesystem"
+msgstr ""
+
+msgid "Edit Filesystem"
+msgstr ""
+
+msgid "Filesystem is marked for deletion"
+msgstr ""
+
+msgid "Filesystem is locked"
+msgstr ""
+
+msgid "Filesystem is unlocked"
+msgstr ""
+
+msgid "Delete Selected Filesystems"
+msgstr ""
+
+msgid "Do you want to delete selected filesystems?"
+msgstr ""
+
+msgid "Disable Selected Schedules"
+msgstr ""
+
+msgid "Do you want to disable selected filesystems?"
+msgstr ""
+
+msgid "Enable Selected Schedules"
+msgstr ""
+
+msgid "Do you want to enable selected filesystems?"
+msgstr ""
+
+msgid "Toggle Selected Schedules"
+msgstr ""
+
+msgid "Do you want to toggle selected filesystems?"
+msgstr ""
+
+msgid "Filesystem Name"
+msgstr ""
+
+msgid "unknown"
 msgstr ""
 
 msgid "The name of the filesystem."
@@ -9266,9 +13151,6 @@ msgid "Enter filesystem name"
 msgstr ""
 
 msgid "Controls the type of the ZFS dataset."
-msgstr ""
-
-msgid "Pool Name"
 msgstr ""
 
 msgid ""
@@ -9786,290 +13668,290 @@ msgstr ""
 msgid "No ZFS filesystem information available."
 msgstr ""
 
-msgid "Add Filesystem"
-msgstr ""
-
-msgid "Edit Filesystem"
-msgstr ""
-
-msgid "Filesystem is marked for deletion"
-msgstr ""
-
-msgid "Filesystem is locked"
-msgstr ""
-
-msgid "Filesystem is unlocked"
-msgstr ""
-
-msgid "Delete Selected Filesystems"
-msgstr ""
-
-msgid "Do you want to delete selected filesystems?"
-msgstr ""
-
-msgid "Disable Selected Schedules"
-msgstr ""
-
-msgid "Do you want to disable selected filesystems?"
-msgstr ""
-
-msgid "Enable Selected Schedules"
-msgstr ""
-
-msgid "Do you want to enable selected filesystems?"
-msgstr ""
-
-msgid "Toggle Selected Schedules"
-msgstr ""
-
-msgid "Do you want to toggle selected filesystems?"
-msgstr ""
-
-msgid "Filesystem Name"
-msgstr ""
-
-msgid "unknown"
-msgstr ""
-
 msgid "Filesystems"
 msgstr ""
 
-msgid "Dataset Name"
+msgid "Daily"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Custom Setting"
+msgstr ""
+
+msgid "Weekdays"
+msgstr ""
+
+msgid "All Minutes"
+msgstr ""
+
+msgid "All Hours"
+msgstr ""
+
+msgid "All Days"
+msgstr ""
+
+msgid "All Months"
+msgstr ""
+
+msgid "All Weekdays"
+msgstr ""
+
+msgid "Scrub"
+msgstr ""
+
+msgid "Create Snapshot"
+msgstr ""
+
+msgid "Destroy Snapshot"
+msgstr ""
+
+msgid "Replicate Snapshot"
+msgstr ""
+
+msgid "Scrub Pool"
+msgstr ""
+
+msgid "Add Schedule"
+msgstr ""
+
+msgid "Edit Schedule"
+msgstr ""
+
+msgid "Schedule is marked for deletion"
+msgstr ""
+
+msgid "Schedule is locked"
+msgstr ""
+
+msgid "Schedule is unlocked"
+msgstr ""
+
+msgid "Delete Selected Schedules"
+msgstr ""
+
+msgid "Do you want to delete selected schedules?"
+msgstr ""
+
+msgid "Do you want to disable selected schedules?"
+msgstr ""
+
+msgid "Do you want to enable selected schedules?"
+msgstr ""
+
+msgid "Do you want to toggle selected schedules?"
+msgstr ""
+
+msgid "Invalid"
+msgstr ""
+
+msgid "Select pool."
 msgstr ""
 
 msgid ""
-"File System - can be mounted within the standard system namespace and "
-"behaves like other file systems."
+"Commands are executed by the scheduler when the minute, hour, and month of "
+"year fields match the current time, and when at least one of the two day "
+"fields (day of month, or day of week) matches the current time."
 msgstr ""
 
-msgid "Volume - A logical volume. Can be exported as a raw or block device."
+msgid "Presets"
+msgstr ""
+
+msgid "Hourly"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Select Pool, Filesystem or Volume"
+msgstr ""
+
+msgid "Recursively create snapshots of all descendent datasets."
+msgstr ""
+
+msgid "Recursively destroy snapshots of all descendent datasets."
 msgstr ""
 
 msgid ""
-"Snapshot - A read-only version of a file system or volume at a given point "
-"in time."
+"The newest snapshots of the dataset which are never destroyed, however old "
+"they are. Enter 0 to destroy by lifetime only."
 msgstr ""
 
-msgid "Bookmark - Creates a bookmark of a given snapshot."
+msgid "Lifetime Value"
 msgstr ""
 
-msgid "Dataset Type"
+msgid "Lifetime Units"
 msgstr ""
 
-msgid "Clones"
+msgid "Snapshots to keep"
 msgstr ""
 
-msgid "Compression Ratio"
+msgid "Lifetime"
 msgstr ""
 
-msgid "Defer Destroy"
+msgid "Second(s)"
 msgstr ""
 
-msgid "Encryption Root"
+msgid "Minute(s)"
 msgstr ""
 
-msgid "Filesystem Count"
+msgid "Hour(s)"
 msgstr ""
 
-msgid "GUID"
+msgid "Day(s)"
 msgstr ""
 
-msgid "Key Status"
+msgid "Week(s)"
 msgstr ""
 
-msgid "Logical Referenced"
+msgid "Month(s)"
 msgstr ""
 
-msgid "Logical Used"
+msgid "Year(s)"
 msgstr ""
 
-msgid "Mounted"
+msgid "Destroy"
 msgstr ""
 
-msgid "Obj Set ID"
+msgid "Copy To"
 msgstr ""
 
-msgid "Receive Resume Token"
+msgid "This NAS"
 msgstr ""
 
-msgid "Redact Snaps"
+msgid "Another NAS (SSH)"
 msgstr ""
 
-msgid "Refcompressratio"
+msgid ""
+"Where the copy is kept. The form only shows the settings of the selected "
+"destination."
 msgstr ""
 
-msgid "Referenced"
+msgid ""
+"Dataset of this NAS that receives the copy. The copy is created below it "
+"with the name of the source and is kept read-only."
 msgstr ""
 
-msgid "Snapshot Count"
+msgid "Name or IP address of the destination NAS."
 msgstr ""
 
-msgid "Used by Children"
+msgid ""
+"SSH user on the destination NAS. It needs permission to receive ZFS datasets."
 msgstr ""
 
-msgid "Used by Dataset"
+msgid "SSH port of the destination NAS."
 msgstr ""
 
-msgid "Used by Refreservation"
+msgid ""
+"Number of the newest snapshots of this task to keep on the destination. "
+"Older ones are deleted after each successful replication, unless the daily, "
+"weekly or monthly rule keeps them. The newest one is always kept. With all "
+"four numbers at 0 nothing is deleted."
 msgstr ""
 
-msgid "Used by Snapshots"
+msgid ""
+"Keep the last snapshot of each of this many days (UTC) on the destination."
 msgstr ""
 
-msgid "Userrefs"
+msgid ""
+"Keep the last snapshot of each of this many weeks on the destination. A week "
+"starts on Monday."
 msgstr ""
 
-msgid "Written"
+msgid ""
+"Keep the last snapshot of each of this many months on the destination."
 msgstr ""
 
-msgid "Normalization"
+msgid ""
+"Descendent datasets which are not replicated, relative to the source and "
+"separated by commas. Only used when Recursive is enabled."
 msgstr ""
 
-msgid "UTF-8 File Names"
+msgid ""
+"Maximum transfer rate in KiB per second, 0 for no limit. It requires mbuffer."
 msgstr ""
 
-msgid "ACL Type"
+msgid ""
+"Existing dataset on the destination NAS. The copy is created below it with "
+"the name of the source."
 msgstr ""
 
-msgid "Access Time"
+msgid ""
+"Public host key of the destination NAS. Leave empty to fetch it when saving, "
+"then compare the fingerprint. Clear it if the destination gets a new key."
 msgstr ""
 
-msgid "Can Mount"
+msgid "Replicate all descendent datasets."
 msgstr ""
 
-msgid "Checksum"
+msgid "Remote Host"
 msgstr ""
 
-msgid "GZIP Compression Level"
+msgid "Remote User"
 msgstr ""
 
-msgid "Zstandard Compression Level"
+msgid "Remote Port"
 msgstr ""
 
-msgid "Fast Zstandard Compression Level"
+msgid "Daily snapshots to keep"
 msgstr ""
 
-msgid "Copies"
+msgid "Weekly snapshots to keep"
 msgstr ""
 
-msgid "Dedup Method"
+msgid "Monthly snapshots to keep"
 msgstr ""
 
-msgid "Dnode Size"
+msgid "Excluded Datasets"
 msgstr ""
 
-msgid "Execute Processes"
+msgid "Speed Limit"
 msgstr ""
 
-msgid "Filesystem Limit"
+msgid "Remote Destination"
 msgstr ""
 
-msgid "Jailed"
+msgid "Remote Host Key"
 msgstr ""
 
-msgid "Key Format"
+msgid "Replicate"
 msgstr ""
 
-msgid "Key Location"
+msgid "Never"
 msgstr ""
 
-msgid "Logbias"
+msgid "Running since"
 msgstr ""
 
-msgid "Mountpoint Type"
+msgid "Interrupted"
 msgstr ""
 
-msgid "Non-blocking Mandatory Locks"
+msgid "Last run"
 msgstr ""
 
-msgid "Overlay Mount"
+msgid "Run now"
 msgstr ""
 
-msgid "PBKDF2 Iterations"
+msgid "Test connection"
 msgstr ""
 
-msgid "Primary Cache"
+msgid "Do you want to run the selected tasks now?"
 msgstr ""
 
-msgid "Record Size"
+#, php-format
+msgid ""
+"The replication of %s has been started, reload the page to see how it ends."
 msgstr ""
 
-msgid "Redundant Metadata"
-msgstr ""
-
-msgid "Refquota"
-msgstr ""
-
-msgid "Refquota Type"
-msgstr ""
-
-msgid "Refreservation"
-msgstr ""
-
-msgid "Refreservation Type"
-msgstr ""
-
-msgid "Relatime"
-msgstr ""
-
-msgid "Reservation Type"
-msgstr ""
-
-msgid "Secondary Cache"
-msgstr ""
-
-msgid "Setuid"
-msgstr ""
-
-msgid "Share NFS Options"
-msgstr ""
-
-msgid "Share NFS Type"
-msgstr ""
-
-msgid "Share SMB Options"
-msgstr ""
-
-msgid "Share SMB Type"
-msgstr ""
-
-msgid "Snapshot Device Visibility"
-msgstr ""
-
-msgid "Snapshot Folder Visibility"
-msgstr ""
-
-msgid "Snapshot Limit"
-msgstr ""
-
-msgid "Threshold Small Block Size"
-msgstr ""
-
-msgid "Synchronous Requests Behaviour"
-msgstr ""
-
-msgid "Volume Mode"
-msgstr ""
-
-msgid "Volume Size"
-msgstr ""
-
-msgid "Virus Scan"
-msgstr ""
-
-msgid "Show Used/Avail"
-msgstr ""
-
-msgid "On-Disk Configuration"
-msgstr ""
-
-msgid "Capacity Warning Threshold"
-msgstr ""
-
-msgid "Capacity Critical Threshold"
-msgstr ""
-
-msgid "Extended Destroy"
+#, php-format
+msgid "The replication of %s is already running."
 msgstr ""
 
 msgid ""
@@ -10124,157 +14006,529 @@ msgid ""
 "(datasets, snapshots and clones)."
 msgstr ""
 
-msgid "Lifetime"
+msgid "Show Used/Avail"
 msgstr ""
 
-msgid "Second(s)"
+msgid "On-Disk Configuration"
 msgstr ""
 
-msgid "Minute(s)"
+msgid "Capacity Warning Threshold"
 msgstr ""
 
-msgid "Hour(s)"
+msgid "Capacity Critical Threshold"
 msgstr ""
 
-msgid "Day(s)"
-msgstr ""
-
-msgid "Week(s)"
-msgstr ""
-
-msgid "Month(s)"
-msgstr ""
-
-msgid "Year(s)"
-msgstr ""
-
-msgid "Hourly"
-msgstr ""
-
-msgid "Daily"
-msgstr ""
-
-msgid "Weekly"
-msgstr ""
-
-msgid "Monthly"
-msgstr ""
-
-msgid "Yearly"
-msgstr ""
-
-msgid "Custom Setting"
-msgstr ""
-
-msgid "Schedule"
-msgstr ""
-
-msgid "Weekdays"
-msgstr ""
-
-msgid "All Minutes"
-msgstr ""
-
-msgid "All Hours"
-msgstr ""
-
-msgid "All Days"
-msgstr ""
-
-msgid "All Months"
-msgstr ""
-
-msgid "All Weekdays"
-msgstr ""
-
-msgid "Select Pool, Filesystem or Volume"
-msgstr ""
-
-msgid "Recursively destroy snapshots of all descendent datasets."
-msgstr ""
-
-msgid "Lifetime Value"
-msgstr ""
-
-msgid "Lifetime Units"
-msgstr ""
-
-msgid ""
-"Commands are executed by the scheduler when the minute, hour, and month of "
-"year fields match the current time, and when at least one of the two day "
-"fields (day of month, or day of week) matches the current time."
-msgstr ""
-
-msgid "Presets"
-msgstr ""
-
-msgid "Add Schedule"
-msgstr ""
-
-msgid "Edit Schedule"
-msgstr ""
-
-msgid "Schedule is marked for deletion"
-msgstr ""
-
-msgid "Schedule is locked"
-msgstr ""
-
-msgid "Schedule is unlocked"
-msgstr ""
-
-msgid "Delete Selected Schedules"
-msgstr ""
-
-msgid "Do you want to delete selected schedules?"
-msgstr ""
-
-msgid "Do you want to disable selected schedules?"
-msgstr ""
-
-msgid "Do you want to enable selected schedules?"
-msgstr ""
-
-msgid "Do you want to toggle selected schedules?"
-msgstr ""
-
-msgid "Invalid"
-msgstr ""
-
-msgid "Destroy"
-msgstr ""
-
-msgid "Create Snapshot"
-msgstr ""
-
-msgid "Destroy Snapshot"
-msgstr ""
-
-msgid "Scrub Pool"
-msgstr ""
-
-msgid "Recursively create snapshots of all descendent datasets."
-msgstr ""
-
-msgid "Scrub"
-msgstr ""
-
-msgid "Select pool."
-msgstr ""
-
-msgid "No ZFS zpool information available."
+msgid "Extended Destroy"
 msgstr ""
 
 msgid "No ZFS volume information available."
 msgstr ""
 
-msgid "The identifier reported as unknown by smartctl, including brackets."
+msgid "No ZFS zpool information available."
 msgstr ""
 
-msgid "Enter Identifier"
+msgid "You are not allowed to use this function."
 msgstr ""
 
-msgid "Enter smartctl pass-through type."
+msgid "This file doesn't exist."
+msgstr ""
+
+msgid "You are not allowed to access this file."
+msgstr ""
+
+msgid "Permission-change failed."
+msgstr ""
+
+msgid "Getting permissions failed."
+msgstr ""
+
+msgid "Change permissions"
+msgstr ""
+
+msgid "Public"
+msgstr ""
+
+msgid "Copy item(s)"
+msgstr ""
+
+msgid "Move item(s)"
+msgstr ""
+
+#, php-format
+msgid "Copy from /%s to /%s "
+msgstr ""
+
+#, php-format
+msgid "Move from /%s to /%s "
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "The target directory doesn't exist."
+msgstr ""
+
+msgid "You are not allowed to access the target directory."
+msgstr ""
+
+msgid "The target directory may not be above the home directory."
+msgstr ""
+
+msgid "You must supply a name."
+msgstr ""
+
+msgid "This item doesn't exist."
+msgstr ""
+
+msgid "You are not allowed to access this item."
+msgstr ""
+
+msgid "The target item already exists."
+msgstr ""
+
+msgid "Copying failed."
+msgstr ""
+
+msgid "Moving failed."
+msgstr ""
+
+msgid "Deleting failed."
+msgstr ""
+
+msgid "You haven't selected any item(s)."
+msgstr ""
+
+msgid "File saving failed."
+msgstr ""
+
+msgid "This item already exists."
+msgstr ""
+
+msgid "File opening failed."
+msgstr ""
+
+msgid "Edit file"
+msgstr ""
+
+msgid "Wrap text:"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Unable to open source directory."
+msgstr ""
+
+msgid "Unable to open directory."
+msgstr ""
+
+msgid "Unable to read directory."
+msgstr ""
+
+msgid "CHANGE PERMISSIONS"
+msgstr ""
+
+msgid "You are not allowed to access this directory."
+msgstr ""
+
+msgid "UP"
+msgstr ""
+
+msgid "HOME"
+msgstr ""
+
+msgid "RELOAD"
+msgstr ""
+
+msgid "SEARCH"
+msgstr ""
+
+msgid "Permissions"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Item(s)"
+msgstr ""
+
+msgid "COPY"
+msgstr ""
+
+msgid "MOVE"
+msgstr ""
+
+msgid "DELETE"
+msgstr ""
+
+msgid "EDIT"
+msgstr ""
+
+msgid "UNZIP"
+msgstr ""
+
+msgid "DOWNLOAD"
+msgstr ""
+
+msgid "Executable File"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "Text File"
+msgstr ""
+
+msgid "PHP Script"
+msgstr ""
+
+msgid "SQL File"
+msgstr ""
+
+msgid "PERL Script"
+msgstr ""
+
+msgid "HTML Page"
+msgstr ""
+
+msgid "XML File"
+msgstr ""
+
+msgid "Javascript File"
+msgstr ""
+
+msgid "CSS File"
+msgstr ""
+
+msgid "CGI Script"
+msgstr ""
+
+msgid "Python Script"
+msgstr ""
+
+msgid "Shell Script"
+msgstr ""
+
+msgid "C File"
+msgstr ""
+
+msgid "C++ Source File"
+msgstr ""
+
+msgid "C++ Header File"
+msgstr ""
+
+msgid "Java Source File"
+msgstr ""
+
+msgid "Java Class File"
+msgstr ""
+
+msgid "Pascal File"
+msgstr ""
+
+msgid "GIF Image"
+msgstr ""
+
+msgid "JPG Image"
+msgstr ""
+
+msgid "BMP Image"
+msgstr ""
+
+msgid "PNG Image"
+msgstr ""
+
+msgid "TIF Image"
+msgstr ""
+
+msgid "Photoshop File"
+msgstr ""
+
+msgid "ZIP Archive"
+msgstr ""
+
+msgid "TAR Archive"
+msgstr ""
+
+msgid "GZIP Archive"
+msgstr ""
+
+msgid "BZIP2 Archive"
+msgstr ""
+
+msgid "RAR Archive"
+msgstr ""
+
+msgid "MP3 Audio File"
+msgstr ""
+
+msgid "FLAC Audio File"
+msgstr ""
+
+msgid "WAV Audio File"
+msgstr ""
+
+msgid "MIDI File"
+msgstr ""
+
+msgid "RealAudio File"
+msgstr ""
+
+msgid "DTS Audio File"
+msgstr ""
+
+msgid "AC3 Audio File"
+msgstr ""
+
+msgid "OGG Audio File"
+msgstr ""
+
+msgid "MP3 Playlist"
+msgstr ""
+
+msgid "AVI File"
+msgstr ""
+
+msgid "MPEG File"
+msgstr ""
+
+msgid "MOV File"
+msgstr ""
+
+msgid "MKV File"
+msgstr ""
+
+msgid "VOB File"
+msgstr ""
+
+msgid "Flash File"
+msgstr ""
+
+msgid "MP4 File"
+msgstr ""
+
+msgid "TS File"
+msgstr ""
+
+msgid "Word Document"
+msgstr ""
+
+msgid "Excel Sheet"
+msgstr ""
+
+msgid "Powerpoint Presentation"
+msgstr ""
+
+msgid "PDF File"
+msgstr ""
+
+msgid "ERROR(S)"
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Are you sure you want to delete selected item(s)?"
+msgstr ""
+
+msgid "Directory creation failed."
+msgstr ""
+
+msgid "File creation failed."
+msgstr ""
+
+msgid "Extracting"
+msgstr ""
+
+msgid "Unzip"
+msgstr ""
+
+msgid "Failed to extract archive."
+msgstr ""
+
+msgid "Search Directory"
+msgstr ""
+
+msgid "Search Filter"
+msgstr ""
+
+msgid "Search subfolder"
+msgstr ""
+
+#, php-format
+msgid "Search Result for %1$s"
+msgstr ""
+
+msgid "No results available."
+msgstr ""
+
+msgid "Domain Controller Name"
+msgstr ""
+
+msgid "Domain Name (DNS/Realm-Name)"
+msgstr ""
+
+msgid "Domain Name (NetBIOS-Name)"
+msgstr ""
+
+msgid "Administrator Name"
+msgstr ""
+
+msgid "Administrator Password"
+msgstr ""
+
+msgid "Enter AD or PDC name."
+msgstr ""
+
+msgid "Controller Name"
+msgstr ""
+
+msgid "Enter the domain name."
+msgstr ""
+
+msgid "example.com"
+msgstr ""
+
+msgid "Enter NetBIOS name."
+msgstr ""
+
+msgid "NETBIOS"
+msgstr ""
+
+msgid "Enter user name of a domain administrator account."
+msgstr ""
+
+msgid "Admin"
+msgstr ""
+
+msgid "Enter the password of the domain administrator account."
+msgstr ""
+
+msgid "Enter group name."
+msgstr ""
+
+msgid "Group Name"
+msgstr ""
+
+msgid "Specify the group numeric id."
+msgstr ""
+
+msgid "The recommended range for the group id is between 1000 and 32000."
+msgstr ""
+
+msgid "1000"
+msgstr ""
+
+msgid "Groups"
+msgstr ""
+
+msgid "Users"
+msgstr ""
+
+msgid "Public Keys"
+msgstr ""
+
+msgid "Add Group"
+msgstr ""
+
+msgid "Edit Group"
+msgstr ""
+
+msgid "Group is marked for deletion"
+msgstr ""
+
+msgid "Group is protected"
+msgstr ""
+
+msgid "Group is unlocked"
+msgstr ""
+
+msgid "Delete Selected Groups"
+msgstr ""
+
+msgid "Do you want to delete selected groups?"
+msgstr ""
+
+msgid "Disable Selected Groups"
+msgstr ""
+
+msgid "Do you want to disable selected groups?"
+msgstr ""
+
+msgid "Enable Selected Groups"
+msgstr ""
+
+msgid "Do you want to enable selected groups?"
+msgstr ""
+
+msgid "Toggle Selected Groups"
+msgstr ""
+
+msgid "Do you want to toggle selected groups?"
+msgstr ""
+
+msgid "System Group"
+msgstr ""
+
+msgid "Show System Groups"
+msgstr ""
+
+msgid "Hide System Groups"
+msgstr ""
+
+msgid "Public key information."
+msgstr ""
+
+msgid "Public Key"
+msgstr ""
+
+msgid "Add Public Key"
+msgstr ""
+
+msgid "Edit Public Key"
+msgstr ""
+
+msgid "Public key is marked for deletion"
+msgstr ""
+
+msgid "Public key is protected"
+msgstr ""
+
+msgid "Public key is unlocked"
+msgstr ""
+
+msgid "Delete Selected Public Keys"
+msgstr ""
+
+msgid "Do you want to delete selected public keys?"
+msgstr ""
+
+msgid "Disable Selected Public Keys"
+msgstr ""
+
+msgid "Do you want to disable selected public keys?"
+msgstr ""
+
+msgid "Enable Selected Public Keys"
+msgstr ""
+
+msgid "Do you want to enable selected public keys?"
+msgstr ""
+
+msgid "Toggle Selected Public Keys"
+msgstr ""
+
+msgid "Do you want to toggle selected public keys?"
+msgstr ""
+
+msgid "Login Name"
 msgstr ""
 
 msgid "Add User Account"
@@ -10328,13 +14582,46 @@ msgstr ""
 msgid "Hide System Users"
 msgstr ""
 
+msgid "Full Name"
+msgstr ""
+
+msgid "SHA Password"
+msgstr ""
+
+msgid "MD4 Password"
+msgstr ""
+
+msgid "Shell"
+msgstr ""
+
+msgid "Primary Group"
+msgstr ""
+
+msgid "Timezone"
+msgstr ""
+
+msgid "File Manager Access"
+msgstr ""
+
+msgid "Hidden Items"
+msgstr ""
+
+msgid "Read Permission"
+msgstr ""
+
+msgid "Create Permission"
+msgstr ""
+
+msgid "Change Permission"
+msgstr ""
+
+msgid "Delete Permission"
+msgstr ""
+
 msgid "Enter login name."
 msgstr ""
 
 msgid "Enter the full user name."
-msgstr ""
-
-msgid "Full Name"
 msgstr ""
 
 msgid "Set user password."
@@ -10344,9 +14631,6 @@ msgid "Specify the user/account numeric id."
 msgstr ""
 
 msgid "The recommended range for the user id is between 1000 and 32000."
-msgstr ""
-
-msgid "1000"
 msgstr ""
 
 msgid "Set user login shell."
@@ -10420,334 +14704,21 @@ msgstr ""
 msgid "Grant delete permission"
 msgstr ""
 
-msgid "Login Name"
-msgstr ""
-
-msgid "SHA Password"
-msgstr ""
-
-msgid "MD4 Password"
-msgstr ""
-
-msgid "Shell"
-msgstr ""
-
-msgid "Primary Group"
-msgstr ""
-
-msgid "Groups"
-msgstr ""
-
-msgid "Timezone"
-msgstr ""
-
-msgid "File Manager Access"
-msgstr ""
-
-msgid "Hidden Items"
-msgstr ""
-
-msgid "Read Permission"
-msgstr ""
-
-msgid "Create Permission"
-msgstr ""
-
-msgid "Change Permission"
-msgstr ""
-
-msgid "Delete Permission"
-msgstr ""
-
-msgid "Users"
-msgstr ""
-
-msgid "Public Keys"
-msgstr ""
-
-msgid "Public Key"
-msgstr ""
-
-msgid "Add Public Key"
-msgstr ""
-
-msgid "Edit Public Key"
-msgstr ""
-
-msgid "Public key is marked for deletion"
-msgstr ""
-
-msgid "Public key is protected"
-msgstr ""
-
-msgid "Public key is unlocked"
-msgstr ""
-
-msgid "Delete Selected Public Keys"
-msgstr ""
-
-msgid "Do you want to delete selected public keys?"
-msgstr ""
-
-msgid "Disable Selected Public Keys"
-msgstr ""
-
-msgid "Do you want to disable selected public keys?"
-msgstr ""
-
-msgid "Enable Selected Public Keys"
-msgstr ""
-
-msgid "Do you want to enable selected public keys?"
-msgstr ""
-
-msgid "Toggle Selected Public Keys"
-msgstr ""
-
-msgid "Do you want to toggle selected public keys?"
-msgstr ""
-
-msgid "Reload"
-msgstr ""
-
-msgid "Public key information."
-msgstr ""
-
-msgid "Enter group name."
-msgstr ""
-
-msgid "Group Name"
-msgstr ""
-
-msgid "Specify the group numeric id."
-msgstr ""
-
-msgid "The recommended range for the group id is between 1000 and 32000."
-msgstr ""
-
-msgid "Add Group"
-msgstr ""
-
-msgid "Edit Group"
-msgstr ""
-
-msgid "Group is marked for deletion"
-msgstr ""
-
-msgid "Group is protected"
-msgstr ""
-
-msgid "Group is unlocked"
-msgstr ""
-
-msgid "Delete Selected Groups"
-msgstr ""
-
-msgid "Do you want to delete selected groups?"
-msgstr ""
-
-msgid "Disable Selected Groups"
-msgstr ""
-
-msgid "Do you want to disable selected groups?"
-msgstr ""
-
-msgid "Enable Selected Groups"
-msgstr ""
-
-msgid "Do you want to enable selected groups?"
-msgstr ""
-
-msgid "Toggle Selected Groups"
-msgstr ""
-
-msgid "Do you want to toggle selected groups?"
-msgstr ""
-
-msgid "System Group"
-msgstr ""
-
-msgid "Show System Groups"
-msgstr ""
-
-msgid "Hide System Groups"
-msgstr ""
-
-msgid "Enter AD or PDC name."
-msgstr ""
-
-msgid "Controller Name"
-msgstr ""
-
-msgid "Enter the domain name."
-msgstr ""
-
-msgid "example.com"
-msgstr ""
-
-msgid "Enter NetBIOS name."
-msgstr ""
-
-msgid "NETBIOS"
-msgstr ""
-
-msgid "Enter user name of a domain administrator account."
-msgstr ""
-
-msgid "Admin"
-msgstr ""
-
-msgid "Enter the password of the domain administrator account."
-msgstr ""
-
-msgid "Domain Controller Name"
-msgstr ""
-
-msgid "Domain Name (DNS/Realm-Name)"
-msgstr ""
-
-msgid "Domain Name (NetBIOS-Name)"
-msgstr ""
-
-msgid "Administrator Name"
-msgstr ""
-
-msgid "Administrator Password"
-msgstr ""
-
-msgid "Add Reboot Schedule"
-msgstr ""
-
-msgid "Edit Reboot Schedule"
-msgstr ""
-
-msgid "Reboot Schedule is marked for deletion"
-msgstr ""
-
-msgid "Reboot Schedule is locked"
-msgstr ""
-
-msgid "Reboot Schedule is unlocked"
-msgstr ""
-
-msgid "Delete Selected Reboot Schedules"
-msgstr ""
-
-msgid "Do you want to delete selected reboot schedules?"
-msgstr ""
-
-msgid "Disable Selected Reboot Schedules"
-msgstr ""
-
-msgid "Do you want to disable selected reboot schedules?"
-msgstr ""
-
-msgid "Enable Selected Reboot Schedules"
-msgstr ""
-
-msgid "Do you want to enable selected reboot schedules?"
-msgstr ""
-
-msgid "Toggle Selected Reboot Schedules"
-msgstr ""
-
-msgid "Do you want to toggle selected reboot schedules?"
-msgstr ""
-
-msgid "Send daemon event messages."
-msgstr ""
-
-msgid "Send FTP event messages."
-msgstr ""
-
-msgid "IP address of the remote syslog server."
-msgstr ""
-
 msgid ""
-"Port of the remote syslog server. Leave blank to use the default port."
+"Set the number of days until a reminder is shown to backup system "
+"configuration. The default is 28 days. A value of 0 disables the reminder."
 msgstr ""
 
-msgid ""
-"Syslog sends UDP datagrams to port 514 on the specified remote syslog "
-"server. Be sure to set syslogd on the remote server to accept syslog "
-"messages from this server."
+msgid "Show Interval"
 msgstr ""
 
-msgid "514"
+msgid "Running user"
 msgstr ""
 
-msgid "Port number must be 514 or a number between 1024 and 65535."
+msgid "The name of the variable."
 msgstr ""
 
-msgid "Send RSYNC event messages."
-msgstr ""
-
-msgid "Send S.M.A.R.T. event messages."
-msgstr ""
-
-msgid "Send SSH event messages."
-msgstr ""
-
-msgid "Send system event messages."
-msgstr ""
-
-msgid "Daemon Events"
-msgstr ""
-
-msgid "Enable Server"
-msgstr ""
-
-msgid "FTP Events"
-msgstr ""
-
-msgid "RSYNC Events"
-msgstr ""
-
-msgid "S.M.A.R.T. Events"
-msgstr ""
-
-msgid "SSH Events"
-msgstr ""
-
-msgid "System Events"
-msgstr ""
-
-msgid "Disable the compression of repeating lines."
-msgstr ""
-
-msgid "Accept remote syslog messages."
-msgstr ""
-
-msgid ""
-"If this option is checked, IP addresses in the server logs are resolved to "
-"their hostnames where possible."
-msgstr ""
-
-msgid "This can cause a huge delay in loading the log page!"
-msgstr ""
-
-msgid "Show log entries in reverse order (newest entries on top)."
-msgstr ""
-
-msgid "Remote Syslog Messages"
-msgstr ""
-
-msgid "Show Log Entries"
-msgstr ""
-
-msgid "Log Order"
-msgstr ""
-
-msgid "Facility"
-msgstr ""
-
-msgid "Enter facility name"
-msgstr ""
-
-msgid "Enter level name"
-msgstr ""
-
-msgid "Enter destination"
+msgid "The value of the variable."
 msgstr ""
 
 msgid "Add Option"
@@ -10789,10 +14760,25 @@ msgstr ""
 msgid "Do you want to toggle selected options?"
 msgstr ""
 
-msgid "Reorder"
+msgid ""
+"These option(s) will be added to /boot/loader.conf.local. This allows you to "
+"specify parameters to be passed to the kernel and additional modules to be "
+"loaded."
 msgstr ""
 
 msgid "Sort"
+msgstr ""
+
+msgid "Post Upgrade"
+msgstr ""
+
+msgid "Name of the command."
+msgstr ""
+
+msgid "The command to be executed."
+msgstr ""
+
+msgid "Select at which stage the command should be executed."
 msgstr ""
 
 msgid "Add Command"
@@ -10839,66 +14825,22 @@ msgid ""
 "or before system shutdown."
 msgstr ""
 
-msgid "Post Upgrade"
-msgstr ""
-
-msgid "Name of the command."
-msgstr ""
-
-msgid "The command to be executed."
-msgstr ""
-
-msgid "Select at which stage the command should be executed."
-msgstr ""
-
-msgid "Add sysctl setting"
-msgstr ""
-
-msgid "Edit sysctl setting"
-msgstr ""
-
-msgid "Sysctl setting is marked for deletion"
-msgstr ""
-
-msgid "Sysctl setting is locked"
-msgstr ""
-
-msgid "Sysctl setting is unlocked"
-msgstr ""
-
-msgid "Delete Selected Sysctl Settings"
-msgstr ""
-
-msgid "Do you want to delete selected sysctl settings?"
-msgstr ""
-
-msgid "Disable Selected Sysctl Settings"
-msgstr ""
-
-msgid "Do you want to disable selected sysctl settings?"
-msgstr ""
-
-msgid "Enable Selected Sysctl Settings"
-msgstr ""
-
-msgid "Do you want to enable selected sysctl settings?"
-msgstr ""
-
-msgid "Toggle Selected Sysctl Settings"
-msgstr ""
-
-msgid "Do you want to toggle selected sysctl settings?"
-msgstr ""
-
-msgid ""
-"These sysctl variables will be added to /etc/sysctl.conf. It allows you to "
-"make changes to a running system."
-msgstr ""
-
 msgid "Variable"
 msgstr ""
 
-msgid "The value of the setting."
+msgid "Disabled variable names will be removed from /etc/rc.conf."
+msgstr ""
+
+msgid "Enabled options will be added to /etc/rc.conf."
+msgstr ""
+
+msgid "Name of the variable."
+msgstr ""
+
+msgid "Enter Value"
+msgstr ""
+
+msgid "Destination Network"
 msgstr ""
 
 msgid "Choose which interface this route applies to."
@@ -10949,34 +14891,186 @@ msgstr ""
 msgid "Do you want to toggle selected routes?"
 msgstr ""
 
-msgid "Destination Network"
+msgid "Add Reboot Schedule"
 msgstr ""
 
-msgid "Running user"
+msgid "Edit Reboot Schedule"
+msgstr ""
+
+msgid "Reboot Schedule is marked for deletion"
+msgstr ""
+
+msgid "Reboot Schedule is locked"
+msgstr ""
+
+msgid "Reboot Schedule is unlocked"
+msgstr ""
+
+msgid "Delete Selected Reboot Schedules"
+msgstr ""
+
+msgid "Do you want to delete selected reboot schedules?"
+msgstr ""
+
+msgid "Disable Selected Reboot Schedules"
+msgstr ""
+
+msgid "Do you want to disable selected reboot schedules?"
+msgstr ""
+
+msgid "Enable Selected Reboot Schedules"
+msgstr ""
+
+msgid "Do you want to enable selected reboot schedules?"
+msgstr ""
+
+msgid "Toggle Selected Reboot Schedules"
+msgstr ""
+
+msgid "Do you want to toggle selected reboot schedules?"
+msgstr ""
+
+msgid "Add sysctl setting"
+msgstr ""
+
+msgid "Edit sysctl setting"
+msgstr ""
+
+msgid "Sysctl setting is marked for deletion"
+msgstr ""
+
+msgid "Sysctl setting is locked"
+msgstr ""
+
+msgid "Sysctl setting is unlocked"
+msgstr ""
+
+msgid "Delete Selected Sysctl Settings"
+msgstr ""
+
+msgid "Do you want to delete selected sysctl settings?"
+msgstr ""
+
+msgid "Disable Selected Sysctl Settings"
+msgstr ""
+
+msgid "Do you want to disable selected sysctl settings?"
+msgstr ""
+
+msgid "Enable Selected Sysctl Settings"
+msgstr ""
+
+msgid "Do you want to enable selected sysctl settings?"
+msgstr ""
+
+msgid "Toggle Selected Sysctl Settings"
+msgstr ""
+
+msgid "Do you want to toggle selected sysctl settings?"
 msgstr ""
 
 msgid ""
-"These option(s) will be added to /boot/loader.conf.local. This allows you to "
-"specify parameters to be passed to the kernel and additional modules to be "
-"loaded."
+"These sysctl variables will be added to /etc/sysctl.conf. It allows you to "
+"make changes to a running system."
 msgstr ""
 
-msgid "The name of the variable."
+msgid "The value of the setting."
 msgstr ""
 
-msgid "The value of the variable."
+msgid "Daemon Events"
 msgstr ""
 
-msgid "Disabled variable names will be removed from /etc/rc.conf."
+msgid "Enable Server"
 msgstr ""
 
-msgid "Enabled options will be added to /etc/rc.conf."
+msgid "FTP Events"
 msgstr ""
 
-msgid "Name of the variable."
+msgid "RSYNC Events"
 msgstr ""
 
-msgid "Enter Value"
+msgid "S.M.A.R.T. Events"
+msgstr ""
+
+msgid "SSH Events"
+msgstr ""
+
+msgid "System Events"
+msgstr ""
+
+msgid "Send daemon event messages."
+msgstr ""
+
+msgid "Send FTP event messages."
+msgstr ""
+
+msgid "IP address of the remote syslog server."
+msgstr ""
+
+msgid ""
+"Port of the remote syslog server. Leave blank to use the default port."
+msgstr ""
+
+msgid ""
+"Syslog sends UDP datagrams to port 514 on the specified remote syslog "
+"server. Be sure to set syslogd on the remote server to accept syslog "
+"messages from this server."
+msgstr ""
+
+msgid "514"
+msgstr ""
+
+msgid "Port number must be 514 or a number between 1024 and 65535."
+msgstr ""
+
+msgid "Send RSYNC event messages."
+msgstr ""
+
+msgid "Send S.M.A.R.T. event messages."
+msgstr ""
+
+msgid "Send SSH event messages."
+msgstr ""
+
+msgid "Send system event messages."
+msgstr ""
+
+msgid "Remote Syslog Messages"
+msgstr ""
+
+msgid "Show Log Entries"
+msgstr ""
+
+msgid "Log Order"
+msgstr ""
+
+msgid "Disable the compression of repeating lines."
+msgstr ""
+
+msgid "Accept remote syslog messages."
+msgstr ""
+
+msgid ""
+"If this option is checked, IP addresses in the server logs are resolved to "
+"their hostnames where possible."
+msgstr ""
+
+msgid "This can cause a huge delay in loading the log page!"
+msgstr ""
+
+msgid "Show log entries in reverse order (newest entries on top)."
+msgstr ""
+
+msgid "Facility"
+msgstr ""
+
+msgid "Enter facility name"
+msgstr ""
+
+msgid "Enter level name"
+msgstr ""
+
+msgid "Enter destination"
 msgstr ""
 
 msgid ""
@@ -11088,3228 +15182,19 @@ msgstr ""
 msgid "Diagnostics Information"
 msgstr ""
 
-msgid "Show Interval"
-msgstr ""
-
-msgid ""
-"Set the number of days until a reminder is shown to backup system "
-"configuration. The default is 28 days. A value of 0 disables the reminder."
-msgstr ""
-
-msgid "Delete Selected Records"
-msgstr ""
-
-msgid "Do you want to delete selected records?"
-msgstr ""
-
-msgid "Disable Selected Records"
-msgstr ""
-
-msgid "Do you want to disable selected records?"
-msgstr ""
-
-msgid "Enable Selected Records"
-msgstr ""
-
-msgid "Do you want to enable selected records?"
-msgstr ""
-
-msgid "Lock Selected Records"
-msgstr ""
-
-msgid "Do you want to lock selected records?"
-msgstr ""
-
-msgid "Toggle Selected Records"
-msgstr ""
-
-msgid "Do you want to toggle selected records?"
-msgstr ""
-
-msgid "Unlock Selected Records"
-msgstr ""
-
-msgid "Do you want to unlock selected records?"
-msgstr ""
-
-msgid "Add Record"
-msgstr ""
-
-msgid "Record is marked for deletion"
-msgstr ""
-
-msgid "Record Information"
-msgstr ""
-
-msgid "Record is protected"
-msgstr ""
-
-msgid "Record Maintenance"
-msgstr ""
-
-msgid "Edit Record"
-msgstr ""
-
-msgid "Record is unlocked"
-msgstr ""
-
-msgid "Do you really want to remove the selected item from the list?"
-msgstr ""
-
-msgid "Select item to remove from the list"
+msgid "Protected"
 msgstr ""
 
 msgid "Service"
 msgstr ""
 
-msgid "Undefined"
+msgid "Set UID"
 msgstr ""
 
-msgid "The value is invalid."
+msgid "Snapdir"
 msgstr ""
 
-msgid "Network Address"
-msgstr ""
-
-msgid "Enable Setting"
-msgstr ""
-
-msgid "Enter a description for your reference."
-msgstr ""
-
-msgid "IPv4 Address"
-msgstr ""
-
-msgid "Protect"
-msgstr ""
-
-msgid "Protect Setting"
-msgstr ""
-
-msgid "The UUID of the record."
-msgstr ""
-
-msgid "Enter Universally Unique Identifier"
-msgstr ""
-
-msgid "Universally Unique Identifier"
-msgstr ""
-
-msgid "Enter additional parameters"
-msgstr ""
-
-msgid "No additional parameters"
-msgstr ""
-
-msgid "Autodetect"
-msgstr ""
-
-msgid "Add Provider"
-msgstr ""
-
-msgid "Edit Provider"
-msgstr ""
-
-msgid "Provider is marked for deletion"
-msgstr ""
-
-msgid "Provider is locked"
-msgstr ""
-
-msgid "Provider is unlocked"
-msgstr ""
-
-msgid "Delete Selected Providers"
-msgstr ""
-
-msgid "Disable Selected Providers"
-msgstr ""
-
-msgid "Enable Selected Providers"
-msgstr ""
-
-msgid "Toggle Selected Providers"
-msgstr ""
-
-msgid "Do you want to delete selected providers?"
-msgstr ""
-
-msgid "Do you want to disable selected providers?"
-msgstr ""
-
-msgid "Do you want to enable selected providers?"
-msgstr ""
-
-msgid "Do you want to toggle selected providers?"
-msgstr ""
-
-msgid "Missing Provider"
-msgstr ""
-
-msgid "Orphaned Provider"
-msgstr ""
-
-msgid "Undefined Type"
-msgstr ""
-
-msgid "Unknown Provider"
-msgstr ""
-
-msgid ""
-"Select \"Custom Provider\" for customizing the DDNS update server details "
-"settings."
-msgstr ""
-
-msgid "Select from predefined providers."
-msgstr ""
-
-msgid "Enter an identifier for this custom DDNS configuration."
-msgstr ""
-
-msgid ""
-"To support multiple users of the same DDNS provider, an identifier must be "
-"defined. The identifier can be any free form alphanumeric string as long as "
-"the combination is unique."
-msgstr ""
-
-msgid "The list of hostnames. Use a comma to separate multiple names."
-msgstr ""
-
-msgid "Hostnames"
-msgstr ""
-
-msgid "The username, if applicable. This might be referred to as hash."
-msgstr ""
-
-msgid "The password, if applicable."
-msgstr ""
-
-msgid ""
-"Enable domain name wildcarding of the domain name, for DDNS providers that "
-"support this."
-msgstr ""
-
-msgid ""
-"Use HTTPS, both when checking for IP changes and updating the DNS record. "
-"Default is to use HTTPS."
-msgstr ""
-
-msgid "Server to use for periodic IP address changes"
-msgstr ""
-
-msgid "api.ipify.org"
-msgstr ""
-
-msgid "Optional server path for check IP server"
-msgstr ""
-
-msgid "/"
-msgstr ""
-
-msgid ""
-"This setting usually follows the ssl setting, but can be used to disable "
-"HTTPS for the IP address check."
-msgstr ""
-
-msgid ""
-"Shell command, or script, for IP address update checking. The command must "
-"output a text with the IP address to its standard output."
-msgstr ""
-
-msgid ""
-"Same as the global setting, but only for this provider. If omitted it "
-"defaults to the global setting, which if unset uses the default user agent "
-"string."
-msgstr ""
-
-msgid "User agent string"
-msgstr ""
-
-msgid "DDNS server name, not the full URL."
-msgstr ""
-
-msgid "update.example.com"
-msgstr ""
-
-msgid ""
-"DDNS server path. By default the hostname is appended to the path, unless "
-"append-myip is set."
-msgstr ""
-
-msgid "/update?domain="
-msgstr ""
-
-msgid "Append the current IP to the DDNS server update path."
-msgstr ""
-
-msgid ""
-"If this setting is not enabled, the hostname is appended. Unless the ddns-"
-"path is given with format specifiers, in which case this setting is unused."
-msgstr ""
-
-msgid "These parameters will be added to this provider configuration"
-msgstr ""
-
-msgid "Standard Provider"
-msgstr ""
-
-msgid "Custom Provider"
-msgstr ""
-
-msgid "Record Type"
-msgstr ""
-
-msgid "Provider"
-msgstr ""
-
-msgid "Provider Name"
-msgstr ""
-
-msgid "Host Names"
-msgstr ""
-
-msgid "Wildcard Domain"
-msgstr ""
-
-msgid "Use HTTPS"
-msgstr ""
-
-msgid "Check IP Server"
-msgstr ""
-
-msgid "Check IP Path"
-msgstr ""
-
-msgid "Check IP using HTTPS"
-msgstr ""
-
-msgid "Check IP Command"
-msgstr ""
-
-msgid "User Agent"
-msgstr ""
-
-msgid "DDNS-Server"
-msgstr ""
-
-msgid "DDNS-Path"
-msgstr ""
-
-msgid "Append my IP"
-msgstr ""
-
-msgid "Providers"
-msgstr ""
-
-msgid "Global Settings"
-msgstr ""
-
-msgid ""
-"IP address validation can be disabled by setting this option to false."
-msgstr ""
-
-msgid ""
-"By default inadyn verifies both IPv4 and IPv6 addresses, making sure the "
-"address is a valid Internet address. Invalid addresses are, e.g., link "
-"local, loopback, multicast and known experimental addresses. For more "
-"information, see RFC3330."
-msgstr ""
-
-msgid ""
-"Use this option to fake an address update with a \"random\" address in the "
-"203.0.113.0/24 range before updating with the actual IP address."
-msgstr ""
-
-msgid ""
-"This option controls if IPv6 addresses should be allowed or discarded."
-msgstr ""
-
-msgid ""
-"Use this network interface as source of IP address changes instead of "
-"querying an external server."
-msgstr ""
-
-msgid ""
-"Set the number of DNS updates. The default is 0, which means infinity."
-msgstr ""
-
-msgid ""
-"How often the IP is checked, in seconds. Default: approx. 1 minute. Max: 10 "
-"days."
-msgstr ""
-
-msgid ""
-"How often the IP should be updated even if it is not changed. The time "
-"should be given in seconds. Default is equal to 30 days."
-msgstr ""
-
-msgid ""
-"Enable this option to abort an DDNS update if the HTTPS certificate "
-"validation fails."
-msgstr ""
-
-msgid ""
-"Enable this option only on systems without hardware real-time clock and "
-"default bootup time far in the past."
-msgstr ""
-
-msgid ""
-"This setting overrides the built-in paths and fallback locations and "
-"provides a way to specify the path to a trusted set of CA certificates, in "
-"PEM format, bundled into one file."
-msgstr ""
-
-msgid ""
-"Specify the User-Agent string to send to the DDNS provider on checkip and "
-"update requests."
-msgstr ""
-
-msgid ""
-"Set directory for persistent cache files, The cache files are used to keep "
-"track of which addresses have been successfully sent to their respective "
-"DDNS provider and when."
-msgstr ""
-
-msgid "Initial startup delay. Default is no delay."
-msgstr ""
-
-msgid "no delay"
-msgstr ""
-
-msgid "Set log level"
-msgstr ""
-
-msgid "Errors"
-msgstr ""
-
-msgid "Notice"
-msgstr ""
-
-msgid "Debug"
-msgstr ""
-
-msgid "These parameters are appended to the inadyn.conf file."
-msgstr ""
-
-msgid "Verify Address"
-msgstr ""
-
-msgid "Fake Address"
-msgstr ""
-
-msgid "Allow IPv6"
-msgstr ""
-
-msgid "Network Interface"
-msgstr ""
-
-msgid "Iterations"
-msgstr ""
-
-msgid "Check Interval"
-msgstr ""
-
-msgid "Force Update Interval"
-msgstr ""
-
-msgid "Secure SSL"
-msgstr ""
-
-msgid "Broken RTC"
-msgstr ""
-
-msgid "CA Trusted Certificates"
-msgstr ""
-
-msgid "Cache Directory"
-msgstr ""
-
-msgid "Startup Delay"
-msgstr ""
-
-msgid "Log Level"
-msgstr ""
-
-msgid "Media Type"
-msgstr ""
-
-msgid "Add Media Folder"
-msgstr ""
-
-msgid "Edit Media Folder"
-msgstr ""
-
-msgid "Media Folder is marked for deletion"
-msgstr ""
-
-msgid "Media Folder is locked"
-msgstr ""
-
-msgid "Media Folder is unlocked"
-msgstr ""
-
-msgid "Delete Selected Media Folders"
-msgstr ""
-
-msgid "Disable Selected Media Folders"
-msgstr ""
-
-msgid "Enable Selected Media Folders"
-msgstr ""
-
-msgid "Toggle Selected Media Folders"
-msgstr ""
-
-msgid "Do you want to delete selected media folders?"
-msgstr ""
-
-msgid "Do you want to disable selected media folders?"
-msgstr ""
-
-msgid "Do you want to enable selected media folders?"
-msgstr ""
-
-msgid "Do you want to toggle selected media folders?"
-msgstr ""
-
-msgid "Path to be included."
-msgstr ""
-
-msgid "Restrict folder to a specific media type."
-msgstr ""
-
-msgid "Scan folder for all media types."
-msgstr ""
-
-msgid "Scan folder for audio files."
-msgstr ""
-
-msgid "Scan folder for video files."
-msgstr ""
-
-msgid "Scan folder for image files."
-msgstr ""
-
-msgid "Scan folder for video and image files."
-msgstr ""
-
-msgid "Media Folders"
-msgstr ""
-
-msgid "Media Folder"
-msgstr ""
-
-msgid "Inotify"
-msgstr ""
-
-msgid "Broadcast Interval"
-msgstr ""
-
-msgid "Strict DLNA"
-msgstr ""
-
-msgid "TiVo Support"
-msgstr ""
-
-msgid "Wide Links"
-msgstr ""
-
-msgid "Container"
-msgstr ""
-
-msgid "Sort Criteria"
-msgstr ""
-
-msgid "Disable Subtitles"
-msgstr ""
-
-msgid "Media Server Name."
-msgstr ""
-
-msgid "Verbosity of information that is logged."
-msgstr ""
-
-msgid "Fatal"
-msgstr ""
-
-msgid "Enable inotify."
-msgstr ""
-
-msgid "Use inotify monitoring to automatically discover new media files."
-msgstr ""
-
-msgid ""
-"Broadcasts its availability every configured seconds on the network, the "
-"default is 300 seconds."
-msgstr ""
-
-msgid "300"
-msgstr ""
-
-msgid ""
-"Port to listen on. Port number must be between 1024 and 65535. Default port "
-"is 8200."
-msgstr ""
-
-msgid "8200"
-msgstr ""
-
-msgid "Enable to strictly adhere to DLNA standards."
-msgstr ""
-
-msgid ""
-"This will allow server-side downscaling of very large JPEG images, it can "
-"impact JPEG serving performance on some DLNA devices."
-msgstr ""
-
-msgid "Enable TiVo support."
-msgstr ""
-
-msgid ""
-"This will support streaming .jpg and .mp3 files to a TiVo supporting HMO."
-msgstr ""
-
-msgid "Location of the media content database."
-msgstr ""
-
-msgid "Allow symlinks that point outside defined media folders."
-msgstr ""
-
-msgid "These parameters will be added to minidlna.conf"
-msgstr ""
-
-msgid "Select a container as the root of the tree exposed to clients."
-msgstr ""
-
-msgid "Use the standard container (this is the default)"
-msgstr ""
-
-msgid "Use the \"Browse Directory\" container"
-msgstr ""
-
-msgid "Use the \"Music\" container"
-msgstr ""
-
-msgid "Use the \"Video\" container"
-msgstr ""
-
-msgid "Use the \"Pictures\" container"
-msgstr ""
-
-msgid "Overwrite the sort criteria passed by the client."
-msgstr ""
-
-msgid "+upnp:class,+upnp:originalTrackNumber,+dc:title"
-msgstr ""
-
-msgid "Disable subtitle support on unknown clients."
-msgstr ""
-
-msgid "Auth Group Name"
-msgstr ""
-
-msgid "Auth Type"
-msgstr ""
-
-msgid "No CHAP users found."
-msgstr ""
-
-msgid "Mutual-CHAP"
-msgstr ""
-
-msgid "No Mutual-CHAP users found."
-msgstr ""
-
-msgid "Initiator Name"
-msgstr ""
-
-msgid "No initiator names found."
-msgstr ""
-
-msgid "Initiator Portal"
-msgstr ""
-
-msgid "No initiator portals found."
-msgstr ""
-
-msgid "Add Auth Group"
-msgstr ""
-
-msgid "Edit Auth Group"
-msgstr ""
-
-msgid "Auth Group is marked for deletion"
-msgstr ""
-
-msgid "Auth Group is locked"
-msgstr ""
-
-msgid "Auth Group is unlocked"
-msgstr ""
-
-msgid "Delete Selected Auth Groups"
-msgstr ""
-
-msgid "Disable Selected Auth Groups"
-msgstr ""
-
-msgid "Enable Selected Auth Groups"
-msgstr ""
-
-msgid "Toggle Selected Auth Groups"
-msgstr ""
-
-msgid "Do you want to delete selected auth groups?"
-msgstr ""
-
-msgid "Do you want to disable selected auth groups?"
-msgstr ""
-
-msgid "Do you want to enable selected auth groups?"
-msgstr ""
-
-msgid "Do you want to toggle selected auth groups?"
-msgstr ""
-
-msgid "Initiator Names"
-msgstr ""
-
-msgid "Initiator Portals"
-msgstr ""
-
-msgid "Name of the Auth Group."
-msgstr ""
-
-msgid "Sets the authentication type."
-msgstr ""
-
-msgid "CHAP-Mutual"
-msgstr ""
-
-msgid "These parameters will be added to this auth-group."
-msgstr ""
-
-msgid "Name of the LUN."
-msgstr ""
-
-msgid "LUN Name"
-msgstr ""
-
-msgid "The CTL backend to use for a given LUN."
-msgstr ""
-
-msgid "Block"
-msgstr ""
-
-msgid "RAM Disk"
-msgstr ""
-
-msgid "The blocksize visible to the initiator."
-msgstr ""
-
-msgid "512 Bytes"
-msgstr ""
-
-msgid "2 KiB"
-msgstr ""
-
-msgid "4 KiB"
-msgstr ""
-
-msgid "8 KiB"
-msgstr ""
-
-msgid "16 KiB"
-msgstr ""
-
-msgid "32 KiB"
-msgstr ""
-
-msgid "64 KiB"
-msgstr ""
-
-msgid "Global numeric identifier to use for a given LUN inside CTL."
-msgstr ""
-
-msgid "The SCSI Device Identification string presented to the initiator."
-msgstr ""
-
-msgid "Device ID"
-msgstr ""
-
-msgid "Specify the SCSI device type to use when creating the LUN."
-msgstr ""
-
-msgid "Direct"
-msgstr ""
-
-msgid "CD"
-msgstr ""
-
-msgid "CD-ROM"
-msgstr ""
-
-msgid "DVD-ROM"
-msgstr ""
-
-msgid "Enter passthrough device address bus:path:lun"
-msgstr ""
-
-msgid ""
-"The path to the file, device node, or zfs volume used to back the LUN."
-msgstr ""
-
-msgid "The SCSI serial number presented to the initiator."
-msgstr ""
-
-msgid "The size of the LUN."
-msgstr ""
-
-msgid "Specifies LUN vendor string up to 8 chars."
-msgstr ""
-
-msgid "Specifies LUN product string up to 16 chars."
-msgstr ""
-
-msgid "Specifies LUN revision string up to 4 chars."
-msgstr ""
-
-msgid "Specifies LUN SCSI name string."
-msgstr ""
-
-msgid "SCSI Name"
-msgstr ""
-
-msgid "Specifies LUN EUI-64 identifier."
-msgstr ""
-
-msgid "EUI-64"
-msgstr ""
-
-msgid "The value is invalid, 16 ASCII-hexadecimal characters expected."
-msgstr ""
-
-msgid "Specifies LUN NAA identifier."
-msgstr ""
-
-msgid "NAA Identifier"
-msgstr ""
-
-msgid "The value is invalid, 16 or 32 ASCII-hexadecimal characters expected."
-msgstr ""
-
-msgid "Specifies LUN locally assigned RFC 4122 UUID."
-msgstr ""
-
-msgid "UUID"
-msgstr ""
-
-msgid ""
-"Setting to \"primary\" or \"secondary\" overrides default role of the node "
-"in HA cluster."
-msgstr ""
-
-msgid ""
-"Setting to \"on\" allows EXTENDED COPY command sent to this LUN access other "
-"LUNs on this host, not accessible otherwise. This allows to offload copying "
-"between different iSCSI targets residing on the same host in trusted "
-"environments."
-msgstr ""
-
-msgid ""
-"Set to \"off\", disables read caching for the LUN, if supported by the "
-"backend."
-msgstr ""
-
-msgid ""
-"Set to \"on\", blocks all media write operations to the LUN reporting it as "
-"write protected."
-msgstr ""
-
-msgid "Set to \"on\" makes LUN removable."
-msgstr ""
-
-msgid ""
-"Set to \"unrestricted\", allows target to process commands with SIMPLE task "
-"attribute in arbitrary order."
-msgstr ""
-
-msgid "Unrestricted"
-msgstr ""
-
-msgid "Allow consecutive read/writes to be issued in parallel"
-msgstr ""
-
-msgid "Serialize consecutive reads/writes"
-msgstr ""
-
-msgid "Serialize consecutive reads"
-msgstr ""
-
-msgid "Specify physical block size of the device."
-msgstr ""
-
-msgid "Specify physical block offset of the device."
-msgstr ""
-
-msgid "Specify UNMAP block size of the device."
-msgstr ""
-
-msgid "Specify UNMAP block offset of the device."
-msgstr ""
-
-msgid "Specifies medium rotation rate of the device."
-msgstr ""
-
-msgid "Specifies nominal form factor of the device."
-msgstr ""
-
-msgid "Not Reported"
-msgstr ""
-
-msgid "5.25\""
-msgstr ""
-
-msgid "3.5\""
-msgstr ""
-
-msgid "2.5\""
-msgstr ""
-
-msgid "1.8\""
-msgstr ""
-
-msgid "less then 1.8\"."
-msgstr ""
-
-msgid ""
-"When UNMAP support is enabled, this option specifies provisioning type."
-msgstr ""
-
-msgid "Resource Provisioning"
-msgstr ""
-
-msgid "Thin Provisioning"
-msgstr ""
-
-msgid ""
-"Setting to \"on\" or \"off\" controls UNMAP support for the logical unit. "
-"Default value is \"on\" if supported by the backend."
-msgstr ""
-
-msgid ""
-"Specify maximum allowed number of LBAs per UNMAP command to report in Block "
-"Limits VPD page."
-msgstr ""
-
-msgid ""
-"Specify maximum allowed number of block descriptors per UNMAP command to "
-"report in Block Limits VPD page."
-msgstr ""
-
-msgid ""
-"Specify maximum allowed number of LBAs per WRITE SAME command to report in "
-"Block Limits VPD page."
-msgstr ""
-
-msgid "Set per-LUN/per-pool thin provisioning soft threshold."
-msgstr ""
-
-msgid ""
-"Set to \"off\", disables write caching for the LUN, if supported by the "
-"backend."
-msgstr ""
-
-msgid "Specifies file or device name to use for backing store."
-msgstr ""
-
-msgid "Specifies number of backend threads to use for this LUN."
-msgstr ""
-
-msgid ""
-"Specifies capacity of backing store (maximum RAM for data). The default "
-"value is zero, that disables backing store completely, making all writes go "
-"to nowhere, while all reads return zeroes."
-msgstr ""
-
-msgid "These parameters will be added to this lun."
-msgstr ""
-
-msgid "Additional Options for Block Backend"
-msgstr ""
-
-msgid "Additional Options for RAM Disk Backend"
-msgstr ""
-
-msgid "Add LUN"
-msgstr ""
-
-msgid "Edit LUN"
-msgstr ""
-
-msgid "LUN is marked for deletion"
-msgstr ""
-
-msgid "LUN is locked"
-msgstr ""
-
-msgid "LUN is unlocked"
-msgstr ""
-
-msgid "Delete Selected LUNs"
-msgstr ""
-
-msgid "Disable Selected LUNs"
-msgstr ""
-
-msgid "Enable Selected LUNs"
-msgstr ""
-
-msgid "Toggle Selected LUNs"
-msgstr ""
-
-msgid "Do you want to delete selected LUNs?"
-msgstr ""
-
-msgid "Do you want to disable selected LUNs?"
-msgstr ""
-
-msgid "Do you want to enable selected LUNs?"
-msgstr ""
-
-msgid "Do you want to toggle selected LUNs?"
-msgstr ""
-
-msgid "Backend"
-msgstr ""
-
-msgid "CTL LUN"
-msgstr ""
-
-msgid "Device Type"
-msgstr ""
-
-msgid "Passthrough Address"
-msgstr ""
-
-msgid "LUN Vendor"
-msgstr ""
-
-msgid "LUN Product"
-msgstr ""
-
-msgid "LUN Revision"
-msgstr ""
-
-msgid "LUN SCSI Name"
-msgstr ""
-
-msgid "LUN EUI-64\tidentifier"
-msgstr ""
-
-msgid "LUN NAA Identifier"
-msgstr ""
-
-msgid "LUN UUID"
-msgstr ""
-
-msgid "HA Role"
-msgstr ""
-
-msgid "Insecure TPC"
-msgstr ""
-
-msgid "Read Cache"
-msgstr ""
-
-msgid "Read Only"
-msgstr ""
-
-msgid "Reordering"
-msgstr ""
-
-msgid "Serialize Sequence"
-msgstr ""
-
-msgid "Physical Block Size"
-msgstr ""
-
-msgid "Physical Block Offset"
-msgstr ""
-
-msgid "UNMAP Block Size"
-msgstr ""
-
-msgid "UNMAP Block Offset"
-msgstr ""
-
-msgid "RPM"
-msgstr ""
-
-msgid "Form Factor"
-msgstr ""
-
-msgid "Provisioning Type"
-msgstr ""
-
-msgid "UNMAP"
-msgstr ""
-
-msgid "UNMAP Maximum LBA"
-msgstr ""
-
-msgid "UNMAP Maximum Descriptors"
-msgstr ""
-
-msgid "Write Same Maximum LBA"
-msgstr ""
-
-msgid "Avail Threshold"
-msgstr ""
-
-msgid "Used Threshold"
-msgstr ""
-
-msgid "Pool Avail Threshold"
-msgstr ""
-
-msgid "Pool Used Threshold"
-msgstr ""
-
-msgid "Threads"
-msgstr ""
-
-msgid "Add Portal Group"
-msgstr ""
-
-msgid "Edit Portal Group"
-msgstr ""
-
-msgid "Portal Group is marked for deletion"
-msgstr ""
-
-msgid "Portal Group is locked"
-msgstr ""
-
-msgid "Portal Group is unlocked"
-msgstr ""
-
-msgid "Delete Selected Portal Groups"
-msgstr ""
-
-msgid "Disable Selected Portal Groups"
-msgstr ""
-
-msgid "Enable Selected Portal Groups"
-msgstr ""
-
-msgid "Toggle Selected Portal Groups"
-msgstr ""
-
-msgid "Do you want to delete selected portal groups?"
-msgstr ""
-
-msgid "Do you want to disable selected portal groups?"
-msgstr ""
-
-msgid "Do you want to enable selected portal groups?"
-msgstr ""
-
-msgid "Do you want to toggle selected portal groups?"
-msgstr ""
-
-msgid "Name of the Portal Group."
-msgstr ""
-
-msgid "Portal Group Name"
-msgstr ""
-
-msgid "These parameters will be added to this portal-group."
-msgstr ""
-
-msgid ""
-"Assign a previously defined authentication group to the portal group, to be "
-"used for target discovery."
-msgstr ""
-
-msgid "Deny discovery"
-msgstr ""
-
-msgid "Permit discovery without authentication"
-msgstr ""
-
-msgid "Determines which targets are returned during discovery."
-msgstr ""
-
-msgid "Discovery will return all targets assigned to this portal group."
-msgstr ""
-
-msgid ""
-"Discovery will not return targets that cannot be accessed by the initiator "
-"because of their initiator-portal."
-msgstr ""
-
-msgid "The check will include both initiator-portal and initiator-name."
-msgstr ""
-
-msgid ""
-"The check will include initiator-portal, initiator-name, and authentication "
-"credentials. The target is returned if it does not require CHAP "
-"authentication, or if the CHAP user and secret used during discovery match "
-"those used by the target."
-msgstr ""
-
-msgid ""
-"Specifies that this portal-group is listened by some other host. This host "
-"will announce it on discovery stage, but won't listen."
-msgstr ""
-
-msgid ""
-"Define iSCSI hardware offload driver to use for this portal-group. The "
-"default is \"none\"."
-msgstr ""
-
-msgid ""
-"IPv4 or IPv6 address to redirect initiators to. When configured, all "
-"initiators attempting to connect to portal belonging to this portal-group "
-"will get redirected using \"Target moved temporarily\" login response."
-msgstr ""
-
-msgid ""
-"Unique 16-bit tag value of this portal-group. If not specified, the value is "
-"generated automatically."
-msgstr ""
-
-msgid "Discovery Filter"
-msgstr ""
-
-msgid "Offload"
-msgstr ""
-
-msgid "Redirect"
-msgstr ""
-
-msgid "Foreign"
-msgstr ""
-
-msgid "Listen"
-msgstr ""
-
-msgid "Option"
-msgstr ""
-
-msgid "No listeners found."
-msgstr ""
-
-msgid "No options found."
-msgstr ""
-
-msgid "Enter user name."
-msgstr ""
-
-msgid "Enter secret."
-msgstr ""
-
-msgid ""
-"Link chap configuration to auth-groups. Note that an auth-group may contain "
-"either chap or chap-mutual entries, but not both."
-msgstr ""
-
-msgid "No auth groups found."
-msgstr ""
-
-msgid "Add CHAP User"
-msgstr ""
-
-msgid "Edit CHAP User"
-msgstr ""
-
-msgid "CHAP User is marked for deletion"
-msgstr ""
-
-msgid "CHAP User is locked"
-msgstr ""
-
-msgid "CHAP User is unlocked"
-msgstr ""
-
-msgid "Delete Selected CHAP Users"
-msgstr ""
-
-msgid "Disable Selected CHAP Users"
-msgstr ""
-
-msgid "Enable Selected CHAP Users"
-msgstr ""
-
-msgid "Toggle Selected CHAP Users"
-msgstr ""
-
-msgid "Do you want to delete selected CHAP users?"
-msgstr ""
-
-msgid "Do you want to disable selected CHAP users?"
-msgstr ""
-
-msgid "Do you want to enable selected CHAP users?"
-msgstr ""
-
-msgid "Do you want to toggle selected CHAP users?"
-msgstr ""
-
-msgid "Add Mutual CHAP User"
-msgstr ""
-
-msgid "Edit Mutual CHAP User"
-msgstr ""
-
-msgid "Mutual CHAP User is marked for deletion"
-msgstr ""
-
-msgid "Mutual CHAP User is locked"
-msgstr ""
-
-msgid "Mutual CHAP User is unlocked"
-msgstr ""
-
-msgid "Delete Selected Mutual CHAP Users"
-msgstr ""
-
-msgid "Disable Selected Mutual CHAP Users"
-msgstr ""
-
-msgid "Enable Selected Mutual CHAP Users"
-msgstr ""
-
-msgid "Toggle Selected Mutual CHAP Users"
-msgstr ""
-
-msgid "Do you want to delete selected Mutual CHAP users?"
-msgstr ""
-
-msgid "Do you want to disable selected Mutual CHAP users?"
-msgstr ""
-
-msgid "Do you want to enable selected Mutual CHAP users?"
-msgstr ""
-
-msgid "Do you want to toggle selected Mutual CHAP users?"
-msgstr ""
-
-msgid ""
-"Link mutual-chap configuration to auth-groups. Note that an auth-group may "
-"contain either chap or chap-mutual entries, but not both."
-msgstr ""
-
-msgid "Enter mutual user name."
-msgstr ""
-
-msgid "Mutual User"
-msgstr ""
-
-msgid "Mutual Secret"
-msgstr ""
-
-msgid "Add Initiator Name"
-msgstr ""
-
-msgid "Edit Initiator Name"
-msgstr ""
-
-msgid "Initiator Name is marked for deletion"
-msgstr ""
-
-msgid "Initiator Name is locked"
-msgstr ""
-
-msgid "Initiator Name is unlocked"
-msgstr ""
-
-msgid "Delete Selected Initiator Names"
-msgstr ""
-
-msgid "Disable Selected Initiator Names"
-msgstr ""
-
-msgid "Enable Selected Initiator Names"
-msgstr ""
-
-msgid "Toggle Selected Initiator Names"
-msgstr ""
-
-msgid "Do you want to delete selected initiator names?"
-msgstr ""
-
-msgid "Do you want to disable selected initiator names?"
-msgstr ""
-
-msgid "Do you want to enable selected initiator names?"
-msgstr ""
-
-msgid "Do you want to toggle selected initiator names?"
-msgstr ""
-
-msgid "Enter an iSCSI initiator name."
-msgstr ""
-
-msgid ""
-"Link initiator-name to auth-groups. An Initiator with this name will be "
-"allowed to connect to the selected auth-groups."
-msgstr ""
-
-msgid "IP Address Prefix"
-msgstr ""
-
-msgid "Add Initiator Portal"
-msgstr ""
-
-msgid "Edit Initiator Portal"
-msgstr ""
-
-msgid "Initiator Portal is marked for deletion"
-msgstr ""
-
-msgid "Initiator Portal is locked"
-msgstr ""
-
-msgid "Initiator Portal is unlocked"
-msgstr ""
-
-msgid "Delete Selected Initiator Portals"
-msgstr ""
-
-msgid "Disable Selected Initiator Portals"
-msgstr ""
-
-msgid "Enable Selected Initiator Portals"
-msgstr ""
-
-msgid "Toggle Selected Initiator Portals"
-msgstr ""
-
-msgid "Do you want to delete selected initiator portals?"
-msgstr ""
-
-msgid "Do you want to disable selected initiator portals?"
-msgstr ""
-
-msgid "Do you want to enable selected initiator portals?"
-msgstr ""
-
-msgid "Do you want to toggle selected initiator portals?"
-msgstr ""
-
-msgid "An IPv4 or IPv6 address of an iSCSI initiator portal."
-msgstr ""
-
-msgid "Enter IP address prefix length."
-msgstr ""
-
-msgid ""
-"Link initiator-portal to auth-groups. An Initiator matching this address "
-"will be allowed to connect to the selected auth-groups."
-msgstr ""
-
-msgid "iSNS Servers"
-msgstr ""
-
-msgid "IPv4 or IPv6 address of an iSNS server to register on."
-msgstr ""
-
-msgid "Port number of the iSNS server."
-msgstr ""
-
-msgid "Add iSNS Server"
-msgstr ""
-
-msgid "Edit iSNS Server"
-msgstr ""
-
-msgid "iSNS Server is marked for deletion"
-msgstr ""
-
-msgid "iSNS Server is locked"
-msgstr ""
-
-msgid "iSNS Server is unlocked"
-msgstr ""
-
-msgid "Delete Selected iSNS Servers"
-msgstr ""
-
-msgid "Disable Selected iSNS Servers"
-msgstr ""
-
-msgid "Enable Selected iSNS Servers"
-msgstr ""
-
-msgid "Toggle Selected iSNS Servers"
-msgstr ""
-
-msgid "Do you want to delete selected iSNS servers?"
-msgstr ""
-
-msgid "Do you want to disable selected iSNS servers?"
-msgstr ""
-
-msgid "Do you want to enable selected iSNS servers?"
-msgstr ""
-
-msgid "Do you want to toggle selected iSNS servers?"
-msgstr ""
-
-msgid "An IPv4 or IPv6 address to listen on for incoming connections."
-msgstr ""
-
-msgid "The port to listen on."
-msgstr ""
-
-msgid ""
-"Link listener to portal groups. Selected portal groups will listen on this "
-"address for incoming connections."
-msgstr ""
-
-msgid "No portal groups found."
-msgstr ""
-
-msgid "Add Listen Record"
-msgstr ""
-
-msgid "Edit Listen Record"
-msgstr ""
-
-msgid "Listen record is marked for deletion"
-msgstr ""
-
-msgid "Listen record is locked"
-msgstr ""
-
-msgid "Listen record is unlocked"
-msgstr ""
-
-msgid "Delete Selected Listen Records"
-msgstr ""
-
-msgid "Disable Selected Listen Records"
-msgstr ""
-
-msgid "Enable Selected Listen Records"
-msgstr ""
-
-msgid "Toggle Selected Listen Records"
-msgstr ""
-
-msgid "Do you want to delete selected listen records?"
-msgstr ""
-
-msgid "Do you want to disable selected listen records?"
-msgstr ""
-
-msgid "Do you want to enable selected listen records?"
-msgstr ""
-
-msgid "Do you want to toggle selected listen records?"
-msgstr ""
-
-msgid ""
-"An IPv4 or IPv6 address to listen on for incoming connections using iSER "
-"(iSCSI over RDMA) protocol."
-msgstr ""
-
-msgid ""
-"A port to listen on for incoming connections using iSER (iSCSI over RDMA) "
-"protocol."
-msgstr ""
-
-msgid "Listen (iSER)"
-msgstr ""
-
-msgid "LUN Number"
-msgstr ""
-
-msgid "Add LUN Record"
-msgstr ""
-
-msgid "Edit LUN Record"
-msgstr ""
-
-msgid "LUN record is marked for deletion"
-msgstr ""
-
-msgid "LUN record is locked"
-msgstr ""
-
-msgid "LUN record is unlocked"
-msgstr ""
-
-msgid "Delete Selected LUN Records"
-msgstr ""
-
-msgid "Disable Selected LUN Records"
-msgstr ""
-
-msgid "Enable Selected LUN Records"
-msgstr ""
-
-msgid "Toggle Selected LUN Records"
-msgstr ""
-
-msgid "Do you want to delete selected LUN records?"
-msgstr ""
-
-msgid "Do you want to disable selected LUN records?"
-msgstr ""
-
-msgid "Do you want to enable selected LUN records?"
-msgstr ""
-
-msgid "Do you want to toggle selected LUN records?"
-msgstr ""
-
-msgid "LUN number"
-msgstr ""
-
-msgid "No LUNs found."
-msgstr ""
-
-msgid "Select targets."
-msgstr ""
-
-msgid "No targets found."
-msgstr ""
-
-msgid "Option Name"
-msgstr ""
-
-msgid "Option Value"
-msgstr ""
-
-msgid "Add Option Record"
-msgstr ""
-
-msgid "Edit Option Record"
-msgstr ""
-
-msgid "Option record is marked for deletion"
-msgstr ""
-
-msgid "Option record is locked"
-msgstr ""
-
-msgid "Option record is unlocked"
-msgstr ""
-
-msgid "Delete Selected Option Records"
-msgstr ""
-
-msgid "Disable Selected Option Records"
-msgstr ""
-
-msgid "Enable Selected Option Records"
-msgstr ""
-
-msgid "Toggle Selected Option Records"
-msgstr ""
-
-msgid "Do you want to delete selected option records?"
-msgstr ""
-
-msgid "Do you want to disable selected option records?"
-msgstr ""
-
-msgid "Do you want to enable selected option records?"
-msgstr ""
-
-msgid "Do you want to toggle selected option records?"
-msgstr ""
-
-msgid "Name of the option."
-msgstr ""
-
-msgid "Value of the option."
-msgstr ""
-
-msgid "Link this option to selected portal-groups."
-msgstr ""
-
-msgid "Name of the port."
-msgstr ""
-
-msgid "Port Name"
-msgstr ""
-
-msgid "Add Port Record"
-msgstr ""
-
-msgid "Edit Port Record"
-msgstr ""
-
-msgid "Port record is marked for deletion"
-msgstr ""
-
-msgid "Port record is locked"
-msgstr ""
-
-msgid "Port record is unlocked"
-msgstr ""
-
-msgid "Delete Selected Port Records"
-msgstr ""
-
-msgid "Disable Selected Port Records"
-msgstr ""
-
-msgid "Enable Selected Port Records"
-msgstr ""
-
-msgid "Toggle Selected Port Records"
-msgstr ""
-
-msgid "Do you want to delete selected port records?"
-msgstr ""
-
-msgid "Do you want to disable selected port records?"
-msgstr ""
-
-msgid "Do you want to enable selected port records?"
-msgstr ""
-
-msgid "Do you want to toggle selected port records?"
-msgstr ""
-
-msgid "Add Target"
-msgstr ""
-
-msgid "Edit Target"
-msgstr ""
-
-msgid "Target is marked for deletion"
-msgstr ""
-
-msgid "Target is locked"
-msgstr ""
-
-msgid "Target is unlocked"
-msgstr ""
-
-msgid "Delete Selected Targets"
-msgstr ""
-
-msgid "Disable Selected Targets"
-msgstr ""
-
-msgid "Enable Selected Targets"
-msgstr ""
-
-msgid "Toggle Selected Targets"
-msgstr ""
-
-msgid "Do you want to delete selected targets?"
-msgstr ""
-
-msgid "Do you want to disable selected targets?"
-msgstr ""
-
-msgid "Do you want to enable selected targets?"
-msgstr ""
-
-msgid "Do you want to toggle selected targets?"
-msgstr ""
-
-msgid "Name of the target."
-msgstr ""
-
-msgid "These parameters will be added to this target."
-msgstr ""
-
-msgid "Assign a human-readable description to the target."
-msgstr ""
-
-msgid "Alias"
-msgstr ""
-
-msgid "Assign a previously defined authentication group to the target."
-msgstr ""
-
-msgid "Permit access without authentication"
-msgstr ""
-
-msgid "Assign a previously defined portal group to the target."
-msgstr ""
-
-msgid ""
-"IPv4 or IPv6 address to redirect initiators to. When configured, all "
-"initiators attempting to connect to this target will get redirected using "
-"\"Target moved temporarily\" login response."
-msgstr ""
-
-msgid "No ports found."
-msgstr ""
-
-msgid "Max Processes"
-msgstr ""
-
-msgid "iSNS Period"
-msgstr ""
-
-msgid "iSNS Timeout"
-msgstr ""
-
-msgid "The debug verbosity level. The default is 0."
-msgstr ""
-
-msgid ""
-"The limit for concurrently running child processes handling incoming "
-"connections. The default is 30. A setting of 0 disables the limit."
-msgstr ""
-
-msgid ""
-"The timeout for login sessions, after which the connection will be forcibly "
-"terminated. The default is 60. A setting of 0 disables the timeout."
-msgstr ""
-
-msgid ""
-"iSNS registration period. Registered Network Entity not updated during this "
-"period will be unregistered. The default is 900."
-msgstr ""
-
-msgid "Timeout for iSNS requests. The default is 5."
-msgstr ""
-
-msgid "These parameters will be added to the global section of ctl.conf"
-msgstr ""
-
-msgid "Add iSCSI Initiator"
-msgstr ""
-
-msgid "Edit iSCSI Initiator"
-msgstr ""
-
-msgid "iSCSI Initiator is marked for deletion"
-msgstr ""
-
-msgid "iSCSI Initiator is locked"
-msgstr ""
-
-msgid "iSCSI Initiator is unlocked"
-msgstr ""
-
-msgid "Delete Selected iSCSI Initiators"
-msgstr ""
-
-msgid "Disable Selected iSCSI Initiators"
-msgstr ""
-
-msgid "Enable Selected iSCSI Initiators"
-msgstr ""
-
-msgid "Toggle Selected iSCSI Initiators"
-msgstr ""
-
-msgid "Do you want to delete selected iSCSI initiators?"
-msgstr ""
-
-msgid "Do you want to disable selected iSCSI initiators?"
-msgstr ""
-
-msgid "Do you want to enable selected iSCSI initiators?"
-msgstr ""
-
-msgid "Do you want to toggle selected iSCSI initiators?"
-msgstr ""
-
-msgid "This is a nickname and is for information only."
-msgstr ""
-
-msgid "The name of the target."
-msgstr ""
-
-msgid "The IP address or the DNS name of the iSCSI target."
-msgstr ""
-
-msgid ""
-"The name of the initiator. By default, the name is concatenation of "
-"\"iqn.1994-09.org.freebsd:\" with the hostname."
-msgstr ""
-
-msgid ""
-"These parameters will be added to the configuration of this initiator."
-msgstr ""
-
-msgid ""
-"Sets the authentication type. Type can be either \"None\", or \"CHAP\". "
-"Default is \"None\". When set to CHAP, both chapIName and chapSecret must be "
-"defined."
-msgstr ""
-
-msgid "Login for CHAP authentication."
-msgstr ""
-
-msgid "Secret for CHAP authentication."
-msgstr ""
-
-msgid "Target login for Mutual CHAP authentication."
-msgstr ""
-
-msgid "Target secret for Mutual CHAP authentication."
-msgstr ""
-
-msgid ""
-"Sets the header digest; a checksum calculated over the header of iSCSI PDUs, "
-"and verified on receive. Digest can be either \"None\", or \"CRC32C\". "
-"Default is \"None\"."
-msgstr ""
-
-msgid "CRC32C"
-msgstr ""
-
-msgid ""
-"Sets the data digest; a checksum calculated over the Data Section of iSCSI "
-"PDUs, and verified on receive. Digest can be either \"None\", or \"CRC32C\". "
-"Default is \"None\"."
-msgstr ""
-
-msgid ""
-"Name of selected protocol. It can be either \"iSER\", for iSCSI over RDMA, "
-"or \"iSCSI\". Default is \"iSCSI\"."
-msgstr ""
-
-msgid "iSCSI"
-msgstr ""
-
-msgid "iSER - iSCSI over RDMA"
-msgstr ""
-
-msgid "Define iSCSI hardware offload driver. The default is \"None\"."
-msgstr ""
-
-msgid "Driver Name"
-msgstr ""
-
-msgid ""
-"Enable or disable the session. State can be either \"On\" or \"Off\". "
-"Default is \"On\"."
-msgstr ""
-
-msgid ""
-"Sets the session type. Type can be either \"Discovery\", or \"Normal\". "
-"Default is \"Normal\". For normal sessions, the TargetName must be defined. "
-"Discovery sessions ignore the TargetName and will result in the initiator "
-"connecting to all the targets returned by SendTargets iSCSI discovery with "
-"the defined TargetAddress."
-msgstr ""
-
-msgid "Discovery"
-msgstr ""
-
-msgid "Target Address"
-msgstr ""
-
-msgid "CHAP Name"
-msgstr ""
-
-msgid "CHAP Secret"
-msgstr ""
-
-msgid "Mutual CHAP Name"
-msgstr ""
-
-msgid "Mutual CHAP Secret"
-msgstr ""
-
-msgid "Header Digest"
-msgstr ""
-
-msgid "Data Digest"
-msgstr ""
-
-msgid "Offload Driver"
-msgstr ""
-
-msgid "Session State"
-msgstr ""
-
-msgid "Session Type"
-msgstr ""
-
-msgid ""
-"Enter the path of the home directory for databases and configuration files."
-msgstr ""
-
-msgid "The server will be started with the minimum required parameters."
-msgstr ""
-
-msgid "In this directory, the configuration file 'my.cnf' will be created."
-msgstr ""
-
-msgid "Please read the documentation"
-msgstr ""
-
-msgid "These parameters will be added to my.cnf"
-msgstr ""
-
-msgid ""
-"The cookie-based auth_type uses AES algorithm to encrypt the password. Enter "
-"a random passphrase of your choice. It will be used internally by the AES "
-"algorithm - you won't be prompted for this passphrase. The secret should be "
-"at least 32 or more characters long"
-msgstr ""
-
-msgid "Add NFS Export"
-msgstr ""
-
-msgid "Edit NFS Export"
-msgstr ""
-
-msgid "NFS Export is marked for deletion"
-msgstr ""
-
-msgid "NFS Export is locked"
-msgstr ""
-
-msgid "NFS Export is unlocked"
-msgstr ""
-
-msgid "Delete Selected NFS Exports"
-msgstr ""
-
-msgid "Disable Selected NFS Exports"
-msgstr ""
-
-msgid "Enable Selected NFS Exports"
-msgstr ""
-
-msgid "Toggle Selected NFS Exports"
-msgstr ""
-
-msgid "Do you want to delete selected NFS exports?"
-msgstr ""
-
-msgid "Do you want to disable selected NFS exports?"
-msgstr ""
-
-msgid "Do you want to enable selected NFS exports?"
-msgstr ""
-
-msgid "Do you want to toggle selected NFS exports?"
-msgstr ""
-
-msgid "Mapping"
-msgstr ""
-
-msgid "Map All To User"
-msgstr ""
-
-msgid "Map Root To User"
-msgstr ""
-
-msgid "Export Subfolders"
-msgstr ""
-
-msgid "WebNFS"
-msgstr ""
-
-msgid "Be Quiet"
-msgstr ""
-
-msgid "Security Flavor"
-msgstr ""
-
-msgid "Root Directory"
-msgstr ""
-
-msgid "Map users or map root to the specified user."
-msgstr ""
-
-msgid "mapall - Specifies a mapping for all client UIDs (including root)"
-msgstr ""
-
-msgid ""
-"maproot - The credential of the specified user is used for remote access by "
-"root."
-msgstr ""
-
-msgid ""
-"Remote accesses by root will result in using a credential of 65534:65533. "
-"All other users will be mapped to their remote credential."
-msgstr ""
-
-msgid "Enter the network that is authorised to access the NFS share."
-msgstr ""
-
-msgid "192.168.0.0/24"
-msgstr ""
-
-msgid "Export all the directories in the specified path."
-msgstr ""
-
-msgid "To use subdirectories, you must mount each directory."
-msgstr ""
-
-msgid "Export as WebNFS."
-msgstr ""
-
-msgid "Note that only one file system can be WebNFS exported on a server."
-msgstr ""
-
-msgid "Inhibit some of the syslog diagnostics for bad lines in /etc/exports."
-msgstr ""
-
-msgid "Export the file system in read-only mode."
-msgstr ""
-
-msgid ""
-"Specify a list of acceptable security flavors to be used for remote access. "
-"The\tdefault\tsecurity flavor\tis sys."
-msgstr ""
-
-msgid "sys - Use AUTH_SYS authentication."
-msgstr ""
-
-msgid ""
-"krb5 - Use Kerberos V5 protocol to authenticate users before granting access "
-"to the shared filesystem."
-msgstr ""
-
-msgid "krb5i - Use Kerberos V5 authentication with data integrity checksums."
-msgstr ""
-
-msgid ""
-"krb5p - Use Kerberos V5 authentication with data integrity checksums and "
-"data encryption."
-msgstr ""
-
-msgid "Root Directories"
-msgstr ""
-
-msgid "Add NFS Root"
-msgstr ""
-
-msgid "Edit NFS Root"
-msgstr ""
-
-msgid "NFS Root is marked for deletion"
-msgstr ""
-
-msgid "NFS Root is locked"
-msgstr ""
-
-msgid "NFS Root is unlocked"
-msgstr ""
-
-msgid "Delete Selected NFS Root Directories"
-msgstr ""
-
-msgid "Disable Selected NFS Root Directories"
-msgstr ""
-
-msgid "Enable Selected NFS Root Directories"
-msgstr ""
-
-msgid "Toggle Selected NFS Root Directories"
-msgstr ""
-
-msgid "Do you want to delete selected NFS root directories?"
-msgstr ""
-
-msgid "Do you want to disable selected NFS root directories?"
-msgstr ""
-
-msgid "Do you want to enable selected NFS root directories?"
-msgstr ""
-
-msgid "Do you want to toggle selected NFS root directories?"
-msgstr ""
-
-msgid "NFSv4"
-msgstr ""
-
-msgid "NFSv4 Only"
-msgstr ""
-
-msgid "Servers"
-msgstr ""
-
-msgid "Enable NFSv4 server."
-msgstr ""
-
-msgid "Enable support for NFSv4 only."
-msgstr ""
-
-msgid ""
-"Specifies how many servers to create. There should be enough to handle the "
-"maximum level of concurrency from its clients, typically four to six."
-msgstr ""
-
-msgid "These parameters are appended to the exports file."
-msgstr ""
-
-msgid "Model Name"
-msgstr ""
-
-msgid "Model Extra"
-msgstr ""
-
-msgid "Driver List"
-msgstr ""
-
-msgid "UPS Driver List"
-msgstr ""
-
-#, php-format
-msgid "These parameters are added to the [Share] section of %s."
-msgstr ""
-
-msgid "Use this option to override the file creation mask (0666 by default)."
-msgstr ""
-
-msgid ""
-"Use this option to override the directory creation mask (0777 by default)."
-msgstr ""
-
-msgid ""
-"This specifies a UNIX group name that will be assigned as the default "
-"primary group for all users connecting to this service. This is useful for "
-"sharing files by ensuring that all access to files on service will use the "
-"named group for their permissions checking."
-msgstr ""
-
-msgid ""
-"This specifies a UNIX user name that will be assigned as the default user "
-"for all users connecting to this service. This is useful for sharing files. "
-"You should also use it carefully as using it incorrectly can cause security "
-"problems."
-msgstr ""
-
-#, php-format
-msgid ""
-"The custom format of the snapshot for shadow copy service can be specified. "
-"The default format is %s used for ZFS auto snapshot."
-msgstr ""
-
-msgid ""
-"Controls how the set of illegal NTFS ASCII character are stored in the "
-"filesystem, commonly used by OS X clients."
-msgstr ""
-
-msgid "Native - store characters with their native ASCII value."
-msgstr ""
-
-msgid ""
-"Private (default) - store characters as encoded by the OS X client: mapped "
-"to the Unicode private range."
-msgstr ""
-
-msgid "Netatalk - use cross protocol locking with Netatalk."
-msgstr ""
-
-msgid "None (default) - no cross protocol locking."
-msgstr ""
-
-msgid "Controls where the OS X metadata stream is stored."
-msgstr ""
-
-msgid "Netatalk (default) - use Netatalk compatible xattr."
-msgstr ""
-
-msgid "Stream - pass the stream on to the next module in the VFS stack."
-msgstr ""
-
-msgid "Controls where the OS X resource fork is stored."
-msgstr ""
-
-msgid ""
-"File (default) - use a ._ AppleDouble file compatible with OS X and Netatalk."
-msgstr ""
-
-msgid "Extended Attributes - use a xattr."
-msgstr ""
-
-msgid ""
-"Stream (experimental) - pass the stream on to the next module in the VFS "
-"stack."
-msgstr ""
-
-msgid ""
-"Controls if Time Machine support via the FULLSYNC volume capability is "
-"advertised to clients."
-msgstr ""
-
-msgid "Yes - Enables Time Machine support for this share."
-msgstr ""
-
-msgid "No (default) - Disables advertising Time Machine support."
-msgstr ""
-
-msgid "Enable ZFS ACL."
-msgstr ""
-
-msgid "This will provide ZFS ACL support. (ZFS only)."
-msgstr ""
-
-msgid "Enable ACL inheritance."
-msgstr ""
-
-msgid "Store alternate data streams in Extended Attributes."
-msgstr ""
-
-msgid "Store NTFS ACLs in Extended Attributes."
-msgstr ""
-
-msgid "This will provide NTFS ACLs without ZFS ACL support such as UFS."
-msgstr ""
-
-msgid ""
-"This option is a comma, space, or tab delimited set of hosts which are "
-"permitted to access this share. You can specify the hosts by name or IP "
-"number. Leave this field empty to use default settings."
-msgstr ""
-
-msgid ""
-"This option is a comma, space, or tab delimited set of host which are NOT "
-"permitted to access this share. Where the lists conflict, the allow list "
-"takes precedence. In the event that it is necessary to deny all by default, "
-"use the keyword ALL (or the netmask 0.0.0.0/0) and then explicitly specify "
-"to the hosts allow parameter those hosts that should be permitted access. "
-"Leave this field empty to use default settings."
-msgstr ""
-
-msgid "Enable shadow copy."
-msgstr ""
-
-msgid "This will provide shadow copy created by auto snapshot. (ZFS only)."
-msgstr ""
-
-msgid "Set read only."
-msgstr ""
-
-msgid ""
-"If this parameter is set, then users may not create or modify files in the "
-"share."
-msgstr ""
-
-msgid "Set browseable."
-msgstr ""
-
-msgid ""
-"This controls whether this share is seen in the list of available shares in "
-"a net view and in the browse list."
-msgstr ""
-
-msgid "Permit guest connections only."
-msgstr ""
-
-msgid "Enable permission inheritance."
-msgstr ""
-
-msgid ""
-"The permissions on new files and directories are normally governed by create "
-"mask and directory mask but the inherit permissions parameter overrides "
-"this. This can be particularly useful on systems with many users to allow a "
-"single share to be used flexibly by each user."
-msgstr ""
-
-msgid "Enable recycle bin."
-msgstr ""
-
-msgid "This will create a recycle bin on the share."
-msgstr ""
-
-msgid ""
-"This parameter controls whether files starting with a dot appear as hidden "
-"files."
-msgstr ""
-
-msgid "Enter the name of the share"
-msgstr ""
-
-msgid "Must not be empty."
-msgstr ""
-
-msgid "Enter comment for the share"
-msgstr ""
-
-msgid "Enter the location of the share"
-msgstr ""
-
-msgid "Add Samba Share"
-msgstr ""
-
-msgid "Edit Samba Share"
-msgstr ""
-
-msgid "Samba Share is marked for deletion"
-msgstr ""
-
-msgid "Samba Share is locked"
-msgstr ""
-
-msgid "Samba Share is unlocked"
-msgstr ""
-
-msgid "Delete Selected Samba Shares"
-msgstr ""
-
-msgid "Disable Selected Samba Shares"
-msgstr ""
-
-msgid "Enable Selected Samba Shares"
-msgstr ""
-
-msgid "Toggle Selected Samba Shares"
-msgstr ""
-
-msgid "Do you want to delete selected Samba shares?"
-msgstr ""
-
-msgid "Do you want to disable selected Samba shares?"
-msgstr ""
-
-msgid "Do you want to enable selected Samba shares?"
-msgstr ""
-
-msgid "Do you want to toggle selected Samba shares?"
-msgstr ""
-
-msgid "yes"
-msgstr ""
-
-msgid "no"
-msgstr ""
-
-msgid "Enable AFP"
-msgstr ""
-
-msgid "Create Mask"
-msgstr ""
-
-msgid "Force Group"
-msgstr ""
-
-msgid "Force User"
-msgstr ""
-
-msgid "Shadow Copy Format"
-msgstr ""
-
-msgid "VFS fruit:encoding"
-msgstr ""
-
-msgid "VFS fruit:locking"
-msgstr ""
-
-msgid "VFS fruit:metadata"
-msgstr ""
-
-msgid "VFS fruit:resource"
-msgstr ""
-
-msgid "VFS fruit:time machine"
-msgstr ""
-
-msgid "ZFS ACL"
-msgstr ""
-
-msgid "Inherit ACL"
-msgstr ""
-
-msgid "Alternate Data Streams"
-msgstr ""
-
-msgid "NTFS ACLs"
-msgstr ""
-
-msgid "Shadow Copy"
-msgstr ""
-
-msgid "Browseable"
-msgstr ""
-
-msgid "Guest Only"
-msgstr ""
-
-msgid "Inherit Permissions"
-msgstr ""
-
-msgid "Recycle Bin"
-msgstr ""
-
-msgid "Hide Dot Files"
-msgstr ""
-
-msgid "Workgroup"
-msgstr ""
-
-msgid "DOS Charset"
-msgstr ""
-
-msgid "Unix Charset"
-msgstr ""
-
-msgid "Local Master Browser"
-msgstr ""
-
-msgid "Time Server"
-msgstr ""
-
-msgid "Password Server"
-msgstr ""
-
-msgid "WINS Server"
-msgstr ""
-
-msgid "Trusted Domains"
-msgstr ""
-
-msgid "Guest Account"
-msgstr ""
-
-msgid "Map to Guest"
-msgstr ""
-
-msgid "Send Buffer"
-msgstr ""
-
-msgid "Receive Buffer"
-msgstr ""
-
-msgid "Large Read/Write"
-msgstr ""
-
-msgid "EA Support"
-msgstr ""
-
-msgid "Store DOS Attributes"
-msgstr ""
-
-msgid "Mapping DOS Attributes"
-msgstr ""
-
-msgid "Asynchronous I/O"
-msgstr ""
-
-msgid "AIO Read Size"
-msgstr ""
-
-msgid "AIO Write Size"
-msgstr ""
-
-msgid "Server Max. Protocol"
-msgstr ""
-
-msgid "Server Min. Protocol"
-msgstr ""
-
-msgid "Client Max. Protocol"
-msgstr ""
-
-msgid "Client Min. Protocol"
-msgstr ""
-
-msgid "Server Signing"
-msgstr ""
-
-msgid "Server SMB Encryption"
-msgstr ""
-
-msgid "Client SMB Encryption"
-msgstr ""
-
-msgid ""
-"This option affects how clients respond to Samba and is one of the most "
-"important settings in the smb.conf file."
-msgstr ""
-
-msgid "Local User"
-msgstr ""
-
-msgid "SMB3"
-msgstr ""
-
-msgid "SMB3 (Windows 10)"
-msgstr ""
-
-msgid "SMB3 (Windows 8.1)"
-msgstr ""
-
-msgid "SMB3 (Windows 8)"
-msgstr ""
-
-msgid "SMB2"
-msgstr ""
-
-msgid "NT1 (CIFS)"
-msgstr ""
-
-msgid ""
-"Normally this option should not be set as the automatic negotiation phase in "
-"the SMB protocol takes care of choosing the appropriate protocol."
-msgstr ""
-
-msgid ""
-"This parameter sets the highest protocol level that will be supported by the "
-"server."
-msgstr ""
-
-msgid ""
-"This setting controls the minimum protocol version that the server will "
-"allow the client to use."
-msgstr ""
-
-msgid ""
-"This parameter sets the highest protocol level that will be supported by the "
-"client."
-msgstr ""
-
-msgid ""
-"This setting controls the minimum protocol version that the client will "
-"attempt to use."
-msgstr ""
-
-msgid ""
-"This controls whether the client is allowed or required to use SMB1 and SMB2 "
-"signing."
-msgstr ""
-
-msgid "Mandatory"
-msgstr ""
-
-msgid ""
-"This parameter controls whether a remote client is allowed or required to "
-"use SMB encryption. (Effects for SMB3 and newer)."
-msgstr ""
-
-msgid "Desired"
-msgstr ""
-
-msgid "Required "
-msgstr ""
-
-msgid ""
-"This parameter controls whether a client should try or is required to use "
-"SMB encryption. (Effects for SMB3 and newer)."
-msgstr ""
-
-msgid "The NetBIOS name of this Samba server."
-msgstr ""
-
-msgid ""
-"The workgroup in which the server will appear when queried by Windows or SMB "
-"clients. (maximum 15 characters)."
-msgstr ""
-
-msgid "WORKGROUP"
-msgstr ""
-
-msgid "LAN Only"
-msgstr ""
-
-msgid "OPT Only"
-msgstr ""
-
-msgid "CARP only"
-msgstr ""
-
-msgid "Server description. This can usually be left blank."
-msgstr ""
-
-msgid ""
-"DOS SMB clients assume the server has the same charset as they do. This "
-"option specifies which charset Samba should talk to DOS clients."
-msgstr ""
-
-msgid "CP437 (Latin US)"
-msgstr ""
-
-msgid "CP850 (Latin 1)"
-msgstr ""
-
-msgid "CP852 (Latin 2)"
-msgstr ""
-
-msgid "CP866 (Cyrillic CIS 1)"
-msgstr ""
-
-msgid "CP932 (Japanese Shift-JIS)"
-msgstr ""
-
-msgid "CP936 (Simplified Chinese GBK)"
-msgstr ""
-
-msgid "CP949 (Korean)"
-msgstr ""
-
-msgid "CP950 (Traditional Chinese Big5)"
-msgstr ""
-
-msgid "CP1251 (Cyrillic)"
-msgstr ""
-
-msgid "CP1252 (Latin 1)"
-msgstr ""
-
-msgid "ASCII"
-msgstr ""
-
-msgid "Specifies the charset the unix machine Samba runs on uses."
-msgstr ""
-
-msgid ""
-"The value of the parameter allows the debug level (logging level) to be "
-"specified."
-msgstr ""
-
-msgid "Minimum"
-msgstr ""
-
-msgid "Full"
-msgstr ""
-
-msgid "Allow the server to try and become a local master browser."
-msgstr ""
-
-msgid "The server advertises itself as a time server to Windows clients."
-msgstr ""
-
-msgid ""
-"Password server name or IP address (e.g. Active Directory domain controller)."
-msgstr ""
-
-msgid "WINS server IP address (e.g. from MS Active Directory server)."
-msgstr ""
-
-msgid "Allow trusted domains."
-msgstr ""
-
-msgid "If allowed, a user of the trusted domains can access the share."
-msgstr ""
-
-msgid ""
-"Use this option to override the username (\"ftp\" by default) which will be "
-"used for access to services which are specified as guest. Whatever "
-"privileges this user has will be available to any client connecting to the "
-"guest service. This user must exist in the password file, but does not "
-"require a valid login."
-msgstr ""
-
-msgid "Never - (Default)"
-msgstr ""
-
-msgid "Bad User - (Non Existing Users)"
-msgstr ""
-
-#, php-format
-msgid "Size of send buffer (%d by default)."
-msgstr ""
-
-#, php-format
-msgid "Size of receive buffer (%d by default)."
-msgstr ""
-
-msgid "Enable large read/write."
-msgstr ""
-
-msgid ""
-"Use the new 64k streaming read and write variant SMB requests introduced "
-"with Windows 2000."
-msgstr ""
-
-msgid "Enable extended attribute support."
-msgstr ""
-
-msgid ""
-"Allow clients to attempt to store OS/2 style extended attributes on a share."
-msgstr ""
-
-msgid "Enable store DOS attributes."
-msgstr ""
-
-msgid ""
-"If this parameter is set, Samba attempts to first read DOS attributes "
-"(SYSTEM, HIDDEN, ARCHIVE or READ-ONLY) from a filesystem extended attribute, "
-"before mapping DOS attributes to UNIX permission bits. When set, DOS "
-"attributes will be stored onto an extended attribute in the UNIX filesystem, "
-"associated with the file or directory."
-msgstr ""
-
-msgid "Enable mapping DOS attributes."
-msgstr ""
-
-msgid ""
-"Convert DOS attributes to UNIX execution bits when Store DOS attributes is "
-"disabled."
-msgstr ""
-
-msgid "Enable Asynchronous I/O."
-msgstr ""
-
-#, php-format
-msgid ""
-"Samba will read from file asynchronously when size of request is bigger than "
-"this value. (%d by default)."
-msgstr ""
-
-#, php-format
-msgid ""
-"Samba will write to file asynchronously when size of request is bigger than "
-"this value. (%d by default)."
-msgstr ""
-
-msgid "Password Authentication"
-msgstr ""
-
-msgid "Keyboard-Interactive Authentication"
-msgstr ""
-
-msgid "Public Key Authentication"
-msgstr ""
-
-msgid "GSSAPI Authentication"
-msgstr ""
-
-msgid "Root Login"
-msgstr ""
-
-msgid "TCP Forwarding"
-msgstr ""
-
-msgid "Subsystem"
-msgstr ""
-
-msgid "Port of the SSH service. Leave blank to use the default port."
-msgstr ""
-
-msgid "Enter a custom port number if you do not want to use default port 22."
-msgstr ""
-
-msgid "22"
-msgstr ""
-
-msgid ""
-"Invalid port number. The port number must be a value between 1 and 65535."
-msgstr ""
-
-msgid "Allow password authentication."
-msgstr ""
-
-msgid "Allow keyboard-interactive authentication."
-msgstr ""
-
-msgid "Allow public key authentication."
-msgstr ""
-
-msgid "Allow GSSAPI authentication."
-msgstr ""
-
-msgid "Allow root to login via ssh."
-msgstr ""
-
-msgid "Allow TCP forwarding."
-msgstr ""
-
-msgid "Enable compression after the user has authenticated successfully."
-msgstr ""
-
-msgid " No private key"
-msgstr ""
-
-msgid ""
-"Configures an external subsystem (e.g. file transfer daemon). Arguments "
-"should be a subsystem name and a command (with optional arguments) to "
-"execute upon subsystem request. Leave this field empty to use the default "
-"settings."
-msgstr ""
-
-msgid "Using defaults"
-msgstr ""
-
-msgid ""
-"Gives the verbosity level that is used when logging messages from sshd. "
-"Logging with a DEBUG level violates the privacy of users and is not "
-"recommended."
-msgstr ""
-
-msgid "QUIET - disable logging"
-msgstr ""
-
-msgid "FATAL - log fatal errors only"
-msgstr ""
-
-msgid "ERROR - log errors"
-msgstr ""
-
-msgid "INFO - log status messages"
-msgstr ""
-
-msgid "VERBOSE - log detailed information"
-msgstr ""
-
-msgid "DEBUG - log debugging information"
-msgstr ""
-
-msgid "DEBUG1 - same as DEBUG"
-msgstr ""
-
-msgid "DEBUG2 - log detailed debugging information"
-msgstr ""
-
-msgid "DEBUG3 - log all debugging information"
-msgstr ""
-
-msgid "These parameters are appended to /etc/ssh/sshd_config."
-msgstr ""
-
-msgid "Allow New Files"
-msgstr ""
-
-msgid "Max. Block Size"
-msgstr ""
-
-msgid "Umask"
-msgstr ""
-
-msgid "Allow new files to be created."
-msgstr ""
-
-msgid "By default, only already existing files can be uploaded."
-msgstr ""
-
-msgid ""
-"The directory containing the files you want to publish. The remote host does "
-"not need to pass along the directory as part of the transfer."
-msgstr ""
-
-msgid "Enter a directory"
-msgstr ""
-
-msgid "Enter extra options"
-msgstr ""
-
-msgid ""
-"Specifies the maximum permitted block size. The permitted range for this "
-"parameter is from 512 to 65464."
-msgstr ""
-
-msgid "16384"
-msgstr ""
-
-msgid "Port of the TFTP service. Leave blank to use the default port."
-msgstr ""
-
-msgid "Enter a custom port number if you do not want to use default port 69."
-msgstr ""
-
-msgid "69"
-msgstr ""
-
-msgid ""
-"Determine the default timeout, in microseconds, before the first packet is "
-"retransmitted. The default is 1000000 (1 second)."
-msgstr ""
-
-msgid "1000000"
-msgstr ""
-
-msgid "Timeout must be a number between 10000 and 255000000."
-msgstr ""
-
-msgid ""
-"Sets the umask for newly created files. The default is 000 (anyone can read "
-"or write)."
-msgstr ""
-
-msgid "000"
-msgstr ""
-
-msgid "Specifies the username under which the TFTP service should run."
-msgstr ""
-
-msgid "Peer Port"
-msgstr ""
-
-msgid "Configuration Folder"
-msgstr ""
-
-msgid "Incomplete Folder"
-msgstr ""
-
-msgid "Download Folder"
-msgstr ""
-
-msgid "Watch Folder"
-msgstr ""
-
-msgid "Port Forwarding"
-msgstr ""
-
-msgid "Peer Exchange"
-msgstr ""
-
-msgid "Distributed Hash Table"
-msgstr ""
-
-msgid "Local Peer Discovery"
-msgstr ""
-
-msgid "uTP"
-msgstr ""
-
-msgid "User Mask"
-msgstr ""
-
-msgid "Preallocation"
-msgstr ""
-
-msgid "Message Level"
-msgstr ""
-
-msgid "DNS Rebind Protection"
-msgstr ""
-
-msgid "Domain Names"
-msgstr ""
-
-msgid "Start Torrents"
-msgstr ""
-
-msgid "Stop Torrents"
-msgstr ""
-
-#, php-format
-msgid "Port to listen for incoming peer connections. The default port is %d."
-msgstr ""
-
-msgid "Storage location of configuration information."
-msgstr ""
-
-msgid "Storage location of partially downloaded files."
-msgstr ""
-
-msgid "Storage location of downloaded files."
-msgstr ""
-
-msgid "Folder to monitor for new .torrent files."
-msgstr ""
-
-msgid "Enable port forwarding via NAT-PMP or UPnP."
-msgstr ""
-
-msgid "Enable peer exchange (PEX)."
-msgstr ""
-
-msgid "Enable distributed hash table."
-msgstr ""
-
-msgid "Enable local peer discovery."
-msgstr ""
-
-msgid "Enable uTP for peer connections."
-msgstr ""
-
-msgid ""
-"The maximum upload bandwith in KB/s. Leave this field empty to allow "
-"unlimited upload bandwidth."
-msgstr ""
-
-msgid "KB/s"
-msgstr ""
-
-msgid "Unlimited"
-msgstr ""
-
-msgid ""
-"The maximum download bandwith in KB/s. Leave this field empty to allow "
-"unlimited download bandwidth."
-msgstr ""
-
-#, php-format
-msgid ""
-"Use this option to override the default permission modes for newly created "
-"files. (%s by default)."
-msgstr ""
-
-msgid "Fast"
-msgstr ""
-
-#, php-format
-msgid ""
-"Select preallocation mode for files. The default preallocation mode is "
-"\"%s\"."
-msgstr ""
-
-msgid "Prefer unencrypted connections"
-msgstr ""
-
-msgid "Prefer encrypted connections"
-msgstr ""
-
-msgid "Require encrypted connections"
-msgstr ""
-
-#, php-format
-msgid ""
-"The peer connection encryption mode. The default encryption mode is \"%s\""
-msgstr ""
-
-#, php-format
-msgid ""
-"Set verbosity of transmission messages. The default message level is \"%s\""
-msgstr ""
-
-msgid "Extra options to pass over RPC using transmission-remote."
-msgstr ""
-
-msgid "Extra options for transmission-remote"
-msgstr ""
-
-#, php-format
-msgid "Web interface port. The default port is %d."
-msgstr ""
-
-msgid "Require authentication."
-msgstr ""
-
-msgid "Username to log into the transmission web interface."
-msgstr ""
-
-msgid "Password for the transmission web interface."
-msgstr ""
-
-msgid "Enable DNS rebind protection"
-msgstr ""
-
-msgid "Disable DNS rebind protection"
-msgstr ""
-
-msgid "List of allowed domain names."
-msgstr ""
-
-msgid "Start/resume previously stopped torrents after service has started."
-msgstr ""
-
-msgid "Stop torrents before stopping service."
-msgstr ""
-
-msgid "Work Directory"
-msgstr ""
-
-msgid "Create Work Directory"
-msgstr ""
-
-msgid "Location where work files will be stored."
-msgstr ""
-
-msgid "Create work directory if it doesn't exist."
-msgstr ""
-
-msgid "WebDAV Name"
-msgstr ""
-
-msgid "Folder Pattern"
-msgstr ""
-
-msgid "Read-Only"
-msgstr ""
-
-msgid "Use Sqlite"
-msgstr ""
-
-msgid "Add WebDAV Record"
-msgstr ""
-
-msgid "Edit WebDAV Record"
-msgstr ""
-
-msgid "WebDAV record is marked for deletion"
-msgstr ""
-
-msgid "WebDAV record is locked"
-msgstr ""
-
-msgid "WebDAV record is unlocked"
-msgstr ""
-
-msgid "Delete Selected WebDAV Records"
-msgstr ""
-
-msgid "Disable Selected WebDAV Records"
-msgstr ""
-
-msgid "Enable Selected WebDAV Records"
-msgstr ""
-
-msgid "Toggle Selected WebDAV Records"
-msgstr ""
-
-msgid "Do you want to delete selected WebDAV records?"
-msgstr ""
-
-msgid "Do you want to disable selected WebDAV records?"
-msgstr ""
-
-msgid "Do you want to enable selected WebDAV records?"
-msgstr ""
-
-msgid "Do you want to toggle selected WebDAV records?"
-msgstr ""
-
-msgid "Name of the WebDAV Record."
-msgstr ""
-
-msgid ""
-"The WebDAV configuration is applied to all folders matching this pattern."
-msgstr ""
-
-msgid "Read-Only Access."
-msgstr ""
-
-msgid "Use Sqlite for lockings and properties."
-msgstr ""
-
-msgid "These parameters will be added to this WebDAV configuration."
-msgstr ""
-
-msgid "Web Service Discovery"
-msgstr ""
-
-msgid "IP Address Family"
-msgstr ""
-
-msgid "NETBIOS Hostname"
-msgstr ""
-
-msgid "Preserve Case"
-msgstr ""
-
-msgid "Server Mode"
-msgstr ""
-
-msgid "Workgroup Name"
-msgstr ""
-
-msgid "IPv4 only"
-msgstr ""
-
-msgid "IPv6 only"
-msgstr ""
-
-msgid "Set domain name"
-msgstr ""
-
-msgid ""
-"These options are appended to the command line parameters of the wsdd script."
-msgstr ""
-
-msgid "Override (NETBIOS) hostname to be used."
-msgstr ""
-
-msgid "Preserve case of the provided/detected hostname."
-msgstr ""
-
-msgid "Select between domain mode and workgroup mode."
-msgstr ""
-
-msgid "Set workgroup name"
+msgid "UTF-8 Only"
 msgstr ""
 
 msgid "You may enter a description for your reference."
@@ -14331,159 +15216,6 @@ msgid "Enter Volume Name"
 msgstr ""
 
 msgid "The name of the ZFS pool."
-msgstr ""
-
-msgid "Protected"
-msgstr ""
-
-msgid "Set UID"
-msgstr ""
-
-msgid "Snapdir"
-msgstr ""
-
-msgid "UTF-8 Only"
-msgstr ""
-
-msgid "The following errors were detected"
-msgstr ""
-
-msgid ""
-"If this message persists take a look at the system log for more information."
-msgstr ""
-
-msgid "Choose..."
-msgstr ""
-
-msgid "Running"
-msgstr ""
-
-msgid "Inactive"
-msgstr ""
-
-msgid "Online"
-msgstr ""
-
-msgid "Offline"
-msgstr ""
-
-msgid "No records found."
-msgstr ""
-
-msgid "Selected..."
-msgstr ""
-
-msgid "Apply Changes"
-msgstr ""
-
-msgid "Rescan"
-msgstr ""
-
-msgid "Restart"
-msgstr ""
-
-msgid "Parent Directory"
-msgstr ""
-
-msgid "VLAN Interface"
-msgstr ""
-
-msgid "VLAN Tag"
-msgstr ""
-
-msgid "PCP"
-msgstr ""
-
-msgid "Encapsulation Protocol"
-msgstr ""
-
-msgid "Add VLAN"
-msgstr ""
-
-msgid "Edit VLAN"
-msgstr ""
-
-msgid "VLAN is marked for deletion"
-msgstr ""
-
-msgid "VLAN is locked"
-msgstr ""
-
-msgid "VLAN is unlocked"
-msgstr ""
-
-msgid "Delete Selected VLANs"
-msgstr ""
-
-msgid "Disable Selected VLANs"
-msgstr ""
-
-msgid "Enable Selected VLANs"
-msgstr ""
-
-msgid "Toggle Selected VLANs"
-msgstr ""
-
-msgid "Do you want to delete selected VLANs?"
-msgstr ""
-
-msgid "Do you want to disable selected VLANs?"
-msgstr ""
-
-msgid "Do you want to enable selected VLANs?"
-msgstr ""
-
-msgid "Do you want to toggle selected VLANs?"
-msgstr ""
-
-msgid "The name of the VLAN interface"
-msgstr ""
-
-msgid "vlan0"
-msgstr ""
-
-msgid "802.1Q VLAN tag (between 1 and 4094)."
-msgstr ""
-
-msgid "102"
-msgstr ""
-
-msgid ""
-"Priority code point (PCP) is an 3-bit field which refers to the IEEE 802.1p "
-"class of service and maps to the frame priority level."
-msgstr ""
-
-msgid "Best effort (default)"
-msgstr ""
-
-msgid "Background (lowest)"
-msgstr ""
-
-msgid "Excellent effort"
-msgstr ""
-
-msgid "Critical applications"
-msgstr ""
-
-msgid "Video < 100ms latency"
-msgstr ""
-
-msgid "Video < 10ms latency"
-msgstr ""
-
-msgid "Internetwork control"
-msgstr ""
-
-msgid "Network control (highest)"
-msgstr ""
-
-msgid "Set the VLAN encapsulation protocol."
-msgstr ""
-
-msgid "802.1Q (default)"
-msgstr ""
-
-msgid "802.1ad (QinQ)"
 msgstr ""
 
 msgid "1"
@@ -14561,6 +15293,33 @@ msgstr ""
 msgid "Disable scanning of folders for existing extension menus."
 msgstr ""
 
+msgid ""
+"Allow users to protect their login with a one-time code (TOTP) from an "
+"authenticator app."
+msgstr ""
+
+msgid ""
+"Adds System > Two-factor authentication. The one-time codes depend on the "
+"system time, so keep the time server (NTP) enabled in System > General. When "
+"switched off, accounts which only use this method log in with the password "
+"alone. Their settings are kept and work again when it is switched on."
+msgstr ""
+
+msgid "WebAuthn"
+msgstr ""
+
+msgid ""
+"Allow users to protect their login with a passkey or a security key "
+"(WebAuthn)."
+msgstr ""
+
+msgid ""
+"Adds System > Two-factor authentication. Passkeys need HTTPS with a "
+"certificate the browser trusts and a host name, not an IP address. When "
+"switched off, accounts which only use this method log in with the password "
+"alone. Their settings are kept and work again when it is switched on."
+msgstr ""
+
 msgid "Enable Zeroconf/Bonjour to advertise services of this device."
 msgstr ""
 
@@ -14605,104 +15364,10 @@ msgstr ""
 msgid "The COM port in BIOS has to be enabled before enabling this option."
 msgstr ""
 
-msgid "Unkown"
+msgid "Do you really want to remove the selected item from the list?"
 msgstr ""
 
-msgid "Unformated"
-msgstr ""
-
-msgid "SoftRaid"
-msgstr ""
-
-msgid "Encrypted"
-msgstr ""
-
-msgid "Second"
-msgstr ""
-
-msgid "Seconds"
-msgstr ""
-
-msgid "Minute"
-msgstr ""
-
-msgid "Hour"
-msgstr ""
-
-msgid "Day"
-msgstr ""
-
-#, php-format
-msgid "%1$s managed, %2$s used, %3$s available"
-msgstr ""
-
-#, php-format
-msgid "Total: %1$s | Used: %2$s | Available: %3$s"
-msgstr ""
-
-#, php-format
-msgid "%2$s used, %3$s available"
-msgstr ""
-
-msgid "Communication Error"
-msgstr ""
-
-msgid "More than a day"
-msgstr ""
-
-msgid "No data"
-msgstr ""
-
-#, php-format
-msgid "%u hour"
-msgstr ""
-
-#, php-format
-msgid "%u hours"
-msgstr ""
-
-#, php-format
-msgid "%u minute"
-msgstr ""
-
-#, php-format
-msgid "%u minutes"
-msgstr ""
-
-#, php-format
-msgid "%u second"
-msgstr ""
-
-#, php-format
-msgid "%u seconds"
-msgstr ""
-
-msgid "and"
-msgstr ""
-
-#, php-format
-msgid "Total: %1$s | Allocated: %2$s | Free: %3$s"
-msgstr ""
-
-msgid "Exported"
-msgstr ""
-
-msgid "Destroyed"
-msgstr ""
-
-msgid "Spare"
-msgstr ""
-
-msgid "L2 Cache"
-msgstr ""
-
-msgid "Uninitialized"
-msgstr ""
-
-msgid "Potentially Active"
-msgstr ""
-
-msgid "System tuning"
+msgid "Select item to remove from the list"
 msgstr ""
 
 msgid "Deleting MBR and partition table"
@@ -14733,6 +15398,27 @@ msgstr ""
 msgid ""
 "The disk is currently mounted! The mount point will be removed temporarily "
 "to perform selected command."
+msgstr ""
+
+msgid "System tuning"
+msgstr ""
+
+msgid "Exported"
+msgstr ""
+
+msgid "Destroyed"
+msgstr ""
+
+msgid "Spare"
+msgstr ""
+
+msgid "L2 Cache"
+msgstr ""
+
+msgid "Uninitialized"
+msgstr ""
+
+msgid "Potentially Active"
 msgstr ""
 
 msgid "ZFS Pool Tools"
@@ -14772,6 +15458,9 @@ msgid "Pool State"
 msgstr ""
 
 msgid "No suitable pools found."
+msgstr ""
+
+msgid "and"
 msgstr ""
 
 msgid "No pools have been selected"
@@ -14984,4 +15673,178 @@ msgid "Failed to write file to disk."
 msgstr ""
 
 msgid "File upload stopped by extension."
+msgstr ""
+
+msgid "Unkown"
+msgstr ""
+
+msgid "Unformated"
+msgstr ""
+
+msgid "SoftRaid"
+msgstr ""
+
+msgid "Encrypted"
+msgstr ""
+
+msgid "A passphrase needs 8 to 512 characters."
+msgstr ""
+
+msgid "A passphrase must not contain line breaks."
+msgstr ""
+
+msgid "A hex key needs exactly 64 hexadecimal characters."
+msgstr ""
+
+msgid "Unsupported key format."
+msgstr ""
+
+#, php-format
+msgid "'%s' is not an encrypted dataset."
+msgstr ""
+
+msgid "The dataset is already unlocked."
+msgstr ""
+
+msgid "The dataset is locked."
+msgstr ""
+
+#, php-format
+msgid ""
+"Cannot unmount '%s', it is probably in use. The dataset stays unlocked. %s"
+msgstr ""
+
+msgid "Enter the key."
+msgstr ""
+
+msgid "The key is not correct."
+msgstr ""
+
+#, php-format
+msgid "Failed to unlock the dataset: %s"
+msgstr ""
+
+#, php-format
+msgid "The dataset was unlocked but mounting failed: %s"
+msgstr ""
+
+msgid "The dataset is unlocked and mounted."
+msgstr ""
+
+msgid ""
+"The dataset is unlocked. It is not mounted because Canmount is disabled."
+msgstr ""
+
+#, php-format
+msgid ""
+"The key was changed, but the new key could not be stored for the boot: %s"
+msgstr ""
+
+msgid ""
+"The key was changed. The new key is stored and the dataset will be unlocked "
+"at boot."
+msgstr ""
+
+#, php-format
+msgid "Failed to change the key: %s"
+msgstr ""
+
+msgid "The key was changed. Keep the new key safe."
+msgstr ""
+
+msgid "A key with line breaks cannot be stored."
+msgstr ""
+
+#, php-format
+msgid "Failed to check the key: %s"
+msgstr ""
+
+msgid "The key file could not be written."
+msgstr ""
+
+#, php-format
+msgid "Failed to set the key location: %s"
+msgstr ""
+
+msgid ""
+"The key is stored on this system and the dataset will be unlocked at boot."
+msgstr ""
+
+msgid "The key of this dataset is not stored."
+msgstr ""
+
+#, php-format
+msgid "Failed to change the key location: %s"
+msgstr ""
+
+msgid ""
+"The stored key was deleted. The dataset will not be unlocked at boot anymore."
+msgstr ""
+
+#, php-format
+msgid "Failed to lock the dataset: %s"
+msgstr ""
+
+msgid "Second"
+msgstr ""
+
+msgid "Seconds"
+msgstr ""
+
+msgid "Minute"
+msgstr ""
+
+msgid "Hour"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+#, php-format
+msgid "%1$s managed, %2$s used, %3$s available"
+msgstr ""
+
+#, php-format
+msgid "Total: %1$s | Used: %2$s | Available: %3$s"
+msgstr ""
+
+#, php-format
+msgid "%2$s used, %3$s available"
+msgstr ""
+
+msgid "Communication Error"
+msgstr ""
+
+msgid "More than a day"
+msgstr ""
+
+msgid "No data"
+msgstr ""
+
+#, php-format
+msgid "%u hour"
+msgstr ""
+
+#, php-format
+msgid "%u hours"
+msgstr ""
+
+#, php-format
+msgid "%u minute"
+msgstr ""
+
+#, php-format
+msgid "%u minutes"
+msgstr ""
+
+#, php-format
+msgid "%u second"
+msgstr ""
+
+#, php-format
+msgid "%u seconds"
+msgstr ""
+
+#, php-format
+msgid "Total: %1$s | Allocated: %2$s | Free: %3$s"
 msgstr ""
