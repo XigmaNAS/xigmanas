@@ -277,6 +277,10 @@ fi
 # and to make the configuration file variables available to rc itself.
 #
 . /etc/rc.subr
+# A lock of the configuration file left by a power cut would stop the boot for ever
+# in config_lock(). Nothing else runs this early, it is safe to remove it.
+rm -f /var/run/config.lock
+
 echo "Loading configuration files."
 load_rc_config 'XXX'
 
