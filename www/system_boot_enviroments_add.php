@@ -53,7 +53,7 @@ if($_POST):
 			$date = (strftime('%Y-%m-%d-%H%M%S'));
 			unset ($bename_date);
 			if ($_POST['dateadd']):
-				$cmd1 = ("/sbin/bectl create {$$bename}{$date}");
+				$cmd1 = ("/sbin/bectl create {$bename}{$date}");
 			else:
 				if(!$pconfig['bename']):
 					$bename = $date;
