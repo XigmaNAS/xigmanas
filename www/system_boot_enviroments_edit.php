@@ -68,6 +68,18 @@ else:
 	$pconfig = [];
 endif;
 
+// The booted boot environment (N) and the one for the next boot (R) must not be deleted or unmounted.
+$be_in_use = false;
+if(!empty($bootenv)):
+	mwexec2('/sbin/bectl list -H 2>&1',$be_list);
+	foreach($be_list as $be_line):
+		$be_column = preg_split('/\t/',$be_line);
+		if($be_column[0] === $bootenv && false !== strpbrk($be_column[1] ?? '','NR')):
+			$be_in_use = true;
+		endif;
+	endforeach;
+endif;
+
 if($_POST):
 	unset($input_errors);
 	$pconfig = $_POST;
@@ -80,6 +92,8 @@ if($_POST):
 	endif;
 	if(empty($action)):
 		$input_errors[] = sprintf(gtext("The attribute '%s' is required."), gtext("Action"));
+	elseif($be_in_use && ($action == 'delete' || $action == 'unmount')):
+		$input_errors[] = gtext('The active boot environment cannot be deleted or unmounted.');
 	else:
 		switch($action):
 			case 'activate':
@@ -275,6 +289,9 @@ $document->render();
 				'unmount' => gettext('Unmount'),
 				'delete' => gettext('Delete'),
 			];
+			if($be_in_use):
+				unset($a_action['unmount'],$a_action['delete']);
+			endif;
 			html_combobox2('action',gettext('Action'),$pconfig['action'],$a_action,'',true,false,'action_change()');
 			html_inputbox2('newname',gettext('Name'),$pconfig['newname'],'',true,50);
 			html_checkbox2('dateadd',gettext('Date'),!empty($pconfig['dateadd']) ? true : false,gettext('Append the date in the following format: YYYY-MM-DD-HHMMSS.'),'',false);
