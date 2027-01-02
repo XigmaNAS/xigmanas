@@ -338,3 +338,10 @@ usr/local/lib/libx265.so.192
 usr/local/lib/libx265.so.200
 usr/local/lib/libx265.so.209
 usr/local/lib/libvorbisfile.so.3
+usr/local/share/icu/71.1
+usr/local/share/icu/73.2
+usr/local/share/icu/74.2
+usr/local/share/samba413
+usr/local/share/samba419
+usr/local/share/mt-daapd
+usr/local/share/fuppes
