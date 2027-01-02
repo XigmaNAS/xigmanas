@@ -380,7 +380,7 @@ function install_upgrade_full(string $harddrive) {
 	endif;
 //	Install system files
 	write_console("Installing system files on device {$harddrive}{$part}.\n");
-	if(1 == mwexec("/usr/bin/tar --exclude proc/ --exclude mnt/ --exclude dev/ --exclude var/ --exclude tmp/ --exclude {$g['cf_path']}/ -c -f - -C / . | tar -xvpf - -C {$mntpath}")):
+	if(1 == mwexec("/usr/bin/tar --exclude proc/ --exclude mnt/ --exclude dev/ --exclude etc/hostid --exclude var/ --exclude tmp/ --exclude {$g['cf_path']}/ -c -f - -C / . | tar -xvpf - -C {$mntpath}")):
 		write_console("Error: Failed to upgrade {$harddrive}{$part}.\n");
 		return 1;
 	endif;
