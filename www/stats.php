@@ -45,7 +45,7 @@ else:
 	if(isset($param['if'])):
 		$ifinfo = @get_interface_info($param['if']);
 		$time = gettimeofday();
-		$timing = (double)$time['sec'] + (double)$time['usec'] / 1000000.0;
+		$timing = (float)$time['sec'] + (float)$time['usec'] / 1000000.0;
 		echo $timing,'|',$ifinfo['inbytes'],'|',$ifinfo['outbytes'],"\n";
 	elseif(isset($param['cpu'])):
 		if($param['cpu'] == 0):

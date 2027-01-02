@@ -44,7 +44,6 @@ class property_cidr extends property_text_callback {
 			set_maxlength(49)->
 			set_placeholder(gettext('Network Address'))->
 			set_size(60);
-		return $this;
 	}
 	public function validate($cidr) {
 		if(is_string($cidr)):

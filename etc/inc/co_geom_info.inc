@@ -39,7 +39,6 @@ class co_geom_info {
 
 	public function __construct() {
 		$this->scan();
-		return true;
 	}
 	public function scan() {
 		unset($this->a_xml);
