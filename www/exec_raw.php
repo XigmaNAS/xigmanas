@@ -37,9 +37,10 @@ require_once 'auth.inc';
 
 use common\session;
 
-if(session::is_admin()):
+//	POST only: auth.inc then requires the authtoken, a link from another site cannot run a command
+if(session::is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'):
 	header('Content-Type: text/plain');
 	putenv('PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin');
-	passthru($_GET['cmd']);
+	passthru($_POST['cmd'] ?? '');
 	exit(0);
 endif;
