@@ -158,7 +158,7 @@ function trapenable_change() {
 <?php
 					html_titleline_checkbox2('enable',gettext('Simple Network Management Protocol'),!empty($pconfig['enable']),gettext('Enable'),'enable_change(false)');
 					html_inputbox2('location',gettext('Location'),$pconfig['location'],gettext("Location information, e.g. physical location of this system: 'Floor of building, Room xyz'."),true,40);
-					html_inputbox2('contact',gettext('Contact'),$pconfig['contact'],gettext("Contact information, e.g. name or email of the person responsible for this system: 'admin@email.address'."),true,40);
+					html_inputbox2('contact',gettext('Contact'),$pconfig['contact'],gettext("Contact information, e.g. name or email of the person responsible for this system."),true,40);
 					html_inputbox2('read',gettext('Community'),$pconfig['read'],gettext("In most cases, 'public' is used here."),true,40);
 					html_checkbox2('trapenable',gettext('Traps'),!empty($pconfig['trapenable']),gettext('Enable traps.'),'',false,false,'trapenable_change()');
 					html_inputbox2('traphost',gettext('Trap Host'),$pconfig['traphost'],gettext('Enter trap host name.'),true,40);
