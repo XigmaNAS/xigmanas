@@ -66,6 +66,10 @@ function get_zfs_be() {
 			$r['name'] = $name;
 		endif;
 		$r['active'] = $a[1];
+//		the booted one (N) and the one for the next boot (R) must not be deleted
+		if(false !== strpbrk($a[1],'NR')):
+			$r['protected'] = true;
+		endif;
 		$r['mount'] = $a[2];
 		$r['size'] = $a[3];
 		$r['created'] = $a[4];
